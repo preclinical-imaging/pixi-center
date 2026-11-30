@@ -218,13 +218,8 @@ const SubjectsTable = ({ rows, onOpen }) => (
       <thead>
         <tr>
           {[["Subject","l"],["Cohort","l"],["Sex","c"],["Mass (g)","r"],["Day","r"],["",""]].map(([h, a], i) => (
-            <th key={i} style={{
-              textAlign: a === "r" ? "right" : a === "c" ? "center" : "left",
-              padding: "10px 16px",
-              fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase",
-              color: "var(--fg-3)", background: "var(--pixi-paper)",
-              borderBottom: "1px solid var(--border-subtle)",
-            }}>{h}</th>
+            <th key={i} className="pixi-th"
+              style={{ textAlign: a === "r" ? "right" : a === "c" ? "center" : undefined }}>{h}</th>
           ))}
         </tr>
       </thead>

@@ -376,10 +376,16 @@ const Callout = ({ children, tone = "info" }) => {
   const t = tones[tone] || tones.info;
   return (
     <div style={{
-      display: "flex", gap: 10, alignItems: "flex-start",
-      background: t.bg, color: t.color,
-      borderRadius: 8, padding: "12px 14px",
-      fontFamily: "var(--font-sans)", fontSize: 13, lineHeight: 1.5,
+      display: "flex", 
+      gap: 10, 
+      alignItems: "flex-start",
+      background: t.bg, 
+      color: t.color,
+      borderRadius: 8, 
+      padding: "12px 14px",
+      fontFamily: "var(--font-sans)", 
+      fontSize: 13, 
+      lineHeight: 1.5,
     }}>
       <span style={{ flexShrink: 0, marginTop: 1 }}>💡</span>
       <span>{children}</span>
@@ -396,8 +402,12 @@ const FormSection = ({ title, children }) => (
   <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: 8, padding: 24 }}>
     {title && (
       <h2 style={{
-        margin: "0 0 16px", fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600,
-        letterSpacing: "-0.01em", color: "var(--fg-1)",
+        margin: "0 0 16px", 
+        fontFamily: "var(--font-display)", 
+        fontSize: 18, 
+        fontWeight: 600,
+        letterSpacing: "-0.01em", 
+        color: "var(--fg-1)",
       }}>{title}</h2>
     )}
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -420,9 +430,14 @@ const Modalities = ({ modalities, size }) => {
     <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
       {modalities.map(modality => (
         <span key={modality} style={{
-          fontFamily: "var(--font-mono)", fontSize: modalitySize.fontSize, fontWeight: 500,
-          color: "var(--pixi-navy)", background: "var(--pixi-navy-soft)",
-          borderRadius: modalitySize.radius, padding: "2px 6px", lineHeight: 1.4,
+          fontFamily: "var(--font-mono)", 
+          fontSize: modalitySize.fontSize, 
+          fontWeight: 500,
+          color: "var(--pixi-navy)", 
+          background: "var(--pixi-navy-soft)",
+          borderRadius: modalitySize.radius, 
+          padding: "2px 6px", 
+          lineHeight: 1.4,
         }}>{modality}</span>
       ))}
     </div>

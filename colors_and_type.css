@@ -235,12 +235,24 @@
 
 .pixi-label,
 .pixi-label--num, 
-.pixi-label--tags {
+.pixi-label--tags,
+.pixi-th {
   font-weight: 600; 
   letter-spacing: var(--tr-label);
   text-transform: uppercase; 
   color: var(--fg-3);
   font-size: var(--fs-10);
+}
+
+.pixi-td,
+.pixi-th {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pixi-th {
+  padding: 10px 14px;
+  text-align: left;
+  background: var(--pixi-paper);
 }
 
 .pixi-label--num  { margin-bottom: 2px; }

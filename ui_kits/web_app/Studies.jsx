@@ -398,12 +398,8 @@ const StudiesList = ({ rows, onOpen, picked, onTogglePick, allPicked, onToggleAl
             </button>
           </th>
           {["Study","Area","Status","Subjects","Updated","Institution"].map((header, index) => (
-            <th key={index} style={{
-              textAlign: index >= 3 && index <= 4 ? "right" : "left", padding: "10px 14px",
-              fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase",
-              color: "var(--fg-3)", background: "var(--pixi-paper)",
-              borderBottom: "1px solid var(--border-subtle)",
-            }}>{header}</th>
+            <th key={index} className="pixi-th"
+              style={index >= 3 && index <= 4 ? { textAlign: "right" } : undefined}>{header}</th>
           ))}
         </tr>
       </thead>
