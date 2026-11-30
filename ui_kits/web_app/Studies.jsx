@@ -255,7 +255,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
                 {facets.flatMap(facet => [...selectionFor(facet.key)].map(option => (
                   <button key={facet.key + option} onClick={() => toggleFacet(facet.key, option)} style={{
                     display: "inline-flex", alignItems: "center", gap: 6, height: 24, padding: "0 6px 0 10px",
-                    borderRadius: 999, border: "1px solid var(--pixi-navy-line)",
+                    borderRadius: "var(--r-pill)", border: "1px solid var(--pixi-navy-line)",
                     background: "var(--pixi-navy-soft)", color: "var(--pixi-navy)",
                     fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 600, cursor: "pointer",
                     textTransform: facet.key === "protectionLevel" ? "capitalize" : "none"

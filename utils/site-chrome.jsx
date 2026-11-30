@@ -123,7 +123,7 @@ const Footer = () => (
         <div style={{
           fontSize: 12, color: "var(--fg-3)",
           padding: "4px 10px", border: "1px solid var(--border-subtle)",
-          borderRadius: 999, background: "var(--pixi-paper)",
+          borderRadius: "var(--r-pill)", background: "var(--pixi-paper)",
         }}>
           Funded by NIH grants
         </div>

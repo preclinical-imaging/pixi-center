@@ -35,8 +35,8 @@ const DiseaseAreaChart = ({ diseaseAreas }) => {
 
   return (
     <div style={{
-      background: "#fff",
-      borderRadius: 12,
+      background: "var(--pixi-white)",
+      borderRadius: "var(--r-lg)",
       border: "1px solid var(--border-default)",
       padding: "28px 28px 24px",
       boxShadow: "0 24px 60px rgba(16,24,40,.10), 0 8px 20px rgba(16,24,40,.06)",
@@ -72,10 +72,10 @@ const DiseaseAreaChart = ({ diseaseAreas }) => {
                 )}
               </div>
               <div style={{
-                height: 9, borderRadius: 999, background: "var(--pixi-cloud)", overflow: "hidden",
+                height: 9, borderRadius: "var(--r-pill)", background: "var(--pixi-cloud)", overflow: "hidden",
               }}>
                 <div style={{
-                  height: "100%", borderRadius: 999, background: DISEASE_CHART_DEFAULTS.barColor,
+                  height: "100%", borderRadius: "var(--r-pill)", background: DISEASE_CHART_DEFAULTS.barColor,
                   width: mounted ? `${pct}%` : "0%",
                   transition: `width 720ms var(--ease-out) ${i * 70}ms`,
                 }} />

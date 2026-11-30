@@ -122,7 +122,7 @@ const Badge = ({ children, tone = "protected", dot }) => {
       height: 22, padding: "0 10px",
       fontSize: 12, fontWeight: 600,
       textTransform: "capitalize",
-      borderRadius: 999, background: t.bg, color: t.color,
+      borderRadius: "var(--r-pill)", background: t.bg, color: t.color,
       border: t.border ? `1px solid ${t.border}` : "1px solid transparent",
       whiteSpace: "nowrap",
     }}>
