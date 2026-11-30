@@ -33,7 +33,7 @@ const TopNav = () => {
                fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 500,
                color: hover === label ? "var(--pixi-navy)" : "var(--fg-1)",
                textDecoration: "none",
-               borderRadius: "--r-sm",
+               borderRadius: "var(--r-sm)",
                background: hover === label ? "var(--pixi-cloud)" : "transparent",
                transition: "background 120ms, color 120ms",
              }}>
@@ -51,7 +51,7 @@ const TopNav = () => {
           height: 34, padding: "0 12px",
           background: "var(--pixi-paper)",
           border: "1px solid var(--border-subtle)",
-          borderRadius: "--r-sm", width: 320,
+          borderRadius: "var(--r-sm)", width: 320,
         }}
       >
         <Icon name="search" size={16} color="var(--fg-3)" />

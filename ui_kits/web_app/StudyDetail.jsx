@@ -12,7 +12,7 @@ const Tab = ({ children, active, onClick, count }) => (
     {children}
     {count != null && <span style={{
       fontSize: 11, color: "var(--fg-3)", fontFamily: "var(--font-mono)",
-      background: "var(--pixi-cloud)", padding: "1px 6px", borderRadius: "--r-xs",
+      background: "var(--pixi-cloud)", padding: "1px 6px", borderRadius: "var(--r-xs)",
     }}>{count}</span>}
   </button>
 );
@@ -80,7 +80,7 @@ const StudyDetail = ({ study }) => {
         {tab !== "subjects" && tab !== "overview" && tab !== "terms" && (
           <div style={{
             padding: 60, textAlign: "center", background: "var(--pixi-white)",
-            border: "1px solid var(--border-subtle)", borderRadius: "--r-md", color: "var(--fg-3)",
+            border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", color: "var(--fg-3)",
           }}>
             <Icon name="layers" size={32} color="var(--pixi-mist)" />
             <div style={{ marginTop: 10, fontWeight: 600, color: "var(--fg-2)" }}>{tab[0].toUpperCase() + tab.slice(1)}</div>
@@ -94,7 +94,7 @@ const StudyDetail = ({ study }) => {
 };
 
 const OverviewCard = ({ eyebrow, children }) => (
-  <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "--r-md", padding: 20 }}>
+  <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: 20 }}>
     <Eyebrow>{eyebrow}</Eyebrow>
     {children}
   </div>
@@ -141,14 +141,14 @@ const Overview = ({ study }) => (
         </div>
       </OverviewCard>
     </div>
-    <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "--r-md", padding: 20 }}>
+    <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: 20 }}>
       <Eyebrow>Resource files</Eyebrow>
       <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 12 }}>
         {(study.resources || []).map((file, i) => (
           <a key={i} href={file.filepath} download
              style={{
                display: "flex", gap: 10, alignItems: "center",
-               padding: "8px 10px", margin: "0 -10px", borderRadius: "--r-sm",
+               padding: "8px 10px", margin: "0 -10px", borderRadius: "var(--r-sm)",
                color: "var(--fg-2)", textDecoration: "none",
              }}
              onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-paper)"}
@@ -205,7 +205,7 @@ const KV = ({ label, value, mono }) => (
 );
 
 const SubjectsTable = ({ rows, onOpen }) => (
-  <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "--r-md", overflow: "hidden" }}>
+  <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", overflow: "hidden" }}>
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between",
       padding: "12px 16px", borderBottom: "1px solid var(--border-subtle)" }}>
       <div style={{ fontSize: 13, fontWeight: 600 }}>{rows.length} subjects</div>
