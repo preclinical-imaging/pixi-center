@@ -296,7 +296,7 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
               ["Disease Areas", stats.diseaseAreas]
             ].map(([l, v]) => (
               <div key={l} style={{
-                background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: 16,
+                background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: "var(--sp-4)",
               }}>
                 <div className = "pixi-label">{l}</div>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: 32, fontWeight: 600, letterSpacing: "-0.02em", color: "var(--fg-1)", fontVariantNumeric: "tabular-nums" }}>{v.toLocaleString()}</div>
@@ -310,7 +310,7 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
           </div>
         </section>
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "var(--sp-3)" }}>
           <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600 }}>Recent studies</h2>
           <Button variant="ghost" size="sm" icon="arrowRight" onClick={() => onNavigate("studies")}>View all</Button>
         </div>

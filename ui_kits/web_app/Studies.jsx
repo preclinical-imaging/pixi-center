@@ -81,11 +81,15 @@ const StudyCard = ({ study, onOpen }) => {
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       style={{
-        textAlign: "left", padding: "var(--sp-4)", gap: "var(--sp-4)",
+        textAlign: "left", 
+        padding: "var(--sp-4)", 
+        gap: "var(--sp-4)",
         background: "var(--pixi-white)",
         border: `1px solid ${hover ? "var(--border-default)" : "var(--border-subtle)"}`,
-        borderRadius: "var(--r-md)", cursor: "pointer",
-        display: "flex", flexDirection: "column",
+        borderRadius: "var(--r-md)", 
+        cursor: "pointer",
+        display: "flex", 
+        flexDirection: "column",
         boxShadow: hover ? "var(--shadow-sm)" : "none",
         transition: "box-shadow 120ms, border-color 120ms",
         fontFamily: "var(--font-sans)",

@@ -7,6 +7,10 @@
 
 const EMPTY_FORM = { name: "", email: "", institution: "", position: "", message: "" };
 
+const thanksHeader = "Message sent";
+const thanksMain = "Thanks for reaching out. PIXI Center staff will get back to you soon.";
+const thanksLink = "Back to home";
+
 const ContactForm = ({ onSent }) => {
   const [form, setForm] = React.useState(EMPTY_FORM);
   const [company, setCompany] = React.useState(""); // honeypot — real visitors leave this blank
@@ -104,36 +108,12 @@ const ContactForm = ({ onSent }) => {
   );
 };
 
-const ContactThanks = () => (
-  <section style={{ padding: "var(--sp-10) var(--sp-10) var(--sp-24)", maxWidth: 720, margin: "0 auto" }}>
-    <div style={{
-      maxWidth: 560, margin: "var(--sp-16) auto 0", textAlign: "center",
-      background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: "var(--sp-12) var(--sp-10)",
-    }}>
-      <div style={{
-        width: 56, height: 56, borderRadius: "50%", background: "var(--pixi-green-soft)",
-        display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto var(--sp-5)",
-      }}>
-        <Icon name="check" size={26} color="var(--pixi-green-deep)" />
-      </div>
-      <h1 style={{
-        margin: "0 0 var(--sp-3)", fontFamily: "var(--font-display)",
-        fontSize: 24, fontWeight: 600, letterSpacing: "-0.01em",
-      }}>Message sent</h1>
-      <p style={{ marginBottom: "var(--sp-7)", fontSize: 14, lineHeight: 1.6, color: "var(--fg-2)" }}>
-        Thanks for reaching out. PIXI Center staff will get back to you soon.
-      </p>
-      <a href="../home/index.html"><Button variant="primary">Back to home</Button></a>
-    </div>
-  </section>
-);
-
 const ContactPage = () => {
   const [sent, setSent] = React.useState(false);
   return (
     <div className="pixi-root" data-screen-label="PIXI Center contact">
       <TopNav />
-      {sent ? <ContactThanks /> : <ContactForm onSent={() => setSent(true)} />}
+      {sent ? <ThanksSection headerValue={thanksHeader} paragraphValue={thanksMain} linkValue={thanksLink} />: <ContactForm onSent={() => setSent(true)} />}
       <Footer />
     </div>
   );

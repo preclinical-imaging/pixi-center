@@ -462,4 +462,31 @@ const Institution = ({ institution }) => {
   )
 };
 
-Object.assign(window, { PixiMark, Logo, Icon, Button, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, Row, Modalities, Institution});
+const ThanksSection = ({ headerValue, paragraphValue, linkValue }) => {
+  return (
+    (<section style={{ padding: "var(--sp-10) var(--sp-10) var(--sp-24)", maxWidth: 900, margin: "0 auto" }}>
+      <div style={{
+        maxWidth: 560, margin: "var(--sp-16) auto 0", textAlign: "center",
+        background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: "var(--sp-12) var(--sp-10)",
+      }}>
+        <div style={{
+          width: 56, height: 56, borderRadius: "50%", background: "var(--pixi-green-soft)",
+          display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto var(--sp-5)",
+        }}>
+          <Icon name="check" size={26} color="var(--pixi-green-deep)" />
+        </div>
+        <h1 style={{
+          margin: "0 0 var(--sp-3)", fontFamily: "var(--font-display)",
+          fontSize: 24, fontWeight: 600, letterSpacing: "-0.01em",
+        }}>{headerValue}</h1>
+        <p style={{ marginBottom: "var(--sp-7)", fontSize: 14, lineHeight: 1.6, color: "var(--fg-2)" }}>
+        {paragraphValue}
+        </p>
+        <a href="../home/index.html"><Button variant="primary">{linkValue}</Button></a>
+      </div>
+    </section>
+    )
+  )
+};
+
+Object.assign(window, { PixiMark, Logo, Icon, Button, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, Row, Modalities, Institution, ThanksSection });

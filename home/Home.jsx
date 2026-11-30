@@ -46,7 +46,7 @@ const Hero = () => {
           <a href="../about/index.html"><Button variant="ghost" size="lg">Learn more</Button></a>
         </div>
         <div style={{
-          display: "flex", gap: "var(--sp-6)", marginTop: 36,
+          display: "flex", gap: "var(--sp-6)", marginTop: "var(--sp-9)",
           paddingTop: "var(--sp-5)", borderTop: "1px solid var(--border-subtle)",
         }}>
           {[
@@ -130,7 +130,7 @@ const FindSection = () => (
         body="Method notes, protocol templates, and validated SOPs from contributing investigators and core facilities, citable by version."
       />
     </div>
-    <div style={{ display: "flex", justifyContent: "center", marginTop: 36 }}>
+    <div style={{ display: "flex", justifyContent: "center", marginTop: "var(--sp-9)" }}>
       <a href="../about/index.html"><Button variant="secondary" size="lg" icon="arrowRight">About PIXI Center</Button></a>
     </div>
   </section>
@@ -142,11 +142,16 @@ const DatasetCard = ({ study }) => {
   const [hover, setHover] = React.useState(false);
   return (
     <a href={`../ui_kits/web_app/index.html#studies/${encodeURIComponent(study.id)}`}
-       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+       onMouseEnter={() => setHover(true)} 
+       onMouseLeave={() => setHover(false)}
        style={{
-         textDecoration: "none", color: "inherit",
-         display: "flex", flexDirection: "column", gap: "var(--sp-4)",
-         padding: "var(--sp-4)", background: "var(--pixi-white)",
+         textDecoration: "none", 
+         color: "inherit",
+         display: "flex", 
+         flexDirection: "column", 
+         gap: "var(--sp-4)",
+         padding: "var(--sp-4)", 
+         background: "var(--pixi-white)",
          border: `1px solid ${hover ? "var(--border-default)" : "var(--border-subtle)"}`,
          borderRadius: "var(--r-md)",
          boxShadow: hover ? "var(--shadow-sm)" : "none",
