@@ -209,13 +209,13 @@ const SessionsByModalityChart = ({ modalities }) => {
       border: "1px solid var(--border-default)",
       padding: "28px 28px 24px",
       boxShadow: "0 24px 60px rgba(16,24,40,.10), 0 8px 20px rgba(16,24,40,.06)",
-      display: "flex", flexDirection: "column", gap: 22,
+      display: "flex", flexDirection: "column", gap: "var(--sp-6)",
     }}>
       <div>
         <h3 className="pixi-card-title" style={{ marginTop: 10}}>Sessions by modality</h3>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 28}}>
+      <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-8)"}}>
         <svg viewBox={`0 0 ${size} ${size}`}
           style={{ flex: "1 1 0", minWidth: 120, maxWidth: 340, height: "auto", opacity: mounted ? 1 : 0, transition: "opacity 480ms var(--ease-out)" }}>          
           {pieChartSlices.map(s => (
@@ -232,9 +232,9 @@ const SessionsByModalityChart = ({ modalities }) => {
           }}>Sessions</text>
         </svg>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 10, flex: "0 0 auto" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-3)", flex: "0 0 auto" }}>
           {pieChartSlices.map(s => (
-            <div key={s.modality} style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <div key={s.modality} style={{ display: "flex", alignItems: "center", gap: "var(--sp-3)" }}>
               <span style={{ width: 10, height: 10, borderRadius: "var(--r-xs)", background: s.color, flexShrink: 0 }} />
               <span style={{
                 fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 500, color: "var(--fg-1)", flex: 1,
@@ -286,7 +286,7 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
         <section style={{ marginBottom: 40 }}>
           <h2 style={{ margin: "0 0 12px", fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600 }}>Data Snapshot</h2>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 16, marginBottom: 28 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: "var(--sp-4)", marginBottom: 28 }}>
             {[
               ["Institutions", stats.institutions],
               ["Datasets", stats.datasets],
@@ -304,7 +304,7 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
             ))}
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--sp-4)" }}>
             <DiseaseAreaChart diseaseAreas={diseaseAreas} />
             <SessionsByModalityChart modalities={modalities} />
           </div>
@@ -314,7 +314,7 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
           <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600 }}>Recent studies</h2>
           <Button variant="ghost" size="sm" icon="arrowRight" onClick={() => onNavigate("studies")}>View all</Button>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--sp-4)" }}>
           {recentStudies.map(s => <StudyCard key={s.id} study={s} onOpen={onOpenStudy} />)}
         </div>
       </div>

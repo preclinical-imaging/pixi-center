@@ -7,7 +7,7 @@ const Tab = ({ children, active, onClick, count }) => (
     color: active ? "var(--pixi-navy)" : "var(--fg-2)",
     fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: active ? 600 : 500,
     cursor: "pointer", marginBottom: -1,
-    display: "inline-flex", alignItems: "center", gap: 8,
+    display: "inline-flex", alignItems: "center", gap: "var(--sp-2)",
   }}>
     {children}
     {count != null && <span style={{
@@ -24,28 +24,28 @@ const StudyDetail = ({ study }) => {
     <div style={{ fontFamily: "var(--font-sans)" }}>
       {/* Header */}
       <div style={{ padding: "20px 32px 0", background: "var(--pixi-white)", borderBottom: "1px solid var(--border-subtle)" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 24, marginBottom: 16 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--sp-6)", marginBottom: 16 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-3)", marginBottom: 6 }}>
               <Eyebrow >{study.id}</Eyebrow>
               <span style={{ color: "var(--fg-4)" }}>·</span>
               <Eyebrow>{study.areaOfStudy}</Eyebrow>
               <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
             </div>
             <h1 className = "pixi-app-title">{study.title}</h1>
-            <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 10, color: "var(--fg-3)", fontSize: 13 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-4)", marginTop: 10, color: "var(--fg-3)", fontSize: 13 }}>
               <Institution  institution={study.institution}/>
               <span>·</span>
               <span>Last Updated {study.updated}</span>
             </div>
           </div>
-          <div style={{ display: "flex", gap: 8 }}>
+          <div style={{ display: "flex", gap: "var(--sp-2)" }}>
             <a href={"/xnat/data/projects/" + study.id} title="Open Project in XNAT" target="_xnat"><Button variant="primary" icon="folder">View in PIXI</Button></a>
           </div>
         </div>
 
         {/* Stats strip */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24, padding: "12px 0" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "var(--sp-6)", padding: "12px 0" }}>
           {[
             ["Subjects", study.subjects],
             ["Sessions", study.sessions],
@@ -64,7 +64,7 @@ const StudyDetail = ({ study }) => {
         </div>
 
         {/* Tabs */}
-        <div style={{ display: "flex", gap: 4, borderBottom: "1px solid transparent" }}>
+        <div style={{ display: "flex", gap: "var(--sp-1)", borderBottom: "1px solid transparent" }}>
           <Tab active={tab === "overview"} onClick={() => setTab("overview")}>Overview</Tab>
           {/* <Tab active={tab === "subjects"} onClick={() => setTab("subjects")} count={study.subjects || ""}>Subjects</Tab> */}
           {/* <Tab active={tab === "imaging"} onClick={() => setTab("imaging")} count={study.sessions || ""}>Imaging</Tab> */}
@@ -101,10 +101,10 @@ const OverviewCard = ({ eyebrow, children }) => (
 );
 
 const Overview = ({ study }) => (
-  <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 16 }}>
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+  <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "var(--sp-4)" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-4)" }}>
       <OverviewCard>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16}}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "var(--sp-4)"}}>
           <KV label="Species" value="Mus musculus" />
           <KV label="Disease" value={study.areaOfStudy || ""} />
           <KV label="Modalities" value={(study.modalities || []).join(", ")} mono />
@@ -143,11 +143,11 @@ const Overview = ({ study }) => (
     </div>
     <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: 20 }}>
       <Eyebrow>Resource files</Eyebrow>
-      <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 12 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-3)", marginTop: 12 }}>
         {(study.resources || []).map((file, i) => (
           <a key={i} href={file.filepath} download
              style={{
-               display: "flex", gap: 10, alignItems: "center",
+               display: "flex", gap: "var(--sp-3)", alignItems: "center",
                padding: "8px 10px", margin: "0 -10px", borderRadius: "var(--r-sm)",
                color: "var(--fg-2)", textDecoration: "none",
              }}
@@ -167,8 +167,8 @@ const Overview = ({ study }) => (
 );
 
 const Terms = ({ study }) => (
-  <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 16 }}>
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+  <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "var(--sp-4)" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-4)" }}>
       <OverviewCard eyebrow="Terms Of Use">
         <p style={{ margin: "10px 0 0", fontSize: 14, lineHeight: 1.6, color: "var(--fg-2)", maxWidth: 560 }}>
           This dataset is being made available by PIXI Center and the institution named in the dataset abstract.
@@ -209,7 +209,7 @@ const SubjectsTable = ({ rows, onOpen }) => (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between",
       padding: "12px 16px", borderBottom: "1px solid var(--border-subtle)" }}>
       <div style={{ fontSize: 13, fontWeight: 600 }}>{rows.length} subjects</div>
-      <div style={{ display: "flex", gap: 8 }}>
+      <div style={{ display: "flex", gap: "var(--sp-2)" }}>
         <Button variant="secondary" size="sm" icon="sliders">Filter</Button>
         <Button variant="secondary" size="sm" icon="plus">Add subject</Button>
       </div>

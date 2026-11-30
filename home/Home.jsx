@@ -19,7 +19,7 @@ const Hero = () => {
     <section style={{
       display: "grid",
       gridTemplateColumns: "1.05fr 1fr",
-      gap: 48,
+      gap: "var(--sp-12)",
       alignItems: "center",
       padding: "72px 40px 56px",
       maxWidth: 1320, margin: "0 auto",
@@ -41,12 +41,12 @@ const Hero = () => {
           knowledge base — built so investigators, study directors, and core facilities can
           share methods and reproduce results across institutions.
         </p>
-        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+        <div style={{ display: "flex", gap: "var(--sp-3)", alignItems: "center" }}>
           <a href="/ui_kits/web_app/index.html"><Button variant="primary" size="lg" icon="arrowRight">Browse datasets</Button></a>
           <a href="../about/index.html"><Button variant="ghost" size="lg">Learn more</Button></a>
         </div>
         <div style={{
-          display: "flex", gap: 24, marginTop: 36,
+          display: "flex", gap: "var(--sp-6)", marginTop: 36,
           paddingTop: 20, borderTop: "1px solid var(--border-subtle)",
         }}>
           {[
@@ -82,7 +82,7 @@ const FindCard = ({ icon, title, body }) => {
         background: "var(--pixi-white)",
         border: `1px solid ${hover ? "var(--border-default)" : "var(--border-subtle)"}`,
         borderRadius: "var(--r-lg)", padding: "26px 24px",
-        display: "flex", flexDirection: "column", gap: 14,
+        display: "flex", flexDirection: "column", gap: "var(--sp-4)",
         boxShadow: hover ? "var(--shadow-sm)" : "none",
         transition: "box-shadow 120ms, border-color 120ms",
       }}>
@@ -113,7 +113,7 @@ const FindSection = () => (
         What can I find in PIXI Center?
       </h2>
     </div>
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap:  "var(--sp-4)" }}>
       <FindCard
         icon="layers"
         title="Preclinical datasets"
@@ -145,7 +145,7 @@ const DatasetCard = ({ study }) => {
        onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
        style={{
          textDecoration: "none", color: "inherit",
-         display: "flex", flexDirection: "column", gap: 14,
+         display: "flex", flexDirection: "column", gap: "var(--sp-4)",
          padding: 18, background: "var(--pixi-white)",
          border: `1px solid ${hover ? "var(--border-default)" : "var(--border-subtle)"}`,
          borderRadius: "var(--r-md)",
@@ -153,8 +153,8 @@ const DatasetCard = ({ study }) => {
          transition: "box-shadow 120ms, border-color 120ms",
          fontFamily: "var(--font-sans)",
        }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-3)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-3)" }}>
           <Eyebrow >{study.id}</Eyebrow>
           <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
         </div>
@@ -167,7 +167,7 @@ const DatasetCard = ({ study }) => {
         </div>
       </div>
       <div style={{
-        display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10,
+        display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "var(--sp-3)",
         paddingTop: 10, borderTop: "1px solid var(--border-subtle)",
       }}>
         <div>
@@ -208,7 +208,7 @@ const RecentSection = () => {
     }}>
       <div style={{
         display: "flex", alignItems: "flex-end", justifyContent: "space-between",
-        gap: 24, marginBottom: 24, flexWrap: "wrap",
+        gap: "var(--sp-6)", marginBottom: 24, flexWrap: "wrap",
       }}>
         <div style={{ flex: "1 1 auto", minWidth: 0 }}>
           <Eyebrow>Studies · recent</Eyebrow>
@@ -218,7 +218,7 @@ const RecentSection = () => {
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "var(--sp-4)" }}>
         {recent.map(study => <DatasetCard key={study.id} study={study} />)}
       </div>
 

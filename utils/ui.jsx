@@ -69,9 +69,9 @@ const Icon = ({ name, size = 18, color = "currentColor" }) => {
 // --- Button ---
 const Button = ({ children, variant = "secondary", size = "md", icon, onClick, type = "button", disabled }) => {
   const sizes = {
-    sm: { h: 28, px: 10, fs: 13, gap: 6, ic: 14 },
-    md: { h: 36, px: 14, fs: 14, gap: 8, ic: 16 },
-    lg: { h: 44, px: 18, fs: 15, gap: 10, ic: 18 },
+    sm: { h: 28, px: "var(--sp-3)", fs: "var(--fs-13)", gap: "var(--sp-2)", ic: 14 },
+    md: { h: 36, px: "var(--sp-4)", fs: "var(--fs-14)", gap: "var(--sp-2)", ic: 16 },
+    lg: { h: 44, px: "var(--sp-5)", fs: "var(--fs-16)", gap: "var(--sp-3)", ic: 18 },
   };
   const s = sizes[size];
   const variants = {
@@ -112,13 +112,13 @@ const Button = ({ children, variant = "secondary", size = "md", icon, onClick, t
 const Badge = ({ children, tone = "protected", dot }) => {
   const tones = {
     public: { bg: "var(--pixi-green-soft)", color: "var(--pixi-green-deep)", dot: "var(--pixi-green)" },
-    protected:    { bg: "var(--pixi-yellow-soft)", color: "#8C6A00", dot: "var(--pixi-yellow)" },
-    draft:    { bg: "var(--pixi-navy-soft)", color: "var(--pixi-navy)", dot: "var(--pixi-navy)" }
+    protected: { bg: "var(--pixi-yellow-soft)", color: "#8C6A00", dot: "var(--pixi-yellow)" },
+    draft: { bg: "var(--pixi-navy-soft)", color: "var(--pixi-navy)", dot: "var(--pixi-navy)" }
   };
   const t = tones[tone] || tones.protected;
   return (
     <span style={{
-      display: "inline-flex", alignItems: "center", gap: 6,
+      display: "inline-flex", alignItems: "center", gap: "var(--sp-2)",
       height: 22, padding: "0 10px",
       fontSize: 12, fontWeight: 600,
       textTransform: "capitalize",
@@ -177,7 +177,7 @@ const FieldLabel = ({ children, required }) => (
 const Field = ({ label, value, onChange, placeholder, error, type = "text", required }) => {
   const [focus, setFocus] = React.useState(false);
   return (
-    <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+    <label style={{ display: "flex", flexDirection: "column", gap: "var(--sp-2)" }}>
       <FieldLabel required={required}>{label}</FieldLabel>
       <input
         type={type}
@@ -205,7 +205,7 @@ const Field = ({ label, value, onChange, placeholder, error, type = "text", requ
 const TextArea = ({ label, value, onChange, placeholder, error, required, rows = 4, helper }) => {
   const [focus, setFocus] = React.useState(false);
   return (
-    <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+    <label style={{ display: "flex", flexDirection: "column", gap: "var(--sp-2)" }}>
       <FieldLabel required={required}>{label}</FieldLabel>
       <textarea
         value={value || ""}
@@ -234,7 +234,7 @@ const TextArea = ({ label, value, onChange, placeholder, error, required, rows =
 const Select = ({ label, value, onChange, options, placeholder = "Select…", error, required }) => {
   const [focus, setFocus] = React.useState(false);
   return (
-    <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+    <label style={{ display: "flex", flexDirection: "column", gap: "var(--sp-2)" }}>
       <FieldLabel required={required}>{label}</FieldLabel>
       <div style={{ position: "relative" }}>
         <select
@@ -292,12 +292,12 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
   const remove = (o) => onChange?.(value.filter(v => v !== o));
 
   return (
-    <div ref={rootRef} style={{ display: "flex", flexDirection: "column", gap: 6, position: "relative" }}>
+    <div ref={rootRef} style={{ display: "flex", flexDirection: "column", gap: "var(--sp-2)", position: "relative" }}>
       <FieldLabel required={required}>{label}</FieldLabel>
       <div
         onClick={() => { setOpen(true); inputRef.current?.focus(); }}
         style={{
-          display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6,
+          display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)",
           minHeight: 36, padding: "5px 8px", borderRadius: "var(--r-sm)", cursor: "text",
           border: `1px solid ${error ? "var(--danger)" : open ? "var(--pixi-navy)" : "var(--border-default)"}`,
           boxShadow: open ? "0 0 0 3px rgba(30,60,135,.20)" : "none",
@@ -306,7 +306,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
       >
         {value.map(v => (
           <span key={v} style={{
-            display: "inline-flex", alignItems: "center", gap: 5,
+            display: "inline-flex", alignItems: "center", gap: "var(--sp-1)",
             fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 500,
             color: "var(--pixi-navy)", background: "var(--pixi-navy-soft)",
             borderRadius: "var(--r-sm)", padding: "3px 6px 3px 9px", lineHeight: 1.4,
@@ -377,7 +377,7 @@ const Callout = ({ children, tone = "info" }) => {
   return (
     <div style={{
       display: "flex", 
-      gap: 10, 
+      gap: "var(--sp-3)", 
       alignItems: "flex-start",
       background: t.bg, 
       color: t.color,
@@ -410,14 +410,14 @@ const FormSection = ({ title, children }) => (
         color: "var(--fg-1)",
       }}>{title}</h2>
     )}
-    <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-4)" }}>
       {children}
     </div>
   </div>
 );
 
 const Row = ({ children, cols = 2}) => (
-  <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 16 }}>{children}</div>
+  <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: "var(--sp-4)" }}>{children}</div>
 );
 
 const Modalities = ({ modalities, size }) => {
@@ -427,7 +427,7 @@ const Modalities = ({ modalities, size }) => {
   };
   const modalitySize = MODALITY_SIZES[size];
   return (
-    <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+    <div style={{ display: "flex", gap: "var(--sp-1)", flexWrap: "wrap" }}>
       {modalities.map(modality => (
         <span key={modality} style={{
           fontFamily: "var(--font-mono)", 

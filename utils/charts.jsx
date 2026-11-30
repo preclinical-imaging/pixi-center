@@ -40,7 +40,7 @@ const DiseaseAreaChart = ({ diseaseAreas }) => {
       border: "1px solid var(--border-default)",
       padding: "28px 28px 24px",
       boxShadow: "0 24px 60px rgba(16,24,40,.10), 0 8px 20px rgba(16,24,40,.06)",
-      display: "flex", flexDirection: "column", gap: 22,
+      display: "flex", flexDirection: "column", gap: "var(--sp-6)",
     }}>
       <div>
         <h3 style={{
@@ -51,13 +51,13 @@ const DiseaseAreaChart = ({ diseaseAreas }) => {
         </h3>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-4)" }}>
         {rows.map(({ area, count }, i) => {
           const pct = (count / max) * 100;
           return (
-            <div key={area} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <div key={area} style={{ display: "flex", flexDirection: "column", gap: "var(--sp-2)" }}>
               <div style={{
-                display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12,
+                display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "var(--sp-3)",
               }}>
                 <span style={{
                   fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 500,

@@ -18,12 +18,12 @@ const TopNav = () => {
       borderBottom: "1px solid var(--border-subtle)",
       height: 64,
       display: "flex", alignItems: "center",
-      padding: "0 40px", gap: 32,
+      padding: "0 40px", gap: "var(--sp-8)",
     }}>
       <a href="/home/index.html" style={{ textDecoration: "none", display: "inline-flex" }}>
         <Logo size={26} />
       </a>
-      <nav style={{ display: "flex", gap: 4, marginLeft: 16 }}>
+      <nav style={{ display: "flex", gap: "var(--sp-1)", marginLeft: 16 }}>
         {NAV.map(({ label, href }) => (
           <a key={label} href={href}
              onMouseEnter={() => setHover(label)}
@@ -47,7 +47,7 @@ const TopNav = () => {
         method="POST"
         target="_blank"
         style={{
-          display: "flex", alignItems: "center", gap: 8,
+          display: "flex", alignItems: "center", gap: "var(--sp-2)",
           height: 34, padding: "0 12px",
           background: "var(--pixi-paper)",
           border: "1px solid var(--border-subtle)",
@@ -78,7 +78,7 @@ const Footer = () => (
     <div style={{ maxWidth: 1320, margin: "0 auto" }}>
       <div style={{
         display: "flex", justifyContent: "space-between",
-        alignItems: "flex-start", gap: 32, flexWrap: "wrap",
+        alignItems: "flex-start", gap: "var(--sp-8)", flexWrap: "wrap",
         paddingBottom: 24, borderBottom: "1px solid var(--border-subtle)",
       }}>
         <div style={{ flex: "1 1 240px", maxWidth: 420 }}>
@@ -96,7 +96,7 @@ const Footer = () => (
             ["About", [["About PIXI Center", "/about/index.html"], ["Data Use Agreement", "/about/data-use-terms.html"]]],
             ["Contribute", [["Submit a dataset", "/submit-dataset/index.html"], ["Documentation", "#"], ["Contact", "/contact/index.html"]]],
           ].map(([title, items]) => (
-            <div key={title} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div key={title} style={{ display: "flex", flexDirection: "column", gap: "var(--sp-2)" }}>
               <div className = "pixi-label">{title}</div>
               {items.map(([label, href]) => (
                 <a key={label} href={href} style={{
@@ -110,12 +110,12 @@ const Footer = () => (
 
       <div style={{
         display: "flex", justifyContent: "space-between", alignItems: "center",
-        gap: 16, paddingTop: 20, flexWrap: "wrap",
+        gap: "var(--sp-4)", paddingTop: 20, flexWrap: "wrap",
       }}>
         <div style={{ fontSize: 12, color: "var(--fg-3)" }}>
           © 2026 PIXI Center. All rights reserved.
         </div>
-        <div style={{ display: "flex", gap: 18, fontSize: 12 }}>
+        <div style={{ display: "flex", gap: "var(--sp-4)", fontSize: 12 }}>
           <a href="#" style={{ color: "var(--fg-3)", textDecoration: "none" }}>Privacy policy</a>
           <a href="#" style={{ color: "var(--fg-3)", textDecoration: "none" }}>Terms</a>
           <a href="#" style={{ color: "var(--fg-3)", textDecoration: "none" }}>Accessibility</a>

@@ -81,7 +81,7 @@ const StudyCard = ({ study, onOpen }) => {
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       style={{
-        textAlign: "left", padding: 18, gap: 14,
+        textAlign: "left", padding: 18, gap: "var(--sp-4)",
         background: "var(--pixi-white)",
         border: `1px solid ${hover ? "var(--border-default)" : "var(--border-subtle)"}`,
         borderRadius: "var(--r-md)", cursor: "pointer",
@@ -91,7 +91,7 @@ const StudyCard = ({ study, onOpen }) => {
         fontFamily: "var(--font-sans)",
       }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--sp-3)" }}>
         <div style={{ minWidth: 0 }}>
           <Eyebrow>{study.id} · {study.areaOfStudy}</Eyebrow>
           <div style={{
@@ -104,7 +104,7 @@ const StudyCard = ({ study, onOpen }) => {
         <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
       </div>
       <div style={{
-        display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12,
+        display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "var(--sp-3)",
         paddingTop: 12, borderTop: "1px solid var(--border-subtle)",
       }}>
         <div>
@@ -122,7 +122,7 @@ const StudyCard = ({ study, onOpen }) => {
           <td><Modalities modalities={study.modalities} size = "small" /></td>
         </div>
       </div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-3)" }}>
         {study.institution && <Institution  institution={study.institution}/>}
         <div style={{ fontSize: 12, color: "var(--fg-3)" }}>updated {study.updated}</div>
       </div>
@@ -143,14 +143,14 @@ const Check = ({ checked }) => (
 );
 
 const FacetSection = ({ facet, selected, onToggle, counts }) => (
-  <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
+  <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-1)", minWidth: 0 }}>
     <div className = "pixi-label" style={{padding: "0 4px 6px"}}>{facet.label}</div>
     {facet.options.map(option => {
       const isSelected = selected.has(option);
       return (
         <button key={option} onClick={() => onToggle(facet.key, option)}
           style={{
-            display: "flex", alignItems: "center", gap: 9,
+            display: "flex", alignItems: "center", gap: "var(--sp-2)",
             padding: "6px 4px", border: "none", background: "transparent",
             cursor: "pointer", textAlign: "left", borderRadius: "var(--r-sm)",
             fontFamily: "var(--font-sans)",
@@ -235,7 +235,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
   return (
     <div style={{ fontFamily: "var(--font-sans)" }}>
       <div style={{ padding: "24px 32px"}}>
-        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, marginBottom: 8 }}>
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "var(--sp-4)", marginBottom: 8 }}>
           <div>
             <h1 className="pixi-app-title" style={{ marginTop: 6}}>Datasets</h1>
           </div>
@@ -243,10 +243,10 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
 
         <div style={{
           display: "flex", alignItems: "center", justifyContent: "space-between",
-          gap: 12, padding: "8px 0", marginBottom: 8,
+          gap: "var(--sp-3)", padding: "8px 0", marginBottom: 8,
         }}>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-3)", flexWrap: "wrap" }}>
             {!error && (
               <React.Fragment>
                 <span style={{ fontSize: 16, fontWeight: 600 }}>
@@ -254,7 +254,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
                 </span>
                 {facets.flatMap(facet => [...selectionFor(facet.key)].map(option => (
                   <button key={facet.key + option} onClick={() => toggleFacet(facet.key, option)} style={{
-                    display: "inline-flex", alignItems: "center", gap: 6, height: 24, padding: "0 6px 0 10px",
+                    display: "inline-flex", alignItems: "center", gap: "var(--sp-2)", height: 24, padding: "0 6px 0 10px",
                     borderRadius: "var(--r-pill)", border: "1px solid var(--pixi-navy-line)",
                     background: "var(--pixi-navy-soft)", color: "var(--pixi-navy)",
                     fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 600, cursor: "pointer",
@@ -267,7 +267,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
               </React.Fragment>
             )}
           </div>
-          <div style={{ display: "flex", gap: 8 }}>
+          <div style={{ display: "flex", gap: "var(--sp-2)" }}>
             <div style={{
               display: "inline-flex", borderRadius: "var(--r-sm)",
               border: "1px solid var(--border-subtle)", overflow: "hidden",
@@ -305,7 +305,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
               padding: "14px 16px", borderBottom: "1px solid var(--border-subtle)",
             }}>
               <span style={{ fontSize: 13, fontWeight: 600 }}>Filters</span>
-              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-3)" }}>
                 <button onClick={clearFacets} disabled={activeCount === 0} style={{
                   background: "transparent", border: "none", cursor: activeCount ? "pointer" : "default",
                   fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 500,
@@ -316,7 +316,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
                 }}><Icon name="close" size={16} /></button>
               </div>
             </div>
-            <div style={{ flex: 1, overflow: "auto", padding: "16px 14px", display: "flex", flexDirection: "column", gap: 22 }}>
+            <div style={{ flex: 1, overflow: "auto", padding: "16px 14px", display: "flex", flexDirection: "column", gap: "var(--sp-6)" }}>
               {facets.map(facet => (
                 <FacetSection key={facet.key} facet={facet} selected={selectionFor(facet.key)} onToggle={toggleFacet} counts={counts} />
               ))}
@@ -335,7 +335,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
             <div style={{ fontSize: 13, marginTop: 4 }}>Remove a filter to widen the search.</div>
           </div>
         ) : view === "grid" ? (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--sp-4)" }}>
             {filtered.map(study => <StudyCard key={study.id} study={study} onOpen={onOpenStudy} />)}
           </div>
         ) : (
@@ -353,7 +353,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
           right: showFilters && facets.length > 0 ? FILTER_DRAWER_WIDTH + 32 : 32,
           background: "var(--pixi-ink)", color: "var(--pixi-white)", borderRadius: "var(--r-xlg)",
           boxShadow: "0 8px 16px rgba(16,24,40,.10), 0 16px 40px rgba(16,24,40,.18)",
-          display: "flex", alignItems: "center", gap: 16, padding: "12px 16px",
+          display: "flex", alignItems: "center", gap: "var(--sp-4)", padding: "12px 16px",
         }}>
           <span style={{ fontSize: 13, fontWeight: 600 }}>
             {pickedStudies.length} dataset{pickedStudies.length === 1 ? "" : "s"} selected
@@ -369,7 +369,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
             height: 34, padding: "0 16px", borderRadius: "var(--r-sm)", cursor: "pointer",
             background: "var(--pixi-green)", border: "1px solid transparent", color: "var(--pixi-white)",
             fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 600,
-            display: "inline-flex", alignItems: "center", gap: 8,
+            display: "inline-flex", alignItems: "center", gap: "var(--sp-2)",
           }}>
             <Icon name="plus" size={16} /> 
           </button>
@@ -415,7 +415,7 @@ const StudiesList = ({ rows, onOpen, picked, onTogglePick, allPicked, onToggleAl
                 <span style={{ display: "inline-flex" }}><Check checked={isPicked} /></span>
               </td>
               <td className="pixi-td">
-                <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-1)" }}>
                   <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--fg-3)" }}>{study.id}</span>
                   <span style={{ fontWeight: 600, color: "var(--fg-1)" }}>{study.title}</span>
                 </div>
