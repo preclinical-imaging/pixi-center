@@ -77,13 +77,13 @@ const SubmitDatasetForm = ({ onSubmitted }) => {
   };
 
   return (
-    <section style={{ padding: "40px 40px 96px", maxWidth: 900, margin: "0 auto" }}>
+    <section style={{ padding: "var(--sp-10) var(--sp-10) var(--sp-24)", maxWidth: 900, margin: "0 auto" }}>
       <h1 style={{
-        margin: "14px 0 8px", fontFamily: "var(--font-display)",
+        margin: "var(--sp-4) 0 var(--sp-2)", fontFamily: "var(--font-display)",
         fontSize: 36, fontWeight: 600, letterSpacing: "-0.02em",
         color: "var(--fg-1)",
       }}>Submit a dataset</h1>
-      <p style={{ margin: "0 0 28px", fontSize: 15, color: "var(--fg-2)", lineHeight: 1.55}}>
+      <p style={{ marginBottom: "var(--sp-7)", fontSize: 15, color: "var(--fg-2)", lineHeight: 1.55}}>
         Propose a new dataset for inclusion in the PIXI Center library. Fields marked with an asterisk (*) are required.
       </p>
 
@@ -153,22 +153,22 @@ const SubmitDatasetForm = ({ onSubmitted }) => {
 };
 
 const SubmitDatasetThanks = () => (
-  <section style={{ padding: "40px 40px 96px", maxWidth: 900, margin: "0 auto" }}>
+  <section style={{ padding: "var(--sp-10) var(--sp-10) var(--sp-24)", maxWidth: 900, margin: "0 auto" }}>
     <div style={{
-      maxWidth: 560, margin: "64px auto 0", textAlign: "center",
-      background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: "48px 40px",
+      maxWidth: 560, margin: "var(--sp-16) auto 0", textAlign: "center",
+      background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: "var(--sp-12) var(--sp-10)",
     }}>
       <div style={{
         width: 56, height: 56, borderRadius: "50%", background: "var(--pixi-green-soft)",
-        display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 20px",
+        display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto var(--sp-5)",
       }}>
         <Icon name="check" size={26} color="var(--pixi-green-deep)" />
       </div>
       <h1 style={{
-        margin: "0 0 12px", fontFamily: "var(--font-display)",
+        margin: "0 0 var(--sp-3)", fontFamily: "var(--font-display)",
         fontSize: 24, fontWeight: 600, letterSpacing: "-0.01em",
       }}>Proposal submitted</h1>
-      <p style={{ margin: "0 0 28px", fontSize: 14, lineHeight: 1.6, color: "var(--fg-2)" }}>
+      <p style={{ marginBottom: "var(--sp-7)", fontSize: 14, lineHeight: 1.6, color: "var(--fg-2)" }}>
         Thank you for submitting your dataset proposal. PIXI Center administrators will be in touch to
         discuss next steps and data uploads.
       </p>

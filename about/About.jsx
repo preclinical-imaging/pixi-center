@@ -1,7 +1,7 @@
 // About page for PIXI Center
 
 const proseP = {
-  margin: "0 0 20px",
+  marginBottom: "var(--sp-5)",
   fontFamily: "var(--font-sans)",
   fontSize: 16,
   lineHeight: 1.65,
@@ -10,11 +10,11 @@ const proseP = {
 
 const AboutHeader = () => (
   <section style={{
-    padding: "72px 40px 8px",
+    padding: "var(--sp-108) var(--sp-10) var(--sp-2)",
     maxWidth: 760, margin: "0 auto",
   }}>
     <h1 style={{
-      margin: "14px 0 22px",
+      margin: "var(--sp-4) 0 var(--sp-6)",
       fontFamily: "var(--font-display)",
       fontSize: 44, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.1,
       color: "var(--fg-1)",
@@ -32,7 +32,7 @@ const AboutHeader = () => (
 );
 
 const Mission = () => (
-  <section style={{ padding: "8px 40px 56px", maxWidth: 760, margin: "0 auto" }}>
+  <section style={{ padding: "var(--sp-2) var(--sp-10) var(--sp-14)", maxWidth: 760, margin: "0 auto" }}>
     <p style={proseP}>
       The <a href="https://pixi-documentation.readthedocs.io/en/latest/" target="_blank" rel="noreferrer"
              style={{ color: "var(--pixi-navy)" }}>
@@ -72,11 +72,11 @@ const Mission = () => (
 
 const Contributing = () => (
   <section style={{
-    padding: "56px 40px 80px", maxWidth: 760, margin: "0 auto",
+    padding: "var(--sp-14) var(--sp-10) var(--sp-20)", maxWidth: 760, margin: "0 auto",
     borderTop: "1px solid var(--border-subtle)",
   }}>
     <h2 style={{
-      margin: "48px 0 20px",
+      margin: "var(--sp-12) 0 var(--sp-5)",
       fontFamily: "var(--font-display)",
       fontSize: 28, fontWeight: 600, letterSpacing: "-0.01em",
       color: "var(--fg-1)",
@@ -101,7 +101,7 @@ const Contributing = () => (
     <p style={proseP}>
       There are multiple ways to contribute your preclinical dataset to PIXI Center.
     </p>
-    <ol style={{ ...proseP, paddingLeft: 20, margin: "0 0 20px" }}>
+    <ol style={{ ...proseP, paddingLeft: 20, marginBottom: "var(--sp-5)" }}>
       <li style={{ marginBottom: 12 }}>
         If you have your own local collection of imaging and clinical data but have never
         used PIXI before, you can work with PIXI Center staff to get it imported into a

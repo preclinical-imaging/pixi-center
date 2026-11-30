@@ -38,13 +38,13 @@ const DiseaseAreaChart = ({ diseaseAreas }) => {
       background: "var(--pixi-white)",
       borderRadius: "var(--r-lg)",
       border: "1px solid var(--border-default)",
-      padding: "28px 28px 24px",
-      boxShadow: "0 24px 60px rgba(16,24,40,.10), 0 8px 20px rgba(16,24,40,.06)",
+      padding: "var(--sp-7) var(--sp-7) var(--sp-6)",
+      boxShadow: "0 var(--sp-6) var(--sp-15) rgba(16,24,40,.10), 0 var(--sp-2) var(--sp-5) rgba(16,24,40,.06)",
       display: "flex", flexDirection: "column", gap: "var(--sp-6)",
     }}>
       <div>
         <h3 style={{
-          margin: "10px 0 0", fontFamily: "var(--font-display)",
+          margin: "var(--sp-3) 0 0", fontFamily: "var(--font-display)",
           fontSize: 22, fontWeight: 600, letterSpacing: "-0.01em", color: "var(--fg-1)",
         }}>
           Most studied areas of disease by subject count

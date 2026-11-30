@@ -207,8 +207,8 @@ const SessionsByModalityChart = ({ modalities }) => {
       background: "var(--pixi-white)",
       borderRadius: "var(--r-xlg)",
       border: "1px solid var(--border-default)",
-      padding: "28px 28px 24px",
-      boxShadow: "0 24px 60px rgba(16,24,40,.10), 0 8px 20px rgba(16,24,40,.06)",
+      padding: "var(--sp-7) var(--sp-7) var(--sp-6)",
+      boxShadow: "0 var(--sp-6) var(--sp-15) rgba(16,24,40,.10), 0 var(--sp-2) var(--sp-5) rgba(16,24,40,.06)",
       display: "flex", flexDirection: "column", gap: "var(--sp-6)",
     }}>
       <div>
@@ -280,11 +280,11 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
 
   return (
     <div style={{ fontFamily: "var(--font-sans)" }}>
-      <div style={{ padding: "24px 40px", maxWidth: 1320, margin: "0 auto" }}>
+      <div style={{ padding: "var(--sp-6) var(--sp-10)", maxWidth: 1320, margin: "0 auto" }}>
         <h1 className="pixi-app-title" style={{ marginTop: 6, marginBottom: 24}}>Site Dashboard</h1>
 
-        <section style={{ marginBottom: 40 }}>
-          <h2 style={{ margin: "0 0 12px", fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600 }}>Data Snapshot</h2>
+        <section style={{ marginBottom: "var(--sp-10)" }}>
+          <h2 style={{ marginBottom: "var(--sp-3)", fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600 }}>Data Snapshot</h2>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: "var(--sp-4)", marginBottom: 28 }}>
             {[

@@ -1,7 +1,7 @@
 // StudyDetail — single study page. Header + tabs + subjects table.
 const Tab = ({ children, active, onClick, count }) => (
   <button onClick={onClick} style={{
-    height: 38, padding: "0 14px",
+    height: 38, padding: "0 var(--sp-4)x",
     background: "transparent", border: "none",
     borderBottom: `2px solid ${active ? "var(--pixi-navy)" : "transparent"}`,
     color: active ? "var(--pixi-navy)" : "var(--fg-2)",
@@ -12,7 +12,7 @@ const Tab = ({ children, active, onClick, count }) => (
     {children}
     {count != null && <span style={{
       fontSize: 11, color: "var(--fg-3)", fontFamily: "var(--font-mono)",
-      background: "var(--pixi-cloud)", padding: "1px 6px", borderRadius: "var(--r-xs)",
+      background: "var(--pixi-cloud)", padding: "1px var(--sp-2)", borderRadius: "var(--r-xs)",
     }}>{count}</span>}
   </button>
 );
@@ -23,7 +23,7 @@ const StudyDetail = ({ study }) => {
   return (
     <div style={{ fontFamily: "var(--font-sans)" }}>
       {/* Header */}
-      <div style={{ padding: "20px 32px 0", background: "var(--pixi-white)", borderBottom: "1px solid var(--border-subtle)" }}>
+      <div style={{ padding: "var(--sp-5) var(--sp-8) 0", background: "var(--pixi-white)", borderBottom: "1px solid var(--border-subtle)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--sp-6)", marginBottom: 16 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-3)", marginBottom: 6 }}>
@@ -45,7 +45,7 @@ const StudyDetail = ({ study }) => {
         </div>
 
         {/* Stats strip */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "var(--sp-6)", padding: "12px 0" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "var(--sp-6)", padding: "var(--sp-3) 0" }}>
           {[
             ["Subjects", study.subjects],
             ["Sessions", study.sessions],
@@ -73,7 +73,7 @@ const StudyDetail = ({ study }) => {
       </div>
 
       {/* Body */}
-      <div style={{ padding: "20px 32px" }}>
+      <div style={{ padding: "var(--sp-5) var(--sp-8)" }}>
         {tab === "overview" && <Overview study={study} />}
         {/* {tab === "subjects" && <SubjectsTable rows={SUBJECTS}/>} */}
         {tab === "terms" && <Terms study={study} />}
@@ -118,13 +118,13 @@ const Overview = ({ study }) => (
       </OverviewCard>
 
       <OverviewCard eyebrow="Abstract">
-        <p style={{ margin: "10px 0 0", fontSize: 14, lineHeight: 1.6, color: "var(--fg-2)" }}>
+        <p style={{ margin: "var(--sp-3) 0 0", fontSize: 14, lineHeight: 1.6, color: "var(--fg-2)" }}>
           {study.abstract}
         </p>
       </OverviewCard>
 
       <OverviewCard eyebrow="Data Citation">
-        <p style={{ margin: "10px 0 0", fontSize: 13, lineHeight: 1.6, color: "var(--fg-2)", fontStyle: "italic" }}>
+        <p style={{ margin: "var(--sp-3) 0 0", fontSize: 13, lineHeight: 1.6, color: "var(--fg-2)", fontStyle: "italic" }}>
           {study.dataCitation}
         </p>
         <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid var(--border-subtle)" }}>
@@ -148,7 +148,7 @@ const Overview = ({ study }) => (
           <a key={i} href={file.filepath} download
              style={{
                display: "flex", gap: "var(--sp-3)", alignItems: "center",
-               padding: "8px 10px", margin: "0 -10px", borderRadius: "var(--r-sm)",
+               padding: "var(--sp-2) var(--sp-3)", margin: "0 -10px", borderRadius: "var(--r-sm)",
                color: "var(--fg-2)", textDecoration: "none",
              }}
              onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-paper)"}
@@ -170,14 +170,14 @@ const Terms = ({ study }) => (
   <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "var(--sp-4)" }}>
     <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-4)" }}>
       <OverviewCard eyebrow="Terms Of Use">
-        <p style={{ margin: "10px 0 0", fontSize: 14, lineHeight: 1.6, color: "var(--fg-2)", maxWidth: 560 }}>
+        <p style={{ marginTop: "var(--sp-10)", fontSize: 14, lineHeight: 1.6, color: "var(--fg-2)", maxWidth: 560 }}>
           This dataset is being made available by PIXI Center and the institution named in the dataset abstract.
           Please use the Data Citation below and reference the <a href="/about/data-use-terms.html">CIRP Resource
           Sharing Policy</a>.
         </p>
       </OverviewCard>
       <OverviewCard eyebrow="Data Citation">
-        <p style={{ margin: "10px 0 0", fontSize: 13, lineHeight: 1.6, color: "var(--fg-2)", fontStyle: "italic" }}>
+        <p style={{ marginTop: "var(--sp-3)", fontSize: 13, lineHeight: 1.6, color: "var(--fg-2)", fontStyle: "italic" }}>
           {study.dataCitation}
         </p>
         <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid var(--border-subtle)" }}>
@@ -207,7 +207,7 @@ const KV = ({ label, value, mono }) => (
 const SubjectsTable = ({ rows, onOpen }) => (
   <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", overflow: "hidden" }}>
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between",
-      padding: "12px 16px", borderBottom: "1px solid var(--border-subtle)" }}>
+      padding: "var(--sp-3) var(--sp-4)", borderBottom: "1px solid var(--border-subtle)" }}>
       <div style={{ fontSize: 13, fontWeight: 600 }}>{rows.length} subjects</div>
       <div style={{ display: "flex", gap: "var(--sp-2)" }}>
         <Button variant="secondary" size="sm" icon="sliders">Filter</Button>

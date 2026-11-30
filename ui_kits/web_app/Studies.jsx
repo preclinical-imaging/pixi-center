@@ -144,14 +144,14 @@ const Check = ({ checked }) => (
 
 const FacetSection = ({ facet, selected, onToggle, counts }) => (
   <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-1)", minWidth: 0 }}>
-    <div className = "pixi-label" style={{padding: "0 4px 6px"}}>{facet.label}</div>
+    <div className = "pixi-label" style={{padding: "0 var(--sp-1) var(--sp-2)"}}>{facet.label}</div>
     {facet.options.map(option => {
       const isSelected = selected.has(option);
       return (
         <button key={option} onClick={() => onToggle(facet.key, option)}
           style={{
             display: "flex", alignItems: "center", gap: "var(--sp-2)",
-            padding: "6px 4px", border: "none", background: "transparent",
+            padding: "var(--sp-2) var(--sp-1)", border: "none", background: "transparent",
             cursor: "pointer", textAlign: "left", borderRadius: "var(--r-sm)",
             fontFamily: "var(--font-sans)",
           }}
@@ -234,7 +234,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
 
   return (
     <div style={{ fontFamily: "var(--font-sans)" }}>
-      <div style={{ padding: "24px 32px"}}>
+      <div style={{ padding: "var(--sp-6) var(--sp-8)"}}>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "var(--sp-4)", marginBottom: 8 }}>
           <div>
             <h1 className="pixi-app-title" style={{ marginTop: 6}}>Datasets</h1>
@@ -243,7 +243,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
 
         <div style={{
           display: "flex", alignItems: "center", justifyContent: "space-between",
-          gap: "var(--sp-3)", padding: "8px 0", marginBottom: 8,
+          gap: "var(--sp-3)", padding: "var(--sp-2) 0", marginBottom: 8,
         }}>
 
           <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-3)", flexWrap: "wrap" }}>
@@ -254,7 +254,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
                 </span>
                 {facets.flatMap(facet => [...selectionFor(facet.key)].map(option => (
                   <button key={facet.key + option} onClick={() => toggleFacet(facet.key, option)} style={{
-                    display: "inline-flex", alignItems: "center", gap: "var(--sp-2)", height: 24, padding: "0 6px 0 10px",
+                    display: "inline-flex", alignItems: "center", gap: "var(--sp-2)", height: 24, padding: "0 var(--sp-2) 0 var(--sp-3)",
                     borderRadius: "var(--r-pill)", border: "1px solid var(--pixi-navy-line)",
                     background: "var(--pixi-navy-soft)", color: "var(--pixi-navy)",
                     fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 600, cursor: "pointer",
@@ -302,7 +302,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
           }}>
             <div style={{
               display: "flex", alignItems: "center", justifyContent: "space-between",
-              padding: "14px 16px", borderBottom: "1px solid var(--border-subtle)",
+              padding: "var(--sp-3) var(--sp-4)", borderBottom: "1px solid var(--border-subtle)",
             }}>
               <span style={{ fontSize: 13, fontWeight: 600 }}>Filters</span>
               <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-3)" }}>
@@ -316,7 +316,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
                 }}><Icon name="close" size={16} /></button>
               </div>
             </div>
-            <div style={{ flex: 1, overflow: "auto", padding: "16px 14px", display: "flex", flexDirection: "column", gap: "var(--sp-6)" }}>
+            <div style={{ flex: 1, overflow: "auto", padding: "var(--sp-4) var(--sp-3)", display: "flex", flexDirection: "column", gap: "var(--sp-6)" }}>
               {facets.map(facet => (
                 <FacetSection key={facet.key} facet={facet} selected={selectionFor(facet.key)} onToggle={toggleFacet} counts={counts} />
               ))}
@@ -352,8 +352,8 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
           position: "fixed", left: 32, bottom: 20, zIndex: 30,
           right: showFilters && facets.length > 0 ? FILTER_DRAWER_WIDTH + 32 : 32,
           background: "var(--pixi-ink)", color: "var(--pixi-white)", borderRadius: "var(--r-xlg)",
-          boxShadow: "0 8px 16px rgba(16,24,40,.10), 0 16px 40px rgba(16,24,40,.18)",
-          display: "flex", alignItems: "center", gap: "var(--sp-4)", padding: "12px 16px",
+          boxShadow: "0 var(--sp-2) var(--sp-4) rgba(16,24,40,.10), 0 var(--sp-4) var(--sp-10) rgba(16,24,40,.18)",
+          display: "flex", alignItems: "center", gap: "var(--sp-4)", padding: "var(--sp-3) var(--sp-4)",
         }}>
           <span style={{ fontSize: 13, fontWeight: 600 }}>
             {pickedStudies.length} dataset{pickedStudies.length === 1 ? "" : "s"} selected
@@ -361,12 +361,12 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
           <span style={{ fontSize: 13, color: "rgba(255,255,255,.6)" }}>· {pickedSubjects} subjects</span>
           <div style={{ flex: 1 }} />
           <button onClick={() => setPicked(new Set())} style={{
-            height: 34, padding: "0 14px", borderRadius: "var(--r-sm)", cursor: "pointer",
+            height: 34, padding: "0 var(--sp-4)", borderRadius: "var(--r-sm)", cursor: "pointer",
             background: "transparent", border: "1px solid rgba(255,255,255,.22)", color: "var(--pixi-white)",
             fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 500,
           }}>Clear</button>
           <button onClick={() => alert(`Added ${pickedStudies.length} datasets (${pickedSubjects} subjects) to working set (mock)`)} style={{
-            height: 34, padding: "0 16px", borderRadius: "var(--r-sm)", cursor: "pointer",
+            height: 34, padding: "0 var(--sp-4)", borderRadius: "var(--r-sm)", cursor: "pointer",
             background: "var(--pixi-green)", border: "1px solid transparent", color: "var(--pixi-white)",
             fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 600,
             display: "inline-flex", alignItems: "center", gap: "var(--sp-2)",
@@ -389,7 +389,7 @@ const StudiesList = ({ rows, onOpen, picked, onTogglePick, allPicked, onToggleAl
       <thead>
         <tr>
           <th style={{
-            width: 44, padding: "10px 14px", textAlign: "left",
+            width: 44, padding: "var(--sp-3) var(--sp-4)", textAlign: "left",
             background: "var(--pixi-paper)", borderBottom: "1px solid var(--border-subtle)",
           }}>
             <button onClick={onToggleAll}

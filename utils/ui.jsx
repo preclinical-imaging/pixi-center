@@ -91,7 +91,7 @@ const Button = ({ children, variant = "secondary", size = "md", icon, onClick, t
       onMouseLeave={() => setHover(false)}
       style={{
         display: "inline-flex", alignItems: "center", gap: s.gap,
-        height: s.h, padding: `0 ${s.px}px`,
+        height: s.h, padding: `0 ${s.px}`,
         fontFamily: "var(--font-sans)", fontSize: s.fs, fontWeight: 500,
         borderRadius: "var(--r-sm)", border: `1px solid ${v.border}`,
         background: hover && !disabled ? v.hover : v.bg,
@@ -119,7 +119,7 @@ const Badge = ({ children, tone = "protected", dot }) => {
   return (
     <span style={{
       display: "inline-flex", alignItems: "center", gap: "var(--sp-2)",
-      height: 22, padding: "0 10px",
+      height: 22, padding: "0 var(--sp-3)",
       fontSize: 12, fontWeight: 600,
       textTransform: "capitalize",
       borderRadius: "var(--r-pill)", background: t.bg, color: t.color,
@@ -188,9 +188,9 @@ const Field = ({ label, value, onChange, placeholder, error, type = "text", requ
         onFocus={() => setFocus(true)}
         onBlur={() => setFocus(false)}
         style={{
-          height: 36, padding: "0 12px", borderRadius: "var(--r-sm)",
+          height: 36, padding: "0 var(--sp-3)", borderRadius: "var(--r-sm)",
           border: `1px solid ${error ? "var(--danger)" : focus ? "var(--pixi-navy)" : "var(--border-default)"}`,
-          boxShadow: focus ? "0 0 0 3px rgba(30,60,135,.20)" : "none",
+          boxShadow: focus ? "0 0 0 var(--sp-1) rgba(30,60,135,.20)" : "none",
           background: "var(--pixi-white)",
           fontFamily: "var(--font-sans)", fontSize: 14, color: "var(--fg-1)",
           outline: "none",
@@ -216,9 +216,9 @@ const TextArea = ({ label, value, onChange, placeholder, error, required, rows =
         onFocus={() => setFocus(true)}
         onBlur={() => setFocus(false)}
         style={{
-          padding: "10px 12px", borderRadius: "var(--r-sm)", resize: "vertical",
+          padding: "var(--sp-2) var(--sp-3)", borderRadius: "var(--r-sm)", resize: "vertical",
           border: `1px solid ${error ? "var(--danger)" : focus ? "var(--pixi-navy)" : "var(--border-default)"}`,
-          boxShadow: focus ? "0 0 0 3px rgba(30,60,135,.20)" : "none",
+          boxShadow: focus ? "0 0 0 var(--sp-1) rgba(30,60,135,.20)" : "none",
           background: "var(--pixi-white)",
           fontFamily: "var(--font-sans)", fontSize: 14, color: "var(--fg-1)",
           outline: "none", lineHeight: 1.5,
@@ -244,9 +244,9 @@ const Select = ({ label, value, onChange, options, placeholder = "Select…", er
           onFocus={() => setFocus(true)}
           onBlur={() => setFocus(false)}
           style={{
-            width: "100%", height: 36, padding: "0 32px 0 12px", borderRadius: "var(--r-sm)",
+            width: "100%", height: 36, padding: "0 var(--sp-8) 0 var(--sp-3)", borderRadius: "var(--r-sm)",
             border: `1px solid ${error ? "var(--danger)" : focus ? "var(--pixi-navy)" : "var(--border-default)"}`,
-            boxShadow: focus ? "0 0 0 3px rgba(30,60,135,.20)" : "none",
+            boxShadow: focus ? "0 0 0 var(--sp-1) rgba(30,60,135,.20)" : "none",
             background: "var(--pixi-white)", appearance: "none",
             fontFamily: "var(--font-sans)", fontSize: 14,
             color: value ? "var(--fg-1)" : "var(--fg-3)",
@@ -298,9 +298,9 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
         onClick={() => { setOpen(true); inputRef.current?.focus(); }}
         style={{
           display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)",
-          minHeight: 36, padding: "5px 8px", borderRadius: "var(--r-sm)", cursor: "text",
+          minHeight: 36, padding: "var(--sp-1) var(--sp-2)", borderRadius: "var(--r-sm)", cursor: "text",
           border: `1px solid ${error ? "var(--danger)" : open ? "var(--pixi-navy)" : "var(--border-default)"}`,
-          boxShadow: open ? "0 0 0 3px rgba(30,60,135,.20)" : "none",
+          boxShadow: open ? "0 0 0 var(--sp-1) rgba(30,60,135,.20)" : "none",
           background: "var(--pixi-white)",
         }}
       >
@@ -309,7 +309,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
             display: "inline-flex", alignItems: "center", gap: "var(--sp-1)",
             fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 500,
             color: "var(--pixi-navy)", background: "var(--pixi-navy-soft)",
-            borderRadius: "var(--r-sm)", padding: "3px 6px 3px 9px", lineHeight: 1.4,
+            borderRadius: "var(--r-sm)", padding: "var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-2)", lineHeight: 1.4,
           }}>
             {v}
             <button
@@ -342,18 +342,18 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
         <div style={{
           position: "absolute", top: "100%", left: 0, right: 0, marginTop: 4, zIndex: 20,
           background: "var(--pixi-white)", border: "1px solid var(--border-default)", borderRadius: "var(--r-md)",
-          boxShadow: "var(--shadow-sm, 0 4px 16px rgba(20,24,32,.12))",
+          boxShadow: "var(--shadow-sm, 0 var(--sp-1) var(--sp-4) rgba(20,24,32,.12))",
           maxHeight: 260, overflowY: "auto", padding: 4,
         }}>
           {filtered.length === 0 && (
-            <div style={{ padding: "10px 12px", fontSize: 13, color: "var(--fg-3)" }}>No matches</div>
+            <div style={{ padding: "var(--sp-2) var(--sp-3)", fontSize: 13, color: "var(--fg-3)" }}>No matches</div>
           )}
           {filtered.map(o => (
             <div
               key={o}
               onClick={() => add(o)}
               style={{
-                padding: "8px 10px", borderRadius: "var(--r-sm)", cursor: "pointer",
+                padding: "var(--sp-2) var(--sp-3)", borderRadius: "var(--r-sm)", cursor: "pointer",
                 fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--fg-1)",
               }}
               onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-cloud)"}
@@ -382,7 +382,7 @@ const Callout = ({ children, tone = "info" }) => {
       background: t.bg, 
       color: t.color,
       borderRadius: "var(--r-md)", 
-      padding: "12px 14px",
+      padding: "var(--sp-3) var(--sp-4)",
       fontFamily: "var(--font-sans)", 
       fontSize: 13, 
       lineHeight: 1.5,
@@ -402,7 +402,7 @@ const FormSection = ({ title, children }) => (
   <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: 24 }}>
     {title && (
       <h2 style={{
-        margin: "0 0 16px", 
+        marginBottom: "var(--sp-4)", 
         fontFamily: "var(--font-display)", 
         fontSize: 18, 
         fontWeight: 600,
@@ -450,7 +450,7 @@ const Institution = ({ institution }) => {
         display: "inline-flex", 
         alignItems: "center", 
         height: 22, 
-        padding: "0 9px",
+        padding: "0 var(--sp-2)",
         fontSize: 11, 
         fontWeight: 600, 
         letterSpacing: "0.04em",

@@ -21,7 +21,7 @@ const Hero = () => {
       gridTemplateColumns: "1.05fr 1fr",
       gap: "var(--sp-12)",
       alignItems: "center",
-      padding: "72px 40px 56px",
+      padding: "var(--sp-18) var(--sp-10) var(--sp-14)",
       maxWidth: 1320, margin: "0 auto",
     }}>
       <div>
@@ -30,7 +30,7 @@ const Hero = () => {
           A shared workbench for <span style={{color:"var(--pixi-navy)"}}>preclinical</span> imaging research.
         </h1>
         <p style={{
-          margin: "0 0 28px",
+          marginBottom: "var(--sp-7)",
           fontFamily: "var(--font-sans)",
           fontSize: 18, lineHeight: 1.55,
           color: "var(--fg-2)",
@@ -81,7 +81,7 @@ const FindCard = ({ icon, title, body }) => {
       style={{
         background: "var(--pixi-white)",
         border: `1px solid ${hover ? "var(--border-default)" : "var(--border-subtle)"}`,
-        borderRadius: "var(--r-lg)", padding: "26px 24px",
+        borderRadius: "var(--r-lg)", padding: "var(--sp-7) var(--sp-6)",
         display: "flex", flexDirection: "column", gap: "var(--sp-4)",
         boxShadow: hover ? "var(--shadow-sm)" : "none",
         transition: "box-shadow 120ms, border-color 120ms",
@@ -106,7 +106,7 @@ const FindCard = ({ icon, title, body }) => {
 };
 
 const FindSection = () => (
-  <section style={{ padding: "72px 40px 32px", maxWidth: 1320, margin: "0 auto" }}>
+  <section style={{ padding: "var(--sp-18) var(--sp-10) var(--sp-8)", maxWidth: 1320, margin: "0 auto" }}>
     <div style={{ marginBottom: 32 }}>
       <Eyebrow>Overview</Eyebrow>
       <h2 className="pixi-section-title" style={{ marginTop: 8, textWrap: "balance" }}>
@@ -204,7 +204,7 @@ const RecentSection = () => {
 
   return (
     <section style={{
-      padding: "32px 40px 72px", maxWidth: 1320, margin: "0 auto",
+      padding: "var(--sp-8) var(--sp-10) var(--sp-18)", maxWidth: 1320, margin: "0 auto",
     }}>
       <div style={{
         display: "flex", alignItems: "flex-end", justifyContent: "space-between",

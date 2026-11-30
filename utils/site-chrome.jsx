@@ -18,7 +18,7 @@ const TopNav = () => {
       borderBottom: "1px solid var(--border-subtle)",
       height: 64,
       display: "flex", alignItems: "center",
-      padding: "0 40px", gap: "var(--sp-8)",
+      padding: "0 var(--sp-10)", gap: "var(--sp-8)",
     }}>
       <a href="/home/index.html" style={{ textDecoration: "none", display: "inline-flex" }}>
         <Logo size={26} />
@@ -29,7 +29,7 @@ const TopNav = () => {
              onMouseEnter={() => setHover(label)}
              onMouseLeave={() => setHover(null)}
              style={{
-               padding: "8px 12px",
+               padding: "var(--sp-2) var(--sp-3)",
                fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 500,
                color: hover === label ? "var(--pixi-navy)" : "var(--fg-1)",
                textDecoration: "none",
@@ -48,7 +48,7 @@ const TopNav = () => {
         target="_blank"
         style={{
           display: "flex", alignItems: "center", gap: "var(--sp-2)",
-          height: 34, padding: "0 12px",
+          height: 34, padding: "0 var(--sp-3)",
           background: "var(--pixi-paper)",
           border: "1px solid var(--border-subtle)",
           borderRadius: "var(--r-sm)", width: 320,
@@ -72,7 +72,7 @@ const TopNav = () => {
 const Footer = () => (
   <footer style={{
     background: "var(--pixi-white)",
-    padding: "40px 40px 28px",
+    padding: "var(--sp-10) var(--sp-10) var(--sp-7)",
     fontFamily: "var(--font-sans)",
   }}>
     <div style={{ maxWidth: 1320, margin: "0 auto" }}>
@@ -84,13 +84,13 @@ const Footer = () => (
         <div style={{ flex: "1 1 240px", maxWidth: 420 }}>
           <Logo size={22} />
           <p style={{
-            margin: "12px 0 0", fontSize: 13, color: "var(--fg-3)", lineHeight: 1.55,
+            margin: "var(--sp-3) 0 0", fontSize: 13, color: "var(--fg-3)", lineHeight: 1.55,
           }}>
             PIXI Center is funded by NIH grants. Hosted in collaboration with contributing
             preclinical imaging core facilities.
           </p>
         </div>
-        <div style={{ display: "flex", gap: "24px 56px", flexWrap: "wrap", flex: "0 0 auto", maxWidth: "100%", marginLeft: "auto", justifyContent: "flex-end" }}>
+        <div style={{ display: "flex", gap: "var(--sp-6) var(--sp-14)", flexWrap: "wrap", flex: "0 0 auto", maxWidth: "100%", marginLeft: "auto", justifyContent: "flex-end" }}>
           {[
             ["Explore", [["Datasets", "/ui_kits/web_app/index.html"]]],
             ["About", [["About PIXI Center", "/about/index.html"], ["Data Use Agreement", "/about/data-use-terms.html"]]],
@@ -122,7 +122,7 @@ const Footer = () => (
         </div>
         <div style={{
           fontSize: 12, color: "var(--fg-3)",
-          padding: "4px 10px", border: "1px solid var(--border-subtle)",
+          padding: "var(--sp-1) var(--sp-3)", border: "1px solid var(--border-subtle)",
           borderRadius: "var(--r-pill)", background: "var(--pixi-paper)",
         }}>
           Funded by NIH grants
