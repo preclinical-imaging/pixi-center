@@ -93,7 +93,7 @@ const Button = ({ children, variant = "secondary", size = "md", icon, onClick, t
         display: "inline-flex", alignItems: "center", gap: s.gap,
         height: s.h, padding: `0 ${s.px}px`,
         fontFamily: "var(--font-sans)", fontSize: s.fs, fontWeight: 500,
-        borderRadius: 6, border: `1px solid ${v.border}`,
+        borderRadius: "--r-sm", border: `1px solid ${v.border}`,
         background: hover && !disabled ? v.hover : v.bg,
         color: v.color,
         cursor: disabled ? "not-allowed" : "pointer",
@@ -188,7 +188,7 @@ const Field = ({ label, value, onChange, placeholder, error, type = "text", requ
         onFocus={() => setFocus(true)}
         onBlur={() => setFocus(false)}
         style={{
-          height: 36, padding: "0 12px", borderRadius: 6,
+          height: 36, padding: "0 12px", borderRadius: "--r-sm",
           border: `1px solid ${error ? "var(--danger)" : focus ? "var(--pixi-navy)" : "var(--border-default)"}`,
           boxShadow: focus ? "0 0 0 3px rgba(30,60,135,.20)" : "none",
           background: "var(--pixi-white)",
@@ -216,7 +216,7 @@ const TextArea = ({ label, value, onChange, placeholder, error, required, rows =
         onFocus={() => setFocus(true)}
         onBlur={() => setFocus(false)}
         style={{
-          padding: "10px 12px", borderRadius: 6, resize: "vertical",
+          padding: "10px 12px", borderRadius: "--r-sm", resize: "vertical",
           border: `1px solid ${error ? "var(--danger)" : focus ? "var(--pixi-navy)" : "var(--border-default)"}`,
           boxShadow: focus ? "0 0 0 3px rgba(30,60,135,.20)" : "none",
           background: "var(--pixi-white)",
@@ -244,7 +244,7 @@ const Select = ({ label, value, onChange, options, placeholder = "Select…", er
           onFocus={() => setFocus(true)}
           onBlur={() => setFocus(false)}
           style={{
-            width: "100%", height: 36, padding: "0 32px 0 12px", borderRadius: 6,
+            width: "100%", height: 36, padding: "0 32px 0 12px", borderRadius: "--r-sm",
             border: `1px solid ${error ? "var(--danger)" : focus ? "var(--pixi-navy)" : "var(--border-default)"}`,
             boxShadow: focus ? "0 0 0 3px rgba(30,60,135,.20)" : "none",
             background: "var(--pixi-white)", appearance: "none",
@@ -298,7 +298,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
         onClick={() => { setOpen(true); inputRef.current?.focus(); }}
         style={{
           display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6,
-          minHeight: 36, padding: "5px 8px", borderRadius: 6, cursor: "text",
+          minHeight: 36, padding: "5px 8px", borderRadius: "--r-sm", cursor: "text",
           border: `1px solid ${error ? "var(--danger)" : open ? "var(--pixi-navy)" : "var(--border-default)"}`,
           boxShadow: open ? "0 0 0 3px rgba(30,60,135,.20)" : "none",
           background: "var(--pixi-white)",
@@ -309,7 +309,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
             display: "inline-flex", alignItems: "center", gap: 5,
             fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 500,
             color: "var(--pixi-navy)", background: "var(--pixi-navy-soft)",
-            borderRadius: 5, padding: "3px 6px 3px 9px", lineHeight: 1.4,
+            borderRadius: "--r-sm", padding: "3px 6px 3px 9px", lineHeight: 1.4,
           }}>
             {v}
             <button
@@ -317,7 +317,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
               onClick={(e) => { e.stopPropagation(); remove(v); }}
               style={{
                 display: "inline-flex", border: "none", background: "transparent",
-                color: "var(--pixi-navy)", cursor: "pointer", padding: 1, borderRadius: 3,
+                color: "var(--pixi-navy)", cursor: "pointer", padding: 1, borderRadius: "--r-xs",
               }}
             >
               <Icon name="close" size={11} />
@@ -341,7 +341,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
       {open && (
         <div style={{
           position: "absolute", top: "100%", left: 0, right: 0, marginTop: 4, zIndex: 20,
-          background: "var(--pixi-white)", border: "1px solid var(--border-default)", borderRadius: 8,
+          background: "var(--pixi-white)", border: "1px solid var(--border-default)", borderRadius: "--r-md",
           boxShadow: "var(--shadow-sm, 0 4px 16px rgba(20,24,32,.12))",
           maxHeight: 260, overflowY: "auto", padding: 4,
         }}>
@@ -353,7 +353,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
               key={o}
               onClick={() => add(o)}
               style={{
-                padding: "8px 10px", borderRadius: 5, cursor: "pointer",
+                padding: "8px 10px", borderRadius: "--r-sm", cursor: "pointer",
                 fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--fg-1)",
               }}
               onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-cloud)"}
@@ -381,7 +381,7 @@ const Callout = ({ children, tone = "info" }) => {
       alignItems: "flex-start",
       background: t.bg, 
       color: t.color,
-      borderRadius: 8, 
+      borderRadius: "--r-md", 
       padding: "12px 14px",
       fontFamily: "var(--font-sans)", 
       fontSize: 13, 
@@ -399,7 +399,7 @@ const Eyebrow = ({ children }) => (
 );
 
 const FormSection = ({ title, children }) => (
-  <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: 8, padding: 24 }}>
+  <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "--r-md", padding: 24 }}>
     {title && (
       <h2 style={{
         margin: "0 0 16px", 
@@ -456,7 +456,7 @@ const Institution = ({ institution }) => {
         letterSpacing: "0.04em",
         color: "var(--fg-2)", 
         background: "var(--pixi-cloud)", 
-        borderRadius: 4,
+        borderRadius: "--r-xs",
       }}>{institution}</span>
     )
   )

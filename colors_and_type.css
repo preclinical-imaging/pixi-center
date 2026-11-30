@@ -227,19 +227,13 @@
   color: var(--pixi-ink);
 }
 
-.pixi-td {
-  padding: 12px 14px; 
-  border-bottom: 1px solid var(--border-subtle);
-  vertical-align: middle;
-}
-
 .pixi-label,
 .pixi-label--num, 
 .pixi-label--tags,
 .pixi-th {
-  font-weight: 600; 
+  font-weight: 600;
   letter-spacing: var(--tr-label);
-  text-transform: uppercase; 
+  text-transform: uppercase;
   color: var(--fg-3);
   font-size: var(--fs-10);
 }
@@ -247,6 +241,11 @@
 .pixi-td,
 .pixi-th {
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.pixi-td {
+  padding: 12px 14px;
+  vertical-align: middle;
 }
 
 .pixi-th {

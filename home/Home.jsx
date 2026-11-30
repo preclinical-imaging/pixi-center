@@ -81,13 +81,13 @@ const FindCard = ({ icon, title, body }) => {
       style={{
         background: "var(--pixi-white)",
         border: `1px solid ${hover ? "var(--border-default)" : "var(--border-subtle)"}`,
-        borderRadius: 10, padding: "26px 24px",
+        borderRadius: "--r-lg", padding: "26px 24px",
         display: "flex", flexDirection: "column", gap: 14,
         boxShadow: hover ? "var(--shadow-sm)" : "none",
         transition: "box-shadow 120ms, border-color 120ms",
       }}>
       <div style={{
-        width: 44, height: 44, borderRadius: 8,
+        width: 44, height: 44, borderRadius: "--r-md",
         background: "var(--pixi-navy-soft)",
         color: "var(--pixi-navy)",
         display: "inline-flex", alignItems: "center", justifyContent: "center",
@@ -148,7 +148,7 @@ const DatasetCard = ({ study }) => {
          display: "flex", flexDirection: "column", gap: 14,
          padding: 18, background: "var(--pixi-white)",
          border: `1px solid ${hover ? "var(--border-default)" : "var(--border-subtle)"}`,
-         borderRadius: 8,
+         borderRadius: "--r-md",
          boxShadow: hover ? "var(--shadow-sm)" : "none",
          transition: "box-shadow 120ms, border-color 120ms",
          fontFamily: "var(--font-sans)",

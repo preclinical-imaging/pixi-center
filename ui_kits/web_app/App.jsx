@@ -205,7 +205,7 @@ const SessionsByModalityChart = ({ modalities }) => {
   return (
     <div style={{
       background: "var(--pixi-white)",
-      borderRadius: 12,
+      borderRadius: "--r-lg",
       border: "1px solid var(--border-default)",
       padding: "28px 28px 24px",
       boxShadow: "0 24px 60px rgba(16,24,40,.10), 0 8px 20px rgba(16,24,40,.06)",
@@ -228,14 +228,14 @@ const SessionsByModalityChart = ({ modalities }) => {
           }}>{Math.round(total).toLocaleString()}</text>
           <text x={cx} y={cy + 14} textAnchor="middle" style={{
             fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600,
-            letterSpacing: "0.08em", textTransform: "uppercase", fill: "var(--fg-3)",
+            letterSpacing: "var(--tr-label)", textTransform: "uppercase", fill: "var(--fg-3)",
           }}>Sessions</text>
         </svg>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 10, flex: "0 0 auto" }}>
           {pieChartSlices.map(s => (
             <div key={s.modality} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <span style={{ width: 10, height: 10, borderRadius: 3, background: s.color, flexShrink: 0 }} />
+              <span style={{ width: 10, height: 10, borderRadius: "--r-xs", background: s.color, flexShrink: 0 }} />
               <span style={{
                 fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 500, color: "var(--fg-1)", flex: 1,
               }}>{s.modality}</span>
@@ -296,7 +296,7 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
               ["Disease Areas", stats.diseaseAreas]
             ].map(([l, v]) => (
               <div key={l} style={{
-                background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: 8, padding: 16,
+                background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "--r-md", padding: 16,
               }}>
                 <div className = "pixi-label">{l}</div>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: 32, fontWeight: 600, letterSpacing: "-0.02em", color: "var(--fg-1)", fontVariantNumeric: "tabular-nums" }}>{v.toLocaleString()}</div>

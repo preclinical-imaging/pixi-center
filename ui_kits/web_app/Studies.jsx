@@ -84,7 +84,7 @@ const StudyCard = ({ study, onOpen }) => {
         textAlign: "left", padding: 18, gap: 14,
         background: "var(--pixi-white)",
         border: `1px solid ${hover ? "var(--border-default)" : "var(--border-subtle)"}`,
-        borderRadius: 8, cursor: "pointer",
+        borderRadius: "--r-md", cursor: "pointer",
         display: "flex", flexDirection: "column",
         boxShadow: hover ? "var(--shadow-sm)" : "none",
         transition: "box-shadow 120ms, border-color 120ms",
@@ -132,7 +132,7 @@ const StudyCard = ({ study, onOpen }) => {
 
 const Check = ({ checked }) => (
   <span style={{
-    width: 16, height: 16, borderRadius: 4, flexShrink: 0,
+    width: 16, height: 16, borderRadius: "--r-xs", flexShrink: 0,
     border: `1.5px solid ${checked ? "var(--pixi-navy)" : "var(--border-strong)"}`,
     background: checked ? "var(--pixi-navy)" : "var(--pixi-white)",
     display: "inline-flex", alignItems: "center", justifyContent: "center",
@@ -152,7 +152,7 @@ const FacetSection = ({ facet, selected, onToggle, counts }) => (
           style={{
             display: "flex", alignItems: "center", gap: 9,
             padding: "6px 4px", border: "none", background: "transparent",
-            cursor: "pointer", textAlign: "left", borderRadius: 5,
+            cursor: "pointer", textAlign: "left", borderRadius: "--r-sm",
             fontFamily: "var(--font-sans)",
           }}
           onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-cloud)"}
@@ -269,7 +269,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
           </div>
           <div style={{ display: "flex", gap: 8 }}>
             <div style={{
-              display: "inline-flex", borderRadius: 6,
+              display: "inline-flex", borderRadius: "--r-sm",
               border: "1px solid var(--border-subtle)", overflow: "hidden",
             }}>
               <button onClick={() => onViewChange("grid")} style={{
@@ -351,7 +351,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
         <div style={{
           position: "fixed", left: 32, bottom: 20, zIndex: 30,
           right: showFilters && facets.length > 0 ? FILTER_DRAWER_WIDTH + 32 : 32,
-          background: "var(--pixi-ink)", color: "var(--pixi-white)", borderRadius: 10,
+          background: "var(--pixi-ink)", color: "var(--pixi-white)", borderRadius: "--r-lg",
           boxShadow: "0 8px 16px rgba(16,24,40,.10), 0 16px 40px rgba(16,24,40,.18)",
           display: "flex", alignItems: "center", gap: 16, padding: "12px 16px",
         }}>
@@ -361,12 +361,12 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
           <span style={{ fontSize: 13, color: "rgba(255,255,255,.6)" }}>· {pickedSubjects} subjects</span>
           <div style={{ flex: 1 }} />
           <button onClick={() => setPicked(new Set())} style={{
-            height: 34, padding: "0 14px", borderRadius: 6, cursor: "pointer",
+            height: 34, padding: "0 14px", borderRadius: "--r-sm", cursor: "pointer",
             background: "transparent", border: "1px solid rgba(255,255,255,.22)", color: "var(--pixi-white)",
             fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 500,
           }}>Clear</button>
           <button onClick={() => alert(`Added ${pickedStudies.length} datasets (${pickedSubjects} subjects) to working set (mock)`)} style={{
-            height: 34, padding: "0 16px", borderRadius: 6, cursor: "pointer",
+            height: 34, padding: "0 16px", borderRadius: "--r-sm", cursor: "pointer",
             background: "var(--pixi-green)", border: "1px solid transparent", color: "var(--pixi-white)",
             fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 600,
             display: "inline-flex", alignItems: "center", gap: 8,
@@ -382,7 +382,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
 
 const StudiesList = ({ rows, onOpen, picked, onTogglePick, allPicked, onToggleAll}) => (
   <div style={{
-    background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: 8,
+    background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "--r-md",
     overflow: "hidden",
   }}>
     <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-sans)", fontSize: 13 }}>
