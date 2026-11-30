@@ -9,7 +9,7 @@ const proseP = {
 };
 
 const proseLi = {
-  marginBottom: 14,
+  marginBottom: "var(--sp-4)",
 };
 
 const DataUseTermsHeader = () => (
@@ -78,7 +78,7 @@ const DataUseTermsList = () => (
       Data use terms
     </h2>
     <p style={proseP}>Data use terms are as follows:</p>
-    <ul style={{ ...proseP, paddingLeft: 20, marginBottom: "var(--sp-5)" }}>
+    <ul style={{ ...proseP, paddingLeft: "var(--sp-5)", marginBottom: "var(--sp-5)" }}>
       <li style={proseLi}>
         Acknowledge the Washington University Co-Clinical Imaging Research Resource
         (WU-C2IR2), including grant U24CA209837, when publicly presenting any results or
@@ -113,7 +113,7 @@ const GuidingPrinciples = () => (
       Guiding principles
     </h2>
     <p style={proseP}>The guiding principles are as follows:</p>
-    <ul style={{ ...proseP, paddingLeft: 20, margin: 0 }}>
+    <ul style={{ ...proseP, paddingLeft: "var(--sp-5)", margin: 0 }}>
       <li style={proseLi}>
         Fairness, collegiality, and cooperation in the joint pursuit of scientific
         advancement. The CIRP encourages use of resources generated within the CIRP

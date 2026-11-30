@@ -24,16 +24,16 @@ const StudyDetail = ({ study }) => {
     <div style={{ fontFamily: "var(--font-sans)" }}>
       {/* Header */}
       <div style={{ padding: "var(--sp-5) var(--sp-8) 0", background: "var(--pixi-white)", borderBottom: "1px solid var(--border-subtle)" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--sp-6)", marginBottom: 16 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--sp-6)", marginBottom: "var(--sp-4)" }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-3)", marginBottom: 6 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-3)", marginBottom: "var(--sp-2)" }}>
               <Eyebrow >{study.id}</Eyebrow>
               <span style={{ color: "var(--fg-4)" }}>·</span>
               <Eyebrow>{study.areaOfStudy}</Eyebrow>
               <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
             </div>
             <h1 className = "pixi-app-title">{study.title}</h1>
-            <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-4)", marginTop: 10, color: "var(--fg-3)", fontSize: 13 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-4)", marginTop: "var(--sp-3)", color: "var(--fg-3)", fontSize: 13 }}>
               <Institution  institution={study.institution}/>
               <span>·</span>
               <span>Last Updated {study.updated}</span>
@@ -79,12 +79,12 @@ const StudyDetail = ({ study }) => {
         {tab === "terms" && <Terms study={study} />}
         {tab !== "subjects" && tab !== "overview" && tab !== "terms" && (
           <div style={{
-            padding: 60, textAlign: "center", background: "var(--pixi-white)",
+            padding: "var(--sp-16)", textAlign: "center", background: "var(--pixi-white)",
             border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", color: "var(--fg-3)",
           }}>
             <Icon name="layers" size={32} color="var(--pixi-mist)" />
-            <div style={{ marginTop: 10, fontWeight: 600, color: "var(--fg-2)" }}>{tab[0].toUpperCase() + tab.slice(1)}</div>
-            <div style={{ fontSize: 13, marginTop: 4 }}>Tab content not part of this kit.</div>
+            <div style={{ marginTop: "var(--sp-3)", fontWeight: 600, color: "var(--fg-2)" }}>{tab[0].toUpperCase() + tab.slice(1)}</div>
+            <div style={{ fontSize: 13, marginTop: "var(--sp-1)" }}>Tab content not part of this kit.</div>
           </div>
         )}
       </div>
@@ -94,7 +94,7 @@ const StudyDetail = ({ study }) => {
 };
 
 const OverviewCard = ({ eyebrow, children }) => (
-  <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: 20 }}>
+  <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: "var(--sp-5)" }}>
     <Eyebrow>{eyebrow}</Eyebrow>
     {children}
   </div>
@@ -127,7 +127,7 @@ const Overview = ({ study }) => (
         <p style={{ margin: "var(--sp-3) 0 0", fontSize: 13, lineHeight: 1.6, color: "var(--fg-2)", fontStyle: "italic" }}>
           {study.dataCitation}
         </p>
-        <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid var(--border-subtle)" }}>
+        <div style={{ marginTop: "var(--sp-4)", paddingTop: "var(--sp-4)", borderTop: "1px solid var(--border-subtle)" }}>
           <KV
             label="DOI"
             mono
@@ -141,9 +141,9 @@ const Overview = ({ study }) => (
         </div>
       </OverviewCard>
     </div>
-    <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: 20 }}>
+    <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: "var(--sp-5)" }}>
       <Eyebrow>Resource files</Eyebrow>
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-3)", marginTop: 12 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-3)", marginTop: "var(--sp-3)" }}>
         {(study.resources || []).map((file, i) => (
           <a key={i} href={file.filepath} download
              style={{
@@ -180,7 +180,7 @@ const Terms = ({ study }) => (
         <p style={{ marginTop: "var(--sp-3)", fontSize: 13, lineHeight: 1.6, color: "var(--fg-2)", fontStyle: "italic" }}>
           {study.dataCitation}
         </p>
-        <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid var(--border-subtle)" }}>
+        <div style={{ marginTop: "var(--sp-4)", paddingTop: "var(--sp-4)", borderTop: "1px solid var(--border-subtle)" }}>
           <KV
             label="DOI"
             mono

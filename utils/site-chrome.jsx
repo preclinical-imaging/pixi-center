@@ -23,7 +23,7 @@ const TopNav = () => {
       <a href="/home/index.html" style={{ textDecoration: "none", display: "inline-flex" }}>
         <Logo size={26} />
       </a>
-      <nav style={{ display: "flex", gap: "var(--sp-1)", marginLeft: 16 }}>
+      <nav style={{ display: "flex", gap: "var(--sp-1)", marginLeft: "var(--sp-4)" }}>
         {NAV.map(({ label, href }) => (
           <a key={label} href={href}
              onMouseEnter={() => setHover(label)}
@@ -79,7 +79,7 @@ const Footer = () => (
       <div style={{
         display: "flex", justifyContent: "space-between",
         alignItems: "flex-start", gap: "var(--sp-8)", flexWrap: "wrap",
-        paddingBottom: 24, borderBottom: "1px solid var(--border-subtle)",
+        paddingBottom: "var(--sp-6)", borderBottom: "1px solid var(--border-subtle)",
       }}>
         <div style={{ flex: "1 1 240px", maxWidth: 420 }}>
           <Logo size={22} />
@@ -110,7 +110,7 @@ const Footer = () => (
 
       <div style={{
         display: "flex", justifyContent: "space-between", alignItems: "center",
-        gap: "var(--sp-4)", paddingTop: 20, flexWrap: "wrap",
+        gap: "var(--sp-4)", paddingTop: "var(--sp-5)", flexWrap: "wrap",
       }}>
         <div style={{ fontSize: 12, color: "var(--fg-3)" }}>
           © 2026 PIXI Center. All rights reserved.

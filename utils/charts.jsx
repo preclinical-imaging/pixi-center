@@ -39,7 +39,7 @@ const DiseaseAreaChart = ({ diseaseAreas }) => {
       borderRadius: "var(--r-lg)",
       border: "1px solid var(--border-default)",
       padding: "var(--sp-7) var(--sp-7) var(--sp-6)",
-      boxShadow: "0 var(--sp-6) var(--sp-15) rgba(16,24,40,.10), 0 var(--sp-2) var(--sp-5) rgba(16,24,40,.06)",
+      boxShadow: "0 var(--sp-6) var(--sp-16) rgba(16,24,40,.10), 0 var(--sp-2) var(--sp-5) rgba(16,24,40,.06)",
       display: "flex", flexDirection: "column", gap: "var(--sp-6)",
     }}>
       <div>

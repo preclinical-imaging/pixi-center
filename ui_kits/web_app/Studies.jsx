@@ -81,7 +81,7 @@ const StudyCard = ({ study, onOpen }) => {
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       style={{
-        textAlign: "left", padding: 18, gap: "var(--sp-4)",
+        textAlign: "left", padding: "var(--sp-4)", gap: "var(--sp-4)",
         background: "var(--pixi-white)",
         border: `1px solid ${hover ? "var(--border-default)" : "var(--border-subtle)"}`,
         borderRadius: "var(--r-md)", cursor: "pointer",
@@ -95,7 +95,7 @@ const StudyCard = ({ study, onOpen }) => {
         <div style={{ minWidth: 0 }}>
           <Eyebrow>{study.id} · {study.areaOfStudy}</Eyebrow>
           <div style={{
-            marginTop: 6,
+            marginTop: "var(--sp-2)",
             fontFamily: "var(--font-sans)", fontSize: 18, fontWeight: 600,
             letterSpacing: "-0.01em", color: "var(--fg-1)",
             lineHeight: 1.25,
@@ -105,7 +105,7 @@ const StudyCard = ({ study, onOpen }) => {
       </div>
       <div style={{
         display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "var(--sp-3)",
-        paddingTop: 12, borderTop: "1px solid var(--border-subtle)",
+        paddingTop: "var(--sp-3)", borderTop: "1px solid var(--border-subtle)",
       }}>
         <div>
           <div className="pixi-label--num">Subjects</div>
@@ -235,15 +235,15 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
   return (
     <div style={{ fontFamily: "var(--font-sans)" }}>
       <div style={{ padding: "var(--sp-6) var(--sp-8)"}}>
-        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "var(--sp-4)", marginBottom: 8 }}>
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "var(--sp-4)", marginBottom: "var(--sp-2)" }}>
           <div>
-            <h1 className="pixi-app-title" style={{ marginTop: 6}}>Datasets</h1>
+            <h1 className="pixi-app-title" style={{ marginTop: "var(--sp-2)"}}>Datasets</h1>
           </div>
         </div>
 
         <div style={{
           display: "flex", alignItems: "center", justifyContent: "space-between",
-          gap: "var(--sp-3)", padding: "var(--sp-2) 0", marginBottom: 8,
+          gap: "var(--sp-3)", padding: "var(--sp-2) 0", marginBottom: "var(--sp-2)",
         }}>
 
           <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-3)", flexWrap: "wrap" }}>
@@ -325,14 +325,14 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
         )}
 
         {error ? (
-          <div style={{ padding: 24, color: "var(--danger)", fontSize: 14 }}>
+          <div style={{ padding: "var(--sp-6)", color: "var(--danger)", fontSize: 14 }}>
             Couldn't load studies from PIXI backend.
           </div>
         ) : filtered.length === 0 ? (
-          <div style={{ padding: 48, textAlign: "center", color: "var(--fg-3)" }}>
+          <div style={{ padding: "var(--sp-12)", textAlign: "center", color: "var(--fg-3)" }}>
             <Icon name="search" size={24} color="var(--pixi-mist)" />
-            <div style={{ marginTop: 10, fontWeight: 600, color: "var(--fg-2)" }}>No datasets match these filters</div>
-            <div style={{ fontSize: 13, marginTop: 4 }}>Remove a filter to widen the search.</div>
+            <div style={{ marginTop: "var(--sp-3)", fontWeight: 600, color: "var(--fg-2)" }}>No datasets match these filters</div>
+            <div style={{ fontSize: 13, marginTop: "var(--sp-1)" }}>Remove a filter to widen the search.</div>
           </div>
         ) : view === "grid" ? (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--sp-4)" }}>
@@ -351,7 +351,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
         <div style={{
           position: "fixed", left: 32, bottom: 20, zIndex: 30,
           right: showFilters && facets.length > 0 ? FILTER_DRAWER_WIDTH + 32 : 32,
-          background: "var(--pixi-ink)", color: "var(--pixi-white)", borderRadius: "var(--r-xlg)",
+          background: "var(--pixi-ink)", color: "var(--pixi-white)", borderRadius: "var(--r-xl)",
           boxShadow: "0 var(--sp-2) var(--sp-4) rgba(16,24,40,.10), 0 var(--sp-4) var(--sp-10) rgba(16,24,40,.18)",
           display: "flex", alignItems: "center", gap: "var(--sp-4)", padding: "var(--sp-3) var(--sp-4)",
         }}>
@@ -410,7 +410,7 @@ const StudiesList = ({ rows, onOpen, picked, onTogglePick, allPicked, onToggleAl
             <tr key={study.id} onClick={() => onOpen(study)} style={{ cursor: "pointer" }}
                 onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-paper)"}
                 onMouseLeave={e => e.currentTarget.style.background = "var(--pixi-white)"}>
-              <td className="pixi-td" style={{ paddingLeft: 16 }}
+              <td className="pixi-td" style={{ paddingLeft: "var(--sp-4)" }}
                   onClick={e => { e.stopPropagation(); onTogglePick(study.id); }}>
                 <span style={{ display: "inline-flex" }}><Check checked={isPicked} /></span>
               </td>

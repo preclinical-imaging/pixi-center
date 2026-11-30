@@ -340,10 +340,10 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
       {error && <span style={{ fontSize: 12, color: "var(--danger)" }}>{error}</span>}
       {open && (
         <div style={{
-          position: "absolute", top: "100%", left: 0, right: 0, marginTop: 4, zIndex: 20,
+          position: "absolute", top: "100%", left: 0, right: 0, marginTop: "var(--sp-1)", zIndex: 20,
           background: "var(--pixi-white)", border: "1px solid var(--border-default)", borderRadius: "var(--r-md)",
           boxShadow: "var(--shadow-sm, 0 var(--sp-1) var(--sp-4) rgba(20,24,32,.12))",
-          maxHeight: 260, overflowY: "auto", padding: 4,
+          maxHeight: 260, overflowY: "auto", padding: "var(--sp-1)",
         }}>
           {filtered.length === 0 && (
             <div style={{ padding: "var(--sp-2) var(--sp-3)", fontSize: 13, color: "var(--fg-3)" }}>No matches</div>
@@ -399,7 +399,7 @@ const Eyebrow = ({ children }) => (
 );
 
 const FormSection = ({ title, children }) => (
-  <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: 24 }}>
+  <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: "var(--sp-6)" }}>
     {title && (
       <h2 style={{
         marginBottom: "var(--sp-4)", 

@@ -205,14 +205,14 @@ const SessionsByModalityChart = ({ modalities }) => {
   return (
     <div style={{
       background: "var(--pixi-white)",
-      borderRadius: "var(--r-xlg)",
+      borderRadius: "var(--r-xl)",
       border: "1px solid var(--border-default)",
       padding: "var(--sp-7) var(--sp-7) var(--sp-6)",
-      boxShadow: "0 var(--sp-6) var(--sp-15) rgba(16,24,40,.10), 0 var(--sp-2) var(--sp-5) rgba(16,24,40,.06)",
+      boxShadow: "0 var(--sp-6) var(--sp-16) rgba(16,24,40,.10), 0 var(--sp-2) var(--sp-5) rgba(16,24,40,.06)",
       display: "flex", flexDirection: "column", gap: "var(--sp-6)",
     }}>
       <div>
-        <h3 className="pixi-card-title" style={{ marginTop: 10}}>Sessions by modality</h3>
+        <h3 className="pixi-card-title" style={{ marginTop: "var(--sp-3)"}}>Sessions by modality</h3>
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-8)"}}>
@@ -281,12 +281,12 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
   return (
     <div style={{ fontFamily: "var(--font-sans)" }}>
       <div style={{ padding: "var(--sp-6) var(--sp-10)", maxWidth: 1320, margin: "0 auto" }}>
-        <h1 className="pixi-app-title" style={{ marginTop: 6, marginBottom: 24}}>Site Dashboard</h1>
+        <h1 className="pixi-app-title" style={{ marginTop: "var(--sp-2)", marginBottom: "var(--sp-6)"}}>Site Dashboard</h1>
 
         <section style={{ marginBottom: "var(--sp-10)" }}>
           <h2 style={{ marginBottom: "var(--sp-3)", fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600 }}>Data Snapshot</h2>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: "var(--sp-4)", marginBottom: 28 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: "var(--sp-4)", marginBottom: "var(--sp-7)" }}>
             {[
               ["Institutions", stats.institutions],
               ["Datasets", stats.datasets],

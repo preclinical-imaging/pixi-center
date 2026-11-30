@@ -26,7 +26,7 @@ const Hero = () => {
     }}>
       <div>
         <Eyebrow >Preclinical research · open data</Eyebrow>
-        <h1 className = "pixi-display" style={{ marginTop: 14, marginBottom: 18}}>
+        <h1 className = "pixi-display" style={{ marginTop: "var(--sp-3)", marginBottom: "var(--sp-4)"}}>
           A shared workbench for <span style={{color:"var(--pixi-navy)"}}>preclinical</span> imaging research.
         </h1>
         <p style={{
@@ -47,7 +47,7 @@ const Hero = () => {
         </div>
         <div style={{
           display: "flex", gap: "var(--sp-6)", marginTop: 36,
-          paddingTop: 20, borderTop: "1px solid var(--border-subtle)",
+          paddingTop: "var(--sp-5)", borderTop: "1px solid var(--border-subtle)",
         }}>
           {[
             ["Institutions", stats.institutions],
@@ -107,9 +107,9 @@ const FindCard = ({ icon, title, body }) => {
 
 const FindSection = () => (
   <section style={{ padding: "var(--sp-18) var(--sp-10) var(--sp-8)", maxWidth: 1320, margin: "0 auto" }}>
-    <div style={{ marginBottom: 32 }}>
+    <div style={{ marginBottom: "var(--sp-8)" }}>
       <Eyebrow>Overview</Eyebrow>
-      <h2 className="pixi-section-title" style={{ marginTop: 8, textWrap: "balance" }}>
+      <h2 className="pixi-section-title" style={{ marginTop: "var(--sp-2)", textWrap: "balance" }}>
         What can I find in PIXI Center?
       </h2>
     </div>
@@ -146,7 +146,7 @@ const DatasetCard = ({ study }) => {
        style={{
          textDecoration: "none", color: "inherit",
          display: "flex", flexDirection: "column", gap: "var(--sp-4)",
-         padding: 18, background: "var(--pixi-white)",
+         padding: "var(--sp-4)", background: "var(--pixi-white)",
          border: `1px solid ${hover ? "var(--border-default)" : "var(--border-subtle)"}`,
          borderRadius: "var(--r-md)",
          boxShadow: hover ? "var(--shadow-sm)" : "none",
@@ -163,12 +163,12 @@ const DatasetCard = ({ study }) => {
             fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 600,
             letterSpacing: "-0.01em", lineHeight: 1.25, color: "var(--fg-1)",
           }}>{study.title}</div>
-          <div style={{ fontSize: 12, color: "var(--fg-3)", marginTop: 4 }}>{study.areaOfStudy}</div>
+          <div style={{ fontSize: 12, color: "var(--fg-3)", marginTop: "var(--sp-1)" }}>{study.areaOfStudy}</div>
         </div>
       </div>
       <div style={{
         display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "var(--sp-3)",
-        paddingTop: 10, borderTop: "1px solid var(--border-subtle)",
+        paddingTop: "var(--sp-3)", borderTop: "1px solid var(--border-subtle)",
       }}>
         <div>
           <div className="pixi-label--num">Subjects</div>
@@ -208,11 +208,11 @@ const RecentSection = () => {
     }}>
       <div style={{
         display: "flex", alignItems: "flex-end", justifyContent: "space-between",
-        gap: "var(--sp-6)", marginBottom: 24, flexWrap: "wrap",
+        gap: "var(--sp-6)", marginBottom: "var(--sp-6)", flexWrap: "wrap",
       }}>
         <div style={{ flex: "1 1 auto", minWidth: 0 }}>
           <Eyebrow>Studies · recent</Eyebrow>
-          <h2 className="pixi-section-title" style={{ marginTop: 8, whiteSpace: "nowrap" }}>
+          <h2 className="pixi-section-title" style={{ marginTop: "var(--sp-2)", whiteSpace: "nowrap" }}>
             Recent datasets
           </h2>
         </div>
@@ -222,7 +222,7 @@ const RecentSection = () => {
         {recent.map(study => <DatasetCard key={study.id} study={study} />)}
       </div>
 
-      <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}>
+      <div style={{ display: "flex", justifyContent: "center", marginTop: "var(--sp-8)" }}>
         <a href="/ui_kits/web_app/index.html"><Button variant="primary" size="lg" icon="arrowRight">Browse datasets</Button></a>
       </div>
     </section>

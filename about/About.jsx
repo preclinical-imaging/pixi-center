@@ -10,7 +10,7 @@ const proseP = {
 
 const AboutHeader = () => (
   <section style={{
-    padding: "var(--sp-108) var(--sp-10) var(--sp-2)",
+    padding: "var(--sp-18) var(--sp-10) var(--sp-2)",
     maxWidth: 760, margin: "0 auto",
   }}>
     <h1 style={{
@@ -57,7 +57,7 @@ const Mission = () => (
       enables centralized learning to apply AI pipelines, taking advantage of the
       computational environment in PIXI.
     </p>
-    <p style={{ ...proseP, marginBottom: 32 }}>
+    <p style={{ ...proseP, marginBottom: "var(--sp-8)" }}>
       Overall, the next development of PIXI is expected to have a profound impact on
       management of preclinical imaging datasets and associated correlative data (e.g.,
       -OMICS, spatial) as well as advanced needs in computational preclinical imaging and
@@ -101,8 +101,8 @@ const Contributing = () => (
     <p style={proseP}>
       There are multiple ways to contribute your preclinical dataset to PIXI Center.
     </p>
-    <ol style={{ ...proseP, paddingLeft: 20, marginBottom: "var(--sp-5)" }}>
-      <li style={{ marginBottom: 12 }}>
+    <ol style={{ ...proseP, paddingLeft: "var(--sp-5)", marginBottom: "var(--sp-5)" }}>
+      <li style={{ marginBottom: "var(--sp-3)" }}>
         If you have your own local collection of imaging and clinical data but have never
         used PIXI before, you can work with PIXI Center staff to get it imported into a
         new project in the backing PIXI application.
@@ -112,7 +112,7 @@ const Contributing = () => (
         Project Sync (XSync) plugin to publish your dataset to PIXI Center.
       </li>
     </ol>
-    <p style={{ ...proseP, marginBottom: 32 }}>
+    <p style={{ ...proseP, marginBottom: "var(--sp-8)" }}>
       Both methods of contributing begin with filling out an application to submit your
       dataset.
     </p>
