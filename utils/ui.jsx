@@ -422,8 +422,8 @@ const Row = ({ children, cols = 2}) => (
 
 const Modalities = ({ modalities, size }) => {
   const MODALITY_SIZES = {
-    small: { fontSize: 11, pading: "2px 6px", radius: 4},
-    large: { fontSize: 13, pading: "3px 9px", radius: 5},
+    small: { fontSize: 11, padding: "2px 6px", radius: "var(--r-xs)"},
+    large: { fontSize: 13, padding: "3px 9px", radius: "var(--r-sm)"},
   };
   const modalitySize = MODALITY_SIZES[size];
   return (
@@ -436,7 +436,7 @@ const Modalities = ({ modalities, size }) => {
           color: "var(--pixi-navy)", 
           background: "var(--pixi-navy-soft)",
           borderRadius: modalitySize.radius, 
-          padding: "2px 6px", 
+          padding: modalitySize.padding, 
           lineHeight: 1.4,
         }}>{modality}</span>
       ))}
