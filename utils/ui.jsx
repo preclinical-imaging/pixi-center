@@ -434,16 +434,21 @@ const StudyCard = ({ study, href, onOpen }) => {
         fontFamily: "var(--font-sans)",
       }}
     >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--sp-3)" }}>
-        <div style={{ minWidth: 0 }}>
-          <Eyebrow>{study.id} · {study.areaOfStudy}</Eyebrow>
-          <div style={{
-            marginTop: "var(--sp-2)",
+      <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-3)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-3)" }}>
+          <Eyebrow>{study.id}</Eyebrow>
+          <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
+        </div>
+        <div>
+          <div title={study.title} style={{
+            display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden",
             fontFamily: "var(--font-display)", fontSize: "var(--fs-16)", fontWeight: 600,
             letterSpacing: "-0.01em", lineHeight: 1.25, color: "var(--fg-1)",
           }}>{study.title}</div>
+          <div style={{ fontSize: "var(--fs-12)", color: "var(--fg-3)", marginTop: "var(--sp-1)" }}>
+            {study.areaOfStudy}
+          </div>
         </div>
-        <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
       </div>
 
       <div style={{

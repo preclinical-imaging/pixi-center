@@ -160,10 +160,12 @@ const RecentSection = () => {
           </h2>
         </div>
       </div>
-
-      {recent.map(study => (
-        <StudyCard key={study.id} study={study} href={`../ui_kits/web_app/index.html#studies/${encodeURIComponent(study.id)}`} />
-      ))}
+      
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "var(--sp-4)" }}>
+        {recent.map(study => (
+          <StudyCard key={study.id} study={study} href={`../ui_kits/web_app/index.html#studies/${encodeURIComponent(study.id)}`} />
+        ))}
+      </div>
 
       <div style={{ display: "flex", justifyContent: "center", marginTop: "var(--sp-8)" }}>
         <a href="/ui_kits/web_app/index.html"><Button variant="primary" size="lg" icon="arrowRight">Browse datasets</Button></a>
