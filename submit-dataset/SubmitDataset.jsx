@@ -81,7 +81,7 @@ const SubmitDatasetForm = ({ onSubmitted }) => {
   };
 
   return (
-    <section style={{ padding: "var(--sp-10) var(--sp-10) var(--sp-24)", maxWidth: 900, margin: "0 auto" }}>
+    <section className = "pixi-page-section" style={{ padding: "var(--sp-10) var(--sp-10) var(--sp-24)" }}>
       <h1 style={{
         margin: "var(--sp-4) 0 var(--sp-2)", fontFamily: "var(--font-display)",
         fontSize: 36, fontWeight: 600, letterSpacing: "-0.02em",

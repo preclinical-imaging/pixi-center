@@ -385,10 +385,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
 };
 
 const StudiesList = ({ rows, onOpen, picked, onTogglePick, allPicked, onToggleAll}) => (
-  <div style={{
-    background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)",
-    overflow: "hidden",
-  }}>
+  <div className = "pixi-card" style={{ overflow: "hidden" }}>
     <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-sans)", fontSize: 13 }}>
       <thead>
         <tr>

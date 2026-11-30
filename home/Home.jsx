@@ -16,13 +16,12 @@ const Hero = () => {
   }, [studies]);
 
   return (
-    <section style={{
+    <section className = "pixi-page-section-lg" style={{
       display: "grid",
       gridTemplateColumns: "1.05fr 1fr",
       gap: "var(--sp-12)",
       alignItems: "center",
       padding: "var(--sp-18) var(--sp-10) var(--sp-14)",
-      maxWidth: 1320, margin: "0 auto",
     }}>
       <div>
         <Eyebrow >Preclinical research · open data</Eyebrow>
@@ -106,7 +105,7 @@ const FindCard = ({ icon, title, body }) => {
 };
 
 const FindSection = () => (
-  <section style={{ padding: "var(--sp-18) var(--sp-10) var(--sp-8)", maxWidth: 1320, margin: "0 auto" }}>
+  <section className = "pixi-page-section-lg" style={{ padding: "var(--sp-18) var(--sp-10) var(--sp-8)" }}>
     <div style={{ marginBottom: "var(--sp-8)" }}>
       <Eyebrow>Overview</Eyebrow>
       <h2 className="pixi-section-title" style={{ marginTop: "var(--sp-2)", textWrap: "balance" }}>
@@ -208,9 +207,7 @@ const RecentSection = () => {
   );
 
   return (
-    <section style={{
-      padding: "var(--sp-8) var(--sp-10) var(--sp-18)", maxWidth: 1320, margin: "0 auto",
-    }}>
+    <section className = "pixi-page-section-lg" style={{ padding: "var(--sp-8) var(--sp-10) var(--sp-18)" }}>
       <div style={{
         display: "flex", alignItems: "flex-end", justifyContent: "space-between",
         gap: "var(--sp-6)", marginBottom: "var(--sp-6)", flexWrap: "wrap",

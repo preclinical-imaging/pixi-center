@@ -75,7 +75,7 @@ const Footer = () => (
     padding: "var(--sp-10) var(--sp-10) var(--sp-7)",
     fontFamily: "var(--font-sans)",
   }}>
-    <div style={{ maxWidth: 1320, margin: "0 auto" }}>
+    <div className = "pixi-page-section-lg">
       <div style={{
         display: "flex", justifyContent: "space-between",
         alignItems: "flex-start", gap: "var(--sp-8)", flexWrap: "wrap",

@@ -280,7 +280,7 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
 
   return (
     <div style={{ fontFamily: "var(--font-sans)" }}>
-      <div style={{ padding: "var(--sp-6) var(--sp-10)", maxWidth: 1320, margin: "0 auto" }}>
+      <div className = "pixi-page-section-lg" style={{ padding: "var(--sp-6) var(--sp-10)"}}>
         <h1 className="pixi-app-title" style={{ marginTop: "var(--sp-2)", marginBottom: "var(--sp-6)"}}>Site Dashboard</h1>
 
         <section style={{ marginBottom: "var(--sp-10)" }}>
@@ -295,9 +295,7 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
               ["Modalities", stats.modalities],
               ["Disease Areas", stats.diseaseAreas]
             ].map(([l, v]) => (
-              <div key={l} style={{
-                background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: "var(--sp-4)",
-              }}>
+              <div key={l} className = "pixi-card" style={{ padding: "var(--sp-4)" }}>
                 <div className = "pixi-label">{l}</div>
                 <div style={{ fontFamily: "var(--font-display)", fontSize: 32, fontWeight: 600, letterSpacing: "-0.02em", color: "var(--fg-1)", fontVariantNumeric: "tabular-nums" }}>{v.toLocaleString()}</div>
               </div>

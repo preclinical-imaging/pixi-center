@@ -339,9 +339,8 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
       {helper && !error && <span style={{ fontSize: 12, color: "var(--fg-3)" }}>{helper}</span>}
       {error && <span style={{ fontSize: 12, color: "var(--danger)" }}>{error}</span>}
       {open && (
-        <div style={{
+        <div className = "pixi-card" style={{
           position: "absolute", top: "100%", left: 0, right: 0, marginTop: "var(--sp-1)", zIndex: 20,
-          background: "var(--pixi-white)", border: "1px solid var(--border-default)", borderRadius: "var(--r-md)",
           boxShadow: "var(--shadow-sm, 0 var(--sp-1) var(--sp-4) rgba(20,24,32,.12))",
           maxHeight: 260, overflowY: "auto", padding: "var(--sp-1)",
         }}>
@@ -399,7 +398,7 @@ const Eyebrow = ({ children }) => (
 );
 
 const FormSection = ({ title, children }) => (
-  <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: "var(--sp-6)" }}>
+  <div className = "pixi-card" style={{ padding: "var(--sp-6)" }}>
     {title && (
       <h2 style={{
         marginBottom: "var(--sp-4)", 
@@ -415,6 +414,32 @@ const FormSection = ({ title, children }) => (
     </div>
   </div>
 );
+
+const ThanksSection = ({ headerValue, paragraphValue, linkValue }) => {
+  return (
+    (<section className = "pixi-page-section" style={{ padding: "var(--sp-10) var(--sp-10) var(--sp-24)" }}>
+      <div className = "pixi-card" style={{
+        maxWidth: 560, margin: "var(--sp-16) auto 0", textAlign: "center", padding: "var(--sp-12) var(--sp-10)",
+      }}>
+        <div style={{
+          width: 56, height: 56, borderRadius: "50%", background: "var(--pixi-green-soft)",
+          display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto var(--sp-5)",
+        }}>
+          <Icon name="check" size={26} color="var(--pixi-green-deep)" />
+        </div>
+        <h1 style={{
+          margin: "0 0 var(--sp-3)", fontFamily: "var(--font-display)",
+          fontSize: 24, fontWeight: 600, letterSpacing: "-0.01em",
+        }}>{headerValue}</h1>
+        <p style={{ marginBottom: "var(--sp-7)", fontSize: 14, lineHeight: 1.6, color: "var(--fg-2)" }}>
+        {paragraphValue}
+        </p>
+        <a href="../home/index.html"><Button variant="primary">{linkValue}</Button></a>
+      </div>
+    </section>
+    )
+  )
+};
 
 const Row = ({ children, cols = 2}) => (
   <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: "var(--sp-4)" }}>{children}</div>
@@ -458,33 +483,6 @@ const Institution = ({ institution }) => {
         background: "var(--pixi-cloud)", 
         borderRadius: "var(--r-xs)",
       }}>{institution}</span>
-    )
-  )
-};
-
-const ThanksSection = ({ headerValue, paragraphValue, linkValue }) => {
-  return (
-    (<section style={{ padding: "var(--sp-10) var(--sp-10) var(--sp-24)", maxWidth: 900, margin: "0 auto" }}>
-      <div style={{
-        maxWidth: 560, margin: "var(--sp-16) auto 0", textAlign: "center",
-        background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: "var(--sp-12) var(--sp-10)",
-      }}>
-        <div style={{
-          width: 56, height: 56, borderRadius: "50%", background: "var(--pixi-green-soft)",
-          display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto var(--sp-5)",
-        }}>
-          <Icon name="check" size={26} color="var(--pixi-green-deep)" />
-        </div>
-        <h1 style={{
-          margin: "0 0 var(--sp-3)", fontFamily: "var(--font-display)",
-          fontSize: 24, fontWeight: 600, letterSpacing: "-0.01em",
-        }}>{headerValue}</h1>
-        <p style={{ marginBottom: "var(--sp-7)", fontSize: 14, lineHeight: 1.6, color: "var(--fg-2)" }}>
-        {paragraphValue}
-        </p>
-        <a href="../home/index.html"><Button variant="primary">{linkValue}</Button></a>
-      </div>
-    </section>
     )
   )
 };

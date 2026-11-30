@@ -94,7 +94,7 @@ const StudyDetail = ({ study }) => {
 };
 
 const OverviewCard = ({ eyebrow, children }) => (
-  <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: "var(--sp-5)" }}>
+  <div className = "pixi-card" style={{ padding: "var(--sp-5)" }}>
     <Eyebrow>{eyebrow}</Eyebrow>
     {children}
   </div>
@@ -141,7 +141,7 @@ const Overview = ({ study }) => (
         </div>
       </OverviewCard>
     </div>
-    <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", padding: "var(--sp-5)" }}>
+    <div className = "pixi-card" style={{ padding: "var(--sp-5)" }}>
       <Eyebrow>Resource files</Eyebrow>
       <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-3)", marginTop: "var(--sp-3)" }}>
         {(study.resources || []).map((file, i) => (
@@ -205,7 +205,7 @@ const KV = ({ label, value, mono }) => (
 );
 
 const SubjectsTable = ({ rows, onOpen }) => (
-  <div style={{ background: "var(--pixi-white)", border: "1px solid var(--border-subtle)", borderRadius: "var(--r-md)", overflow: "hidden" }}>
+  <div className = "pixi-card" style={{ overflow: "hidden" }}>
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between",
       padding: "var(--sp-3) var(--sp-4)", borderBottom: "1px solid var(--border-subtle)" }}>
       <div style={{ fontSize: 13, fontWeight: 600 }}>{rows.length} subjects</div>

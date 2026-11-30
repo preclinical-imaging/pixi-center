@@ -261,6 +261,37 @@
 .pixi-label--num  { margin-bottom: 2px; }
 .pixi-label--tags { margin-bottom: 4px; }
 
+.pixi-prose {
+  margin-bottom: "var(--sp-5)";
+  font-family: "var(--font-sans)";
+  font-size: 16;
+  line-height: 1.65;
+  color: "var(--fg-2)";
+}
+
+.pixi-prose-li {
+  margin-bottom: "var(--sp-4)";
+}
+
+.pixi-card {
+  background: "var(--pixi-white)";
+  border: "1px solid var(--border-subtle)";
+  border-radius: "var(--r-md)";
+}
+
+.pixi-page-section,
+.pixi-page-section-lg {
+  margin: "0 auto";
+}
+
+.pixi-page-section {
+  max-width: 760;
+}
+
+.pixi-page-section-lg {
+  max-width: 1320;
+}
+
 /* ============================================================
    Base reset for prototypes using this system
    ============================================================ */
