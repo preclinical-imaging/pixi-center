@@ -31,7 +31,8 @@ const Hero = () => {
         <p style={{
           marginBottom: "var(--sp-7)",
           fontFamily: "var(--font-sans)",
-          fontSize: 18, lineHeight: 1.55,
+          fontSize: 18, 
+          lineHeight: "var( --lh-normal)",
           color: "var(--fg-2)",
           maxWidth: 560,
           textWrap: "pretty",
@@ -98,7 +99,7 @@ const FindCard = ({ icon, title, body }) => {
         letterSpacing: "-0.01em", color: "var(--fg-1)",
       }}>{title}</h3>
       <p style={{
-        margin: 0, fontSize: 14, lineHeight: 1.55, color: "var(--fg-2)",
+        margin: 0, fontSize: 14, lineHeight: "var( --lh-normal)", color: "var(--fg-2)",
       }}>{body}</p>
     </div>
   );
@@ -165,7 +166,7 @@ const DatasetCard = ({ study }) => {
         <div>
           <div style={{
             fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 600,
-            letterSpacing: "-0.01em", lineHeight: 1.25, color: "var(--fg-1)",
+            letterSpacing: "-0.01em", lineHeight: "var( --lh-snug)", color: "var(--fg-1)",
           }}>{study.title}</div>
           <div style={{ fontSize: 12, color: "var(--fg-3)", marginTop: "var(--sp-1)" }}>{study.areaOfStudy}</div>
         </div>

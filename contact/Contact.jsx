@@ -60,7 +60,7 @@ const ContactForm = ({ onSent }) => {
         fontSize: 36, fontWeight: 600, letterSpacing: "-0.02em",
         color: "var(--fg-1)",
       }}>Contact PIXI Center</h1>
-      <p style={{ marginBottom: "var(--sp-7)", fontSize: 15, color: "var(--fg-2)", lineHeight: 1.55 }}>
+      <p style={{ marginBottom: "var(--sp-7)", fontSize: 15, color: "var(--fg-2)", lineHeight: "var( --lh-normal)" }}>
         Questions about datasets, contributing your own data, or the PIXI platform — send us a
         message and PIXI Center staff will follow up. Fields marked with an asterisk (*) are required.
       </p>

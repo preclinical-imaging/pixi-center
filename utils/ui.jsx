@@ -221,7 +221,7 @@ const TextArea = ({ label, value, onChange, placeholder, error, required, rows =
           boxShadow: focus ? "0 0 0 var(--sp-1) rgba(30,60,135,.20)" : "none",
           background: "var(--pixi-white)",
           fontFamily: "var(--font-sans)", fontSize: 14, color: "var(--fg-1)",
-          outline: "none", lineHeight: 1.5,
+          outline: "none", lineHeight: "var( --lh-normal)",
         }}
       />
       {helper && !error && <span style={{ fontSize: 12, color: "var(--fg-3)" }}>{helper}</span>}
@@ -384,7 +384,7 @@ const Callout = ({ children, tone = "info" }) => {
       padding: "var(--sp-3) var(--sp-4)",
       fontFamily: "var(--font-sans)", 
       fontSize: 13, 
-      lineHeight: 1.5,
+      lineHeight: "var( --lh-normal)",
     }}>
       <span style={{ flexShrink: 0, marginTop: 1 }}>💡</span>
       <span>{children}</span>

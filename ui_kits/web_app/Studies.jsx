@@ -102,7 +102,7 @@ const StudyCard = ({ study, onOpen }) => {
             marginTop: "var(--sp-2)",
             fontFamily: "var(--font-sans)", fontSize: 18, fontWeight: 600,
             letterSpacing: "-0.01em", color: "var(--fg-1)",
-            lineHeight: 1.25,
+            lineHeight: "var( --lh-snug)",
           }}>{study.title}</div>
         </div>
         <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>

@@ -11,7 +11,7 @@ const AboutHeader = () => (
     }}>
       About PIXI Center
     </h1>
-    <p className="pixi-prose" style={{fontSize: 19, lineHeight: 1.55, color: "var(--fg-1)", fontWeight: 500}}>
+    <p className="pixi-prose" style={{fontSize: 19, lineHeight: "var( --lh-normal)", color: "var(--fg-1)", fontWeight: 500}}>
       PIXI Center is a domain-specific data management and sharing (DMS) resource to enable
       Centralized Learning in oncologic preclinical imaging.
     </p>
