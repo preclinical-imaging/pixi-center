@@ -277,6 +277,16 @@
   border-radius: var(--r-md);
 }
 
+.pixi-card--interactive {
+  cursor: pointer;
+  transition: box-shadow var(--dur-fast), border-color var(--dur-fast);
+}
+
+.pixi-card--interactive:hover {
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-sm);
+}
+
 .pixi-page-section,
 .pixi-page-section-lg {
   margin: 0 auto;

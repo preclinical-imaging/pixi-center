@@ -138,66 +138,6 @@ const FindSection = () => (
 
 // ---------- Section 2: Recent datasets ----------
 // Cards show the first four datasets from API.
-const DatasetCard = ({ study }) => {
-  const [hover, setHover] = React.useState(false);
-  return (
-    <a href={`../ui_kits/web_app/index.html#studies/${encodeURIComponent(study.id)}`}
-       onMouseEnter={() => setHover(true)} 
-       onMouseLeave={() => setHover(false)}
-       style={{
-         textDecoration: "none", 
-         color: "inherit",
-         display: "flex", 
-         flexDirection: "column", 
-         gap: "var(--sp-4)",
-         padding: "var(--sp-4)", 
-         background: "var(--pixi-white)",
-         border: `1px solid ${hover ? "var(--border-default)" : "var(--border-subtle)"}`,
-         borderRadius: "var(--r-md)",
-         boxShadow: hover ? "var(--shadow-sm)" : "none",
-         transition: "box-shadow 120ms, border-color 120ms",
-         fontFamily: "var(--font-sans)",
-       }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-3)" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-3)" }}>
-          <Eyebrow >{study.id}</Eyebrow>
-          <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
-        </div>
-        <div>
-          <div style={{
-            fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 600,
-            letterSpacing: "-0.01em", lineHeight: "var( --lh-snug)", color: "var(--fg-1)",
-          }}>{study.title}</div>
-          <div style={{ fontSize: 12, color: "var(--fg-3)", marginTop: "var(--sp-1)" }}>{study.areaOfStudy}</div>
-        </div>
-      </div>
-      <div style={{
-        display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "var(--sp-3)",
-        paddingTop: "var(--sp-3)", borderTop: "1px solid var(--border-subtle)",
-      }}>
-        <div>
-          <div className="pixi-label--num">Subjects</div>
-          <div style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 600,
-            letterSpacing: "-0.01em", fontVariantNumeric: "tabular-nums" }}>{study.subjects}</div>
-        </div>
-        <div>
-          <div className="pixi-label--num">Sessions</div>
-          <div style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 600,
-            letterSpacing: "-0.01em", fontVariantNumeric: "tabular-nums" }}>{study.sessions}</div>
-        </div>
-        <div>
-          <div className="pixi-label--tags">Modalities</div>
-          <td><Modalities modalities={study.modalities} size = "small" /></td>
-        </div>
-      </div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        {study.institution && <Institution  institution={study.institution}/>}
-        <span style={{ fontSize: 12, color: "var(--fg-3)" }}>updated {study.updated}</span>
-      </div>
-    </a>
-  );
-};
-
 const RecentSection = () => {
   const { studies } = useStudies();
   // Most recently updated first — study.updated is an ISO "YYYY-MM-DD"
@@ -221,9 +161,9 @@ const RecentSection = () => {
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "var(--sp-4)" }}>
-        {recent.map(study => <DatasetCard key={study.id} study={study} />)}
-      </div>
+      {recent.map(study => (
+        <StudyCard key={study.id} study={study} href={`../ui_kits/web_app/index.html#studies/${encodeURIComponent(study.id)}`} />
+      ))}
 
       <div style={{ display: "flex", justifyContent: "center", marginTop: "var(--sp-8)" }}>
         <a href="/ui_kits/web_app/index.html"><Button variant="primary" size="lg" icon="arrowRight">Browse datasets</Button></a>

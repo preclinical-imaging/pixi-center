@@ -73,67 +73,6 @@ function savePickedData(picked) {
   } catch {}
 }
 
-const StudyCard = ({ study, onOpen }) => {
-  const [hover, setHover] = React.useState(false);
-  return (
-    <button
-      onClick={() => onOpen(study)}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      style={{
-        textAlign: "left", 
-        padding: "var(--sp-4)", 
-        gap: "var(--sp-4)",
-        background: "var(--pixi-white)",
-        border: `1px solid ${hover ? "var(--border-default)" : "var(--border-subtle)"}`,
-        borderRadius: "var(--r-md)", 
-        cursor: "pointer",
-        display: "flex", 
-        flexDirection: "column",
-        boxShadow: hover ? "var(--shadow-sm)" : "none",
-        transition: "box-shadow 120ms, border-color 120ms",
-        fontFamily: "var(--font-sans)",
-      }}
-    >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--sp-3)" }}>
-        <div style={{ minWidth: 0 }}>
-          <Eyebrow>{study.id} · {study.areaOfStudy}</Eyebrow>
-          <div style={{
-            marginTop: "var(--sp-2)",
-            fontFamily: "var(--font-sans)", fontSize: 18, fontWeight: 600,
-            letterSpacing: "-0.01em", color: "var(--fg-1)",
-            lineHeight: "var( --lh-snug)",
-          }}>{study.title}</div>
-        </div>
-        <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
-      </div>
-      <div style={{
-        display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "var(--sp-3)",
-        paddingTop: "var(--sp-3)", borderTop: "1px solid var(--border-subtle)",
-      }}>
-        <div>
-          <div className="pixi-label--num">Subjects</div>
-          <div style={{ fontFamily: "var(--font-sans)", fontSize: 18, fontWeight: 600,
-            letterSpacing: "-0.01em", fontVariantNumeric: "tabular-nums", color: "var(--fg-1)" }}>{study.subjects}</div>
-        </div>
-        <div>
-          <div className="pixi-label--num">Sessions</div>
-          <div style={{ fontFamily: "var(--font-sans)", fontSize: 18, fontWeight: 600,
-            letterSpacing: "-0.01em", fontVariantNumeric: "tabular-nums", color: "var(--fg-1)" }}>{study.sessions}</div>
-        </div>
-        <div>
-          <div className="pixi-label--tags">Modalities</div>
-          <td><Modalities modalities={study.modalities} size = "small" /></td>
-        </div>
-      </div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-3)" }}>
-        {study.institution && <Institution  institution={study.institution}/>}
-        <div style={{ fontSize: 12, color: "var(--fg-3)" }}>updated {study.updated}</div>
-      </div>
-    </button>
-  );
-};
-
 const Check = ({ checked }) => (
   <span style={{
     width: 16, height: 16, borderRadius: "var(--r-xs)", flexShrink: 0,

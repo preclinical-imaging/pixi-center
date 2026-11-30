@@ -415,6 +415,64 @@ const FormSection = ({ title, children }) => (
   </div>
 );
 
+const StudyCard = ({ study, href, onOpen }) => {
+  const Tag = href ? "a" : "button";
+  const tagProps = href ? { href } : { type: "button", onClick: () => onOpen(study) };
+
+  return (
+    <Tag
+      {...tagProps}
+      className="pixi-card pixi-card--interactive"
+      style={{
+        display: "flex", 
+        flexDirection: "column", 
+        gap: "var(--sp-4)",
+        padding: "var(--sp-4)", 
+        textAlign: "left",
+        textDecoration: "none", 
+        color: "inherit",
+        fontFamily: "var(--font-sans)",
+      }}
+    >
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--sp-3)" }}>
+        <div style={{ minWidth: 0 }}>
+          <Eyebrow>{study.id} · {study.areaOfStudy}</Eyebrow>
+          <div style={{
+            marginTop: "var(--sp-2)",
+            fontFamily: "var(--font-display)", fontSize: "var(--fs-16)", fontWeight: 600,
+            letterSpacing: "-0.01em", lineHeight: 1.25, color: "var(--fg-1)",
+          }}>{study.title}</div>
+        </div>
+        <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
+      </div>
+
+      <div style={{
+        display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "var(--sp-3)",
+        paddingTop: "var(--sp-3)", borderTop: "1px solid var(--border-subtle)",
+      }}>
+        {[["Subjects", study.subjects], ["Sessions", study.sessions]].map(([label, value]) => (
+          <div key={label}>
+            <div className="pixi-label--num">{label}</div>
+            <div style={{
+              fontFamily: "var(--font-display)", fontSize: "var(--fs-16)", fontWeight: 600,
+              letterSpacing: "-0.01em", fontVariantNumeric: "tabular-nums", color: "var(--fg-1)",
+            }}>{value}</div>
+          </div>
+        ))}
+        <div>
+          <div className="pixi-label--tags">Modalities</div>
+          <Modalities modalities={study.modalities} size="small" />
+        </div>
+      </div>
+
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-3)" }}>
+        {study.institution && <Institution institution={study.institution} />}
+        <span style={{ fontSize: "var(--fs-12)", color: "var(--fg-3)" }}>updated {study.updated}</span>
+      </div>
+    </Tag>
+  );
+};
+
 const ThanksSection = ({ headerValue, paragraphValue, linkValue }) => {
   return (
     (<section className = "pixi-page-section" style={{ padding: "var(--sp-10) var(--sp-10) var(--sp-24)" }}>
@@ -487,4 +545,4 @@ const Institution = ({ institution }) => {
   )
 };
 
-Object.assign(window, { PixiMark, Logo, Icon, Button, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, Row, Modalities, Institution, ThanksSection });
+Object.assign(window, { PixiMark, Logo, Icon, Button, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, StudyCard, ThanksSection, Row, Modalities, Institution });
