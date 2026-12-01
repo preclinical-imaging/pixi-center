@@ -33,6 +33,14 @@ function cleanText(s) {
   return out.replace(/\r\n?/g, "\n");
 }
 
+function fileExtension(name) {
+  const s = String(name ?? "");
+  console.log(s);
+  const dot = s.lastIndexOf(".");
+  console.log(dot);
+  return dot > 0 ? s.slice(dot + 1).toLowerCase() : "";
+}
+
 function normalizeStudy(raw) {
   return {
     ...raw,
@@ -52,7 +60,7 @@ function normalizeStudy(raw) {
     abstract: cleanText(raw.studyAbstract) ?? "",
     dataCitation: cleanText(raw.dataCitation) ?? "",
     doi: raw.doi ?? "",
-    resources: raw.resources ?? [],
+    resources: (raw.resources ?? []).map(r => ({ ...r, icon: fileExtension(r.filepath) })),
   };
 }
 

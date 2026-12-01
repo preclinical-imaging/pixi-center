@@ -1,4 +1,21 @@
-// StudyDetail — single study page. Header + tabs + subjects table.
+// StudyDetail — single study page. Header + tabs + subjects table
+const ASSET_BASE = (window.__resources && window.__resources.assetBase) || "/assets";
+const FILE_ICONS = new Set(["csv", "pdf", "png", "ppt", "xls", "zip"]);
+const FILE_ICON_ALIASES = {
+  xlsx: "xls", xlsm: "xls", tsv: "csv",
+  pptx: "ppt", jpg: "png", jpeg: "png", gif: "png",
+  gz: "zip", tgz: "zip", tar: "zip", "7z": "zip",
+};
+
+const fileIconSrc = (file) => {
+  const key = FILE_ICON_ALIASES[file.icon] ?? file.icon;
+  if (FILE_ICONS.has(key)) {
+    return `${ASSET_BASE}/file-${key}.svg`;
+  } else {
+    return `${ASSET_BASE}/pixi-mark.svg`;
+  }  
+};
+
 const Tab = ({ children, active, onClick, count }) => (
   <button onClick={onClick} style={{
     height: 38, padding: "0 var(--sp-4)",
@@ -19,6 +36,7 @@ const Tab = ({ children, active, onClick, count }) => (
 
 const StudyDetail = ({ study }) => {
   const [tab, setTab] = React.useState("overview");
+  console.log(study.resources);
 
   return (
     <div style={{ fontFamily: "var(--font-sans)" }}>
@@ -154,8 +172,7 @@ const Overview = ({ study }) => (
              }}
              onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-paper)"}
              onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
-            <img src={`../../assets/file-${file.icon}.svg`} alt="" width={20} height={20} style={{ flexShrink: 0 }} />
-            <span style={{ flex: 1, fontSize: 13, color: "var(--fg-1)", lineHeight: "var(--lh-normal)" }}>{file.filename}</span>
+            <img src={fileIconSrc(file)} alt="" width={20} height={20} style={{ flexShrink: 0 }} />            <span style={{ flex: 1, fontSize: 13, color: "var(--fg-1)", lineHeight: "var(--lh-normal)" }}>{file.filename}</span>
             <Icon name="download" size={14} color="var(--fg-3)" />
           </a>
         ))}
