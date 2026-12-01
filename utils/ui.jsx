@@ -66,7 +66,6 @@ const Icon = ({ name, size = 18, color = "currentColor" }) => {
   return <svg {...props}>{paths[name] || null}</svg>;
 };
 
-// --- Button ---
 const Button = ({ children, variant = "secondary", size = "md", icon, onClick, type = "button", disabled }) => {
   const sizes = {
     sm: { h: 28, px: "var(--sp-3)", fs: "var(--fs-13)", gap: "var(--sp-2)", ic: 14 },
@@ -146,7 +145,6 @@ const Badge = ({ children, tone = "protected", dot }) => {
   );
 };
 
-// --- Avatar ---
 const Avatar = ({ initials, size = 28, color }) => {
   const colors = ["#1E3C87", "#3D3F44", "#2F8E3B", "#8C6A00"];
   const c = color || colors[(initials.charCodeAt(0) || 0) % colors.length];
@@ -424,7 +422,7 @@ const FormSection = ({ title, children }) => (
 const StudyCard = ({ study, href, onOpen }) => {
   const Tag = href ? "a" : "button";
   const tagProps = href ? { href } : { type: "button", onClick: () => onOpen(study) };
-  const isHomePage = href === "a";
+  const isLink = Boolean(href);
 
   return (
     <Tag
@@ -446,7 +444,7 @@ const StudyCard = ({ study, href, onOpen }) => {
           <Eyebrow>{study.id}</Eyebrow>
           <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-2)" }}>
             <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
-            {!isHomePage && (
+            {!isLink && (
               <Button
                 variant="success" 
                 size="sm" 
