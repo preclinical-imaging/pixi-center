@@ -1,7 +1,7 @@
 // StudyDetail — single study page. Header + tabs + subjects table.
 const Tab = ({ children, active, onClick, count }) => (
   <button onClick={onClick} style={{
-    height: 38, padding: "0 var(--sp-4)x",
+    height: 38, padding: "0 var(--sp-4)",
     background: "transparent", border: "none",
     borderBottom: `2px solid ${active ? "var(--pixi-navy)" : "transparent"}`,
     color: active ? "var(--pixi-navy)" : "var(--fg-2)",

@@ -79,6 +79,8 @@ const Button = ({ children, variant = "secondary", size = "md", icon, onClick, t
     secondary: { bg: "var(--pixi-white)", color: "var(--pixi-ink)", border: "var(--border-default)", hover: "var(--pixi-cloud)" },
     ghost: { bg: "transparent", color: "var(--pixi-ink)", border: "transparent", hover: "var(--pixi-cloud)" },
     danger: { bg: "var(--pixi-white)", color: "var(--danger)", border: "#F0BBB6", hover: "var(--danger-bg)" },
+    success: { bg: "var(--pixi-green)", color: "var(--pixi-white)", border: "transparent", hover: "var(--pixi-green-deep)" },
+    inverse: { bg: "transparent", color: "var(--pixi-white)", border: "rgba(255,255,255,.22)", hover: "rgba(255,255,255,.10)" },
   };
   const v = variants[variant];
   const [hover, setHover] = React.useState(false);
@@ -107,6 +109,18 @@ const Button = ({ children, variant = "secondary", size = "md", icon, onClick, t
     </button>
   );
 };
+
+const IconButton = ({ icon, label, size = 14, color = "inherit", onClick }) => (
+  <button
+    type="button" aria-label={label} onClick={onClick}
+    style={{
+      display: "inline-flex", border: "none", background: "transparent",
+      color, cursor: "pointer", padding: 1, borderRadius: "var(--r-xs)",
+    }}
+  >
+    <Icon name={icon} size={size} />
+  </button>
+);
 
 // --- Badge / status pill ---
 const Badge = ({ children, tone = "protected", dot }) => {
@@ -312,16 +326,8 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
             borderRadius: "var(--r-sm)", padding: "var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-2)", lineHeight: 1.4,
           }}>
             {v}
-            <button
-              type="button"
-              onClick={(e) => { e.stopPropagation(); remove(v); }}
-              style={{
-                display: "inline-flex", border: "none", background: "transparent",
-                color: "var(--pixi-navy)", cursor: "pointer", padding: 1, borderRadius: "var(--r-xs)",
-              }}
-            >
-              <Icon name="close" size={11} />
-            </button>
+            <IconButton icon="close" size={11} color="var(--pixi-navy)" label={`Remove ${v}`}
+              onClick={(e) => { e.stopPropagation(); remove(v); }} />
           </span>
         ))}
         <input
@@ -550,4 +556,4 @@ const Institution = ({ institution }) => {
   )
 };
 
-Object.assign(window, { PixiMark, Logo, Icon, Button, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, StudyCard, ThanksSection, Row, Modalities, Institution });
+Object.assign(window, { PixiMark, Logo, Icon, Button, IconButton, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, StudyCard, ThanksSection, Row, Modalities, Institution });

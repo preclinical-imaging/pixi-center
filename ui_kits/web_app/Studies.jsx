@@ -254,9 +254,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
                   fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 500,
                   color: activeCount ? "var(--pixi-navy)" : "var(--fg-4)",
                 }}>Clear all</button>
-                <button onClick={() => setShowFilters(false)} aria-label="Close filters" style={{
-                  background: "transparent", border: "none", cursor: "pointer", display: "inline-flex", padding: 0,
-                }}><Icon name="close" size={16} /></button>
+                <IconButton icon="close" size={16} label="Close filters" onClick={() => setShowFilters(false)} />
               </div>
             </div>
             <div style={{ flex: 1, overflow: "auto", padding: "var(--sp-4) var(--sp-3)", display: "flex", flexDirection: "column", gap: "var(--sp-6)" }}>
@@ -303,19 +301,8 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
           </span>
           <span style={{ fontSize: 13, color: "rgba(255,255,255,.6)" }}>· {pickedSubjects} subjects</span>
           <div style={{ flex: 1 }} />
-          <button onClick={() => setPicked(new Set())} style={{
-            height: 34, padding: "0 var(--sp-4)", borderRadius: "var(--r-sm)", cursor: "pointer",
-            background: "transparent", border: "1px solid rgba(255,255,255,.22)", color: "var(--pixi-white)",
-            fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 500,
-          }}>Clear</button>
-          <button onClick={() => alert(`Added ${pickedStudies.length} datasets (${pickedSubjects} subjects) to working set (mock)`)} style={{
-            height: 34, padding: "0 var(--sp-4)", borderRadius: "var(--r-sm)", cursor: "pointer",
-            background: "var(--pixi-green)", border: "1px solid transparent", color: "var(--pixi-white)",
-            fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 600,
-            display: "inline-flex", alignItems: "center", gap: "var(--sp-2)",
-          }}>
-            <Icon name="plus" size={16} /> 
-          </button>
+          <Button variant="inverse" onClick={() => setPicked(new Set())}>Clear</Button>
+          <Button variant="success" icon="plus" onClick={() => alert(`Added ${pickedStudies.length} datasets (${pickedSubjects} subjects) to working set (mock)`)}>Add to working set</Button>
         </div>
       )}
 
