@@ -120,7 +120,7 @@ const Overview = ({ study }) => (
 
       <OverviewCard eyebrow="Abstract">
         <p style={{ margin: "var(--sp-3) 0 0", fontSize: 14, lineHeight: "var(--lh-loose)", color: "var(--fg-2)" }}>
-          {study.abstract}
+          <RichText>{study.abstract}</RichText>
         </p>
       </OverviewCard>
 
