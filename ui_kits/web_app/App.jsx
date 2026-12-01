@@ -224,7 +224,7 @@ const SessionsByModalityChart = ({ modalities }) => {
           ))}
           <text x={cx} y={cy - 6} textAnchor="middle" style={{
             fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 600,
-            letterSpacing: "-0.02em", fill: "var(--fg-1)",
+            letterSpacing: "var(--tr-tight)", fill: "var(--fg-1)",
           }}>{Math.round(total).toLocaleString()}</text>
           <text x={cx} y={cy + 14} textAnchor="middle" style={{
             fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600,
@@ -297,7 +297,7 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
             ].map(([l, v]) => (
               <div key={l} className = "pixi-card" style={{ padding: "var(--sp-4)" }}>
                 <div className = "pixi-label">{l}</div>
-                <div style={{ fontFamily: "var(--font-display)", fontSize: 32, fontWeight: 600, letterSpacing: "-0.02em", color: "var(--fg-1)", fontVariantNumeric: "tabular-nums" }}>{v.toLocaleString()}</div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: 32, fontWeight: 600, letterSpacing: "var(--tr-tight)", color: "var(--fg-1)", fontVariantNumeric: "tabular-nums" }}>{v.toLocaleString()}</div>
               </div>
             ))}
           </div>

@@ -55,7 +55,7 @@ const StudyDetail = ({ study }) => {
             <div key={l}>
               <div className = "pixi-label">{l}</div>
               <div style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 600,
-                letterSpacing: "-0.01em", fontVariantNumeric: "tabular-nums" }}>{v}</div>
+                letterSpacing: "var(--tr-snug)", fontVariantNumeric: "tabular-nums" }}>{v}</div>
             </div>
           ))}
           <div>
@@ -119,13 +119,13 @@ const Overview = ({ study }) => (
       </OverviewCard>
 
       <OverviewCard eyebrow="Abstract">
-        <p style={{ margin: "var(--sp-3) 0 0", fontSize: 14, lineHeight: 1.6, color: "var(--fg-2)" }}>
+        <p style={{ margin: "var(--sp-3) 0 0", fontSize: 14, lineHeight: "var(--lh-loose)", color: "var(--fg-2)" }}>
           {study.abstract}
         </p>
       </OverviewCard>
 
       <OverviewCard eyebrow="Data Citation">
-        <p style={{ margin: "var(--sp-3) 0 0", fontSize: 13, lineHeight: 1.6, color: "var(--fg-2)", fontStyle: "italic" }}>
+        <p style={{ margin: "var(--sp-3) 0 0", fontSize: 13, lineHeight: "var(--lh-loose)", color: "var(--fg-2)", fontStyle: "italic" }}>
           {study.dataCitation}
         </p>
         <div style={{ marginTop: "var(--sp-4)", paddingTop: "var(--sp-4)", borderTop: "1px solid var(--border-subtle)" }}>
@@ -155,7 +155,7 @@ const Overview = ({ study }) => (
              onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-paper)"}
              onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
             <img src={`../../assets/file-${file.icon}.svg`} alt="" width={20} height={20} style={{ flexShrink: 0 }} />
-            <span style={{ flex: 1, fontSize: 13, color: "var(--fg-1)", lineHeight: 1.4 }}>{file.filename}</span>
+            <span style={{ flex: 1, fontSize: 13, color: "var(--fg-1)", lineHeight: "var(--lh-normal)" }}>{file.filename}</span>
             <Icon name="download" size={14} color="var(--fg-3)" />
           </a>
         ))}
@@ -171,14 +171,14 @@ const Terms = ({ study }) => (
   <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "var(--sp-4)" }}>
     <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-4)" }}>
       <OverviewCard eyebrow="Terms Of Use">
-        <p style={{ marginTop: "var(--sp-10)", fontSize: 14, lineHeight: 1.6, color: "var(--fg-2)", maxWidth: 560 }}>
+        <p style={{ marginTop: "var(--sp-10)", fontSize: 14, lineHeight: "var(--lh-loose)", color: "var(--fg-2)", maxWidth: 560 }}>
           This dataset is being made available by PIXI Center and the institution named in the dataset abstract.
           Please use the Data Citation below and reference the <a href="/about/data-use-terms.html">CIRP Resource
           Sharing Policy</a>.
         </p>
       </OverviewCard>
       <OverviewCard eyebrow="Data Citation">
-        <p style={{ marginTop: "var(--sp-3)", fontSize: 13, lineHeight: 1.6, color: "var(--fg-2)", fontStyle: "italic" }}>
+        <p style={{ marginTop: "var(--sp-3)", fontSize: 13, lineHeight: "var(--lh-loose)", color: "var(--fg-2)", fontStyle: "italic" }}>
           {study.dataCitation}
         </p>
         <div style={{ marginTop: "var(--sp-4)", paddingTop: "var(--sp-4)", borderTop: "1px solid var(--border-subtle)" }}>

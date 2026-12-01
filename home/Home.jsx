@@ -58,7 +58,7 @@ const Hero = () => {
             <div key={l}>
               <div style={{
                 fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 600,
-                letterSpacing: "-0.01em", fontVariantNumeric: "tabular-nums",
+                letterSpacing: "var(--tr-snug)", fontVariantNumeric: "tabular-nums",
                 color: "var(--fg-1)",
               }}>{v.toLocaleString()}</div>
               <div className = "pixi-label">{l}</div>
@@ -96,7 +96,7 @@ const FindCard = ({ icon, title, body }) => {
       </div>
       <h3 style={{
         margin: 0, fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 600,
-        letterSpacing: "-0.01em", color: "var(--fg-1)",
+        letterSpacing: "var(--tr-snug)", color: "var(--fg-1)",
       }}>{title}</h3>
       <p style={{
         margin: 0, fontSize: 14, lineHeight: "var( --lh-normal)", color: "var(--fg-2)",

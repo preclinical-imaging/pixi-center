@@ -4,7 +4,7 @@ const DataUseTermsHeader = () => (
     <h1 style={{
       margin: "var(--sp-4) 0 var(--sp-6)",
       fontFamily: "var(--font-display)",
-      fontSize: 44, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.1,
+      fontSize: 44, fontWeight: 600, letterSpacing: "var(--tr-tight)", lineHeight: "vat(--lh-tight)",
       color: "var(--fg-1)",
     }}>
       Data Use Terms
@@ -12,7 +12,7 @@ const DataUseTermsHeader = () => (
     <h2 style={{
       marginBottom: "var(--sp-5)",
       fontFamily: "var(--font-display)",
-      fontSize: 20, fontWeight: 600, letterSpacing: "-0.01em",
+      fontSize: 20, fontWeight: 600, letterSpacing: "var(--tr-snug)",
       color: "var(--fg-1)",
     }}>
       CIRP Resource Sharing Policy
@@ -55,7 +55,7 @@ const DataUseTermsList = () => (
     <h2 style={{
       margin: "var(--sp-12) 0 var(--sp-5)",
       fontFamily: "var(--font-display)",
-      fontSize: 28, fontWeight: 600, letterSpacing: "-0.01em",
+      fontSize: 28, fontWeight: 600, letterSpacing: "var(--tr-snug)",
       color: "var(--fg-1)",
     }}>
       Data use terms
@@ -90,7 +90,7 @@ const GuidingPrinciples = () => (
     <h2 style={{
       marginBottom: "var(--sp-5)",
       fontFamily: "var(--font-display)",
-      fontSize: 28, fontWeight: 600, letterSpacing: "-0.01em",
+      fontSize: 28, fontWeight: 600, letterSpacing: "var(--tr-snug)",
       color: "var(--fg-1)",
     }}>
       Guiding principles

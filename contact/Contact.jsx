@@ -57,7 +57,7 @@ const ContactForm = ({ onSent }) => {
     <section className = "pixi-page-section" style={{ padding: "var(--sp-10) var(--sp-10) var(--sp-24)"}}>
       <h1 style={{
         margin: "var(--sp-4) 0 var(--sp-2)", fontFamily: "var(--font-display)",
-        fontSize: 36, fontWeight: 600, letterSpacing: "-0.02em",
+        fontSize: 36, fontWeight: 600, letterSpacing: "var(--tr-tight)",
         color: "var(--fg-1)",
       }}>Contact PIXI Center</h1>
       <p style={{ marginBottom: "var(--sp-7)", fontSize: 15, color: "var(--fg-2)", lineHeight: "var( --lh-normal)" }}>
