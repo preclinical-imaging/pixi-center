@@ -568,4 +568,30 @@ const Institution = ({ institution }) => {
   )
 };
 
-Object.assign(window, { PixiMark, Logo, Icon, Button, IconButton, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, StudyCard, ThanksSection, Row, Modalities, Institution });
+const RichText = ({ children }) => {
+  const parts = String(children ?? "").split(/(<\/?(?:i|em|b|strong|sub|sup)>)/gi);
+  const root = [];
+  const stack = [{ tag: null, kids: root }];
+
+  parts.forEach((part, i) => {
+    const m = part.match(/^<(\/?)(i|em|b|strong|sub|sup)>$/i);
+    const top = stack[stack.length - 1];
+    if (!m) { if (part) top.kids.push(part); return; }
+    const tag = m[2].toLowerCase();
+    if (!m[1]) {
+      stack.push({ tag, kids: [] });
+    } else if (top.tag === tag) {
+      stack.pop();
+      stack[stack.length - 1].kids.push(React.createElement(tag, { key: i }, ...top.kids));
+    } else {
+      top.kids.push(part); 
+    }
+  });
+  while (stack.length > 1) {
+    const { tag, kids } = stack.pop();
+    stack[stack.length - 1].kids.push(`<${tag}>`, ...kids);
+  }
+  return <>{root}</>;
+};
+
+Object.assign(window, { PixiMark, Logo, Icon, Button, IconButton, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, StudyCard, ThanksSection, Row, Modalities, Institution, RichText });

@@ -50,7 +50,7 @@ function normalizeStudy(raw) {
     institution: raw.institution ?? "",
     updated: toIsoDate(raw.lastUpdated),
     abstract: cleanText(raw.studyAbstract) ?? "",
-    dataCitation: raw.dataCitation ?? "",
+    dataCitation: cleanText(raw.dataCitation) ?? "",
     doi: raw.doi ?? "",
     resources: raw.resources ?? [],
   };

@@ -126,7 +126,7 @@ const Overview = ({ study }) => (
 
       <OverviewCard eyebrow="Data Citation">
         <p style={{ margin: "var(--sp-3) 0 0", fontSize: 13, lineHeight: "var(--lh-loose)", color: "var(--fg-2)", fontStyle: "italic" }}>
-          {study.dataCitation}
+          <RichText>{study.dataCitation}</RichText>
         </p>
         <div style={{ marginTop: "var(--sp-4)", paddingTop: "var(--sp-4)", borderTop: "1px solid var(--border-subtle)" }}>
           <KV
@@ -179,7 +179,7 @@ const Terms = ({ study }) => (
       </OverviewCard>
       <OverviewCard eyebrow="Data Citation">
         <p style={{ marginTop: "var(--sp-3)", fontSize: 13, lineHeight: "var(--lh-loose)", color: "var(--fg-2)", fontStyle: "italic" }}>
-          {study.dataCitation}
+          <RichText>{study.dataCitation}</RichText>
         </p>
         <div style={{ marginTop: "var(--sp-4)", paddingTop: "var(--sp-4)", borderTop: "1px solid var(--border-subtle)" }}>
           <KV
