@@ -128,7 +128,7 @@ const App = () => {
       height: "100vh", display: "flex",
       background: "var(--pixi-paper)", position: "relative", overflow: "hidden",
     }}>
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0, position: "relative" }}>
+      <div className ="pixi-flex-column" style={{ flex: 1, minWidth: 0, position: "relative" }}>
         <TopNav />
         <main ref={mainRef} style={{ flex: 1, overflow: "auto", background: "var(--pixi-paper)" }} onScroll={handleScroll}>
           {view}
@@ -203,19 +203,17 @@ const SessionsByModalityChart = ({ modalities }) => {
   const size = 200, cx = size / 2, cy = size / 2, rOuter = 92, rInner = 56;
 
   return (
-    <div style={{
-      background: "var(--pixi-white)",
-      borderRadius: "var(--r-xl)",
+    <div className ="pixi-flex-column--gap-6" style={{
+      background: "var(--pixi-white)", borderRadius: "var(--r-xl)",
       border: "1px solid var(--border-default)",
       padding: "var(--sp-7) var(--sp-7) var(--sp-6)",
       boxShadow: "0 var(--sp-6) var(--sp-16) rgba(16,24,40,.10), 0 var(--sp-2) var(--sp-5) rgba(16,24,40,.06)",
-      display: "flex", flexDirection: "column", gap: "var(--sp-6)",
     }}>
       <div>
         <h3 className="pixi-card-title" style={{ marginTop: "var(--sp-3)"}}>Sessions by modality</h3>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-8)"}}>
+      <div className = "pixi-row--gap-8">
         <svg viewBox={`0 0 ${size} ${size}`}
           style={{ flex: "1 1 0", minWidth: 120, maxWidth: 340, height: "auto", opacity: mounted ? 1 : 0, transition: "opacity 480ms var(--ease-out)" }}>          
           {pieChartSlices.map(s => (
@@ -232,9 +230,9 @@ const SessionsByModalityChart = ({ modalities }) => {
           }}>Sessions</text>
         </svg>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-3)", flex: "0 0 auto" }}>
+        <div className ="pixi-flex-column--gap-3" style={{ flex: "0 0 auto" }}>
           {pieChartSlices.map(s => (
-            <div key={s.modality} style={{ display: "flex", alignItems: "center", gap: "var(--sp-3)" }}>
+            <div key={s.modality} className = "pixi-row--gap-3">
               <span style={{ width: 10, height: 10, borderRadius: "var(--r-xs)", background: s.color, flexShrink: 0 }} />
               <span style={{
                 fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 500, color: "var(--fg-1)", flex: 1,
@@ -308,7 +306,7 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
           </div>
         </section>
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "var(--sp-3)" }}>
+        <div className = "pixi-row" style={{ justifyContent: "space-between", marginBottom: "var(--sp-3)" }}>
           <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600 }}>Recent studies</h2>
           <Button variant="ghost" size="sm" icon="arrowRight" onClick={() => onNavigate("studies")}>View all</Button>
         </div>

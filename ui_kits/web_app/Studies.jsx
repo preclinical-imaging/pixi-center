@@ -86,17 +86,17 @@ const Check = ({ checked }) => (
 );
 
 const FacetSection = ({ facet, selected, onToggle, counts }) => (
-  <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-1)", minWidth: 0 }}>
+  <div className ="pixi-flex-column--gap-1" style={{ minWidth: 0 }}>
     <div className = "pixi-label" style={{padding: "0 var(--sp-1) var(--sp-2)"}}>{facet.label}</div>
     {facet.options.map(option => {
       const isSelected = selected.has(option);
       return (
-        <button key={option} onClick={() => onToggle(facet.key, option)}
+        <button key={option} onClick={() => onToggle(facet.key, option)} 
+          className = "pixi-row--gap-2" 
           style={{
-            display: "flex", alignItems: "center", gap: "var(--sp-2)",
-            padding: "var(--sp-2) var(--sp-1)", border: "none", background: "transparent",
-            cursor: "pointer", textAlign: "left", borderRadius: "var(--r-sm)",
-            fontFamily: "var(--font-sans)",
+            padding: "var(--sp-2) var(--sp-1)", border: "none", 
+            background: "transparent", cursor: "pointer", textAlign: "left", 
+            borderRadius: "var(--r-sm)", fontFamily: "var(--font-sans)"
           }}
           onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-cloud)"}
           onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
@@ -184,12 +184,11 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
           </div>
         </div>
 
-        <div style={{
-          display: "flex", alignItems: "center", justifyContent: "space-between",
-          gap: "var(--sp-3)", padding: "var(--sp-2) 0", marginBottom: "var(--sp-2)",
+        <div className = "pixi-row--gap-3" style={{
+          justifyContent: "space-between", padding: "var(--sp-2) 0", marginBottom: "var(--sp-2)",
         }}>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-3)", flexWrap: "wrap" }}>
+          <div className = "pixi-row--gap-3" style={{ flexWrap: "wrap" }}>
             {!error && (
               <React.Fragment>
                 <span style={{ fontSize: 16, fontWeight: 600 }}>
@@ -234,21 +233,19 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
         </div>
 
         {facets.length > 0 && (
-          <aside aria-hidden={!showFilters} style={{
+          <aside aria-hidden={!showFilters} className ="pixi-flex-column" style={{
             position: "fixed", top: NAV_HEIGHT, right: 0, bottom: 0, width: FILTER_DRAWER_WIDTH,
             zIndex: 20, background: "var(--pixi-white)", borderLeft: "1px solid var(--border-subtle)",
             boxShadow: showFilters ? "var(--shadow-sm)" : "none",
-            display: "flex", flexDirection: "column",
             transform: showFilters ? "translateX(0)" : "translateX(100%)",
             visibility: showFilters ? "visible" : "hidden",
             transition: `transform 200ms ease, box-shadow 200ms ease, visibility 0s linear ${showFilters ? "0s" : "200ms"}`,
           }}>
-            <div style={{
-              display: "flex", alignItems: "center", justifyContent: "space-between",
-              padding: "var(--sp-3) var(--sp-4)", borderBottom: "1px solid var(--border-subtle)",
+            <div className = "pixi-row"  style={{
+              justifyContent: "space-between", padding: "var(--sp-3) var(--sp-4)", borderBottom: "1px solid var(--border-subtle)",
             }}>
               <span style={{ fontSize: 13, fontWeight: 600 }}>Filters</span>
-              <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-3)" }}>
+              <div className = "pixi-row--gap-3">
                 <button onClick={clearFacets} disabled={activeCount === 0} style={{
                   background: "transparent", border: "none", cursor: activeCount ? "pointer" : "default",
                   fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 500,
@@ -257,7 +254,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
                 <IconButton icon="close" size={16} label="Close filters" onClick={() => setShowFilters(false)} />
               </div>
             </div>
-            <div style={{ flex: 1, overflow: "auto", padding: "var(--sp-4) var(--sp-3)", display: "flex", flexDirection: "column", gap: "var(--sp-6)" }}>
+            <div className ="pixi-flex-column--gap-6" style={{ flex: 1, overflow: "auto", padding: "var(--sp-4) var(--sp-3)"}}>
               {facets.map(facet => (
                 <FacetSection key={facet.key} facet={facet} selected={selectionFor(facet.key)} onToggle={toggleFacet} counts={counts} />
               ))}
@@ -289,12 +286,12 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
       </div>
       <Footer />
       {pickedStudies.length > 0 && (
-        <div style={{
+        <div className = "pixi-row--gap-4" style={{
           position: "fixed", left: 32, bottom: 20, zIndex: 30,
           right: showFilters && facets.length > 0 ? FILTER_DRAWER_WIDTH + 32 : 32,
           background: "var(--pixi-ink)", color: "var(--pixi-white)", borderRadius: "var(--r-xl)",
           boxShadow: "0 var(--sp-2) var(--sp-4) rgba(16,24,40,.10), 0 var(--sp-4) var(--sp-10) rgba(16,24,40,.18)",
-          display: "flex", alignItems: "center", gap: "var(--sp-4)", padding: "var(--sp-3) var(--sp-4)",
+          padding: "var(--sp-3) var(--sp-4)",
         }}>
           <span style={{ fontSize: 13, fontWeight: 600 }}>
             {pickedStudies.length} dataset{pickedStudies.length === 1 ? "" : "s"} selected
@@ -342,7 +339,7 @@ const StudiesList = ({ rows, onOpen, picked, onTogglePick, allPicked, onToggleAl
                 <span style={{ display: "inline-flex" }}><Check checked={isPicked} /></span>
               </td>
               <td className="pixi-td">
-                <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-1)" }}>
+                <div className ="pixi-flex-column--gap-1" >
                   <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--fg-3)" }}>{study.id}</span>
                   <span style={{ fontWeight: 600, color: "var(--fg-1)" }}>{study.title}</span>
                 </div>

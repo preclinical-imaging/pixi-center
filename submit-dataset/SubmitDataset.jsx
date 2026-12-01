@@ -91,7 +91,7 @@ const SubmitDatasetForm = ({ onSubmitted }) => {
         Propose a new dataset for inclusion in the PIXI Center library. Fields marked with an asterisk (*) are required.
       </p>
 
-      <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "var(--sp-4)" }}>
+      <form className ="pixi-flex-column--gap-4" onSubmit={handleSubmit}>
         <FormSection title="Contact">
           <Row cols={2}>
             <Field label="Contact Name" required value={form.contactName} onChange={set("contactName")} placeholder="Jane Doe" />
@@ -143,7 +143,7 @@ const SubmitDatasetForm = ({ onSubmitted }) => {
           </Row>
         </FormSection>
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "var(--sp-4)" }}>
+        <div className = "pixi-row--gap-4" style={{ justifyContent: "flex-end"}}>
           {submitError && (
             <span style={{ fontSize: 13, color: "var(--danger)" }}>{submitError}</span>
           )}

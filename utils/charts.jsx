@@ -34,13 +34,12 @@ const DiseaseAreaChart = ({ diseaseAreas }) => {
   const max = Math.max(1, ...diseaseAreas.map(d => d.count));
 
   return (
-    <div style={{
+    <div className ="pixi-flex-column--gap-6" style={{
       background: "var(--pixi-white)",
       borderRadius: "var(--r-lg)",
       border: "1px solid var(--border-default)",
       padding: "var(--sp-7) var(--sp-7) var(--sp-6)",
       boxShadow: "0 var(--sp-6) var(--sp-16) rgba(16,24,40,.10), 0 var(--sp-2) var(--sp-5) rgba(16,24,40,.06)",
-      display: "flex", flexDirection: "column", gap: "var(--sp-6)",
     }}>
       <div>
         <h3 style={{
@@ -51,11 +50,11 @@ const DiseaseAreaChart = ({ diseaseAreas }) => {
         </h3>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-4)" }}>
+      <div className ="pixi-flex-column--gap-4">
         {rows.map(({ area, count }, i) => {
           const pct = (count / max) * 100;
           return (
-            <div key={area} style={{ display: "flex", flexDirection: "column", gap: "var(--sp-2)" }}>
+            <div key={area} className ="pixi-flex-column" style={{ gap: "var(--sp-2)" }}>
               <div style={{
                 display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "var(--sp-3)",
               }}>

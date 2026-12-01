@@ -11,14 +11,12 @@ const NAV = [
 const TopNav = () => {
   const [hover, setHover] = React.useState(null);
   return (
-    <header style={{
+    <header className = "pixi-row--gap-8" style={{
       position: "sticky", top: 0, zIndex: 50,
       background: "rgba(255,255,255,0.92)",
       backdropFilter: "blur(8px)",
       borderBottom: "1px solid var(--border-subtle)",
-      height: 64,
-      display: "flex", alignItems: "center",
-      padding: "0 var(--sp-10)", gap: "var(--sp-8)",
+      height: 64, padding: "0 var(--sp-10)",
     }}>
       <a href="/home/index.html" style={{ textDecoration: "none", display: "inline-flex" }}>
         <Logo size={26} />
@@ -46,10 +44,9 @@ const TopNav = () => {
         action="/xnat/app/action/QuickSearchAction"
         method="POST"
         target="_blank"
+        className = "pixi-row--gap-2"
         style={{
-          display: "flex", alignItems: "center", gap: "var(--sp-2)",
-          height: 34, padding: "0 var(--sp-3)",
-          background: "var(--pixi-paper)",
+          height: 34, padding: "0 var(--sp-3)", background: "var(--pixi-paper)",
           border: "1px solid var(--border-subtle)",
           borderRadius: "var(--r-sm)", width: 320,
         }}
@@ -96,7 +93,7 @@ const Footer = () => (
             ["About", [["About PIXI Center", "/about/index.html"], ["Data Use Agreement", "/about/data-use-terms.html"]]],
             ["Contribute", [["Submit a dataset", "/submit-dataset/index.html"], ["Documentation", "#"], ["Contact", "/contact/index.html"]]],
           ].map(([title, items]) => (
-            <div key={title} style={{ display: "flex", flexDirection: "column", gap: "var(--sp-2)" }}>
+            <div key={title} className ="pixi-flex-column--gap-2">
               <div className = "pixi-label">{title}</div>
               {items.map(([label, href]) => (
                 <a key={label} href={href} style={{

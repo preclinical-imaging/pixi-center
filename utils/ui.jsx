@@ -189,7 +189,7 @@ const FieldLabel = ({ children, required }) => (
 const Field = ({ label, value, onChange, placeholder, error, type = "text", required }) => {
   const [focus, setFocus] = React.useState(false);
   return (
-    <label style={{ display: "flex", flexDirection: "column", gap: "var(--sp-2)" }}>
+    <label className = "pixi-flex-column--gap-2">
       <FieldLabel required={required}>{label}</FieldLabel>
       <input
         type={type}
@@ -217,7 +217,7 @@ const Field = ({ label, value, onChange, placeholder, error, type = "text", requ
 const TextArea = ({ label, value, onChange, placeholder, error, required, rows = 4, helper }) => {
   const [focus, setFocus] = React.useState(false);
   return (
-    <label style={{ display: "flex", flexDirection: "column", gap: "var(--sp-2)" }}>
+    <label className = "pixi-flex-column--gap-2">
       <FieldLabel required={required}>{label}</FieldLabel>
       <textarea
         value={value || ""}
@@ -246,7 +246,7 @@ const TextArea = ({ label, value, onChange, placeholder, error, required, rows =
 const Select = ({ label, value, onChange, options, placeholder = "Select…", error, required }) => {
   const [focus, setFocus] = React.useState(false);
   return (
-    <label style={{ display: "flex", flexDirection: "column", gap: "var(--sp-2)" }}>
+    <label className = "pixi-flex-column--gap-2">
       <FieldLabel required={required}>{label}</FieldLabel>
       <div style={{ position: "relative" }}>
         <select
@@ -304,7 +304,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
   const remove = (o) => onChange?.(value.filter(v => v !== o));
 
   return (
-    <div ref={rootRef} style={{ display: "flex", flexDirection: "column", gap: "var(--sp-2)", position: "relative" }}>
+    <div ref={rootRef} className = "pixi-flex-column--gap-2" style={{ position: "relative" }}>
       <FieldLabel required={required}>{label}</FieldLabel>
       <div
         onClick={() => { setOpen(true); inputRef.current?.focus(); }}
@@ -413,7 +413,7 @@ const FormSection = ({ title, children }) => (
         color: "var(--fg-1)",
       }}>{title}</h2>
     )}
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-4)" }}>
+    <div className = "pixi-flex-column--gap-4">
       {children}
     </div>
   </div>
@@ -439,10 +439,10 @@ const StudyCard = ({ study, href, onOpen }) => {
         fontFamily: "var(--font-sans)",
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-3)" }}>
+      <div className = "pixi-flex-column--gap-3">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-3)" }}>
           <Eyebrow>{study.id}</Eyebrow>
-          <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-2)" }}>
+          <div className = "pixi-row--gap-2" >
             <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
             {!isLink && (
               <Button
@@ -502,9 +502,9 @@ const ThanksSection = ({ headerValue, paragraphValue, linkValue }) => {
       <div className = "pixi-card" style={{
         maxWidth: 560, margin: "var(--sp-16) auto 0", textAlign: "center", padding: "var(--sp-12) var(--sp-10)",
       }}>
-        <div style={{
+        <div className = "pixi-row" style={{
           width: 56, height: 56, borderRadius: "50%", background: "var(--pixi-green-soft)",
-          display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto var(--sp-5)",
+          justifyContent: "center", margin: "0 auto var(--sp-5)",
         }}>
           <Icon name="check" size={26} color="var(--pixi-green-deep)" />
         </div>

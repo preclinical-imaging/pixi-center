@@ -78,11 +78,11 @@ const FindCard = ({ icon, title, body }) => {
     <div
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
+      className ="pixi-flex-column--gap-4"
       style={{
         background: "var(--pixi-white)",
         border: `1px solid ${hover ? "var(--border-default)" : "var(--border-subtle)"}`,
         borderRadius: "var(--r-lg)", padding: "var(--sp-7) var(--sp-6)",
-        display: "flex", flexDirection: "column", gap: "var(--sp-4)",
         boxShadow: hover ? "var(--shadow-sm)" : "none",
         transition: "box-shadow 120ms, border-color 120ms",
       }}>

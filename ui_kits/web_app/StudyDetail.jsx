@@ -26,14 +26,14 @@ const StudyDetail = ({ study }) => {
       <div style={{ padding: "var(--sp-5) var(--sp-8) 0", background: "var(--pixi-white)", borderBottom: "1px solid var(--border-subtle)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "var(--sp-6)", marginBottom: "var(--sp-4)" }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-3)", marginBottom: "var(--sp-2)" }}>
+            <div className = "pixi-row--gap-3" style={{ marginBottom: "var(--sp-2)" }}>
               <Eyebrow >{study.id}</Eyebrow>
               <span style={{ color: "var(--fg-4)" }}>·</span>
               <Eyebrow>{study.areaOfStudy}</Eyebrow>
               <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
             </div>
             <h1 className = "pixi-app-title">{study.title}</h1>
-            <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-4)", marginTop: "var(--sp-3)", color: "var(--fg-3)", fontSize: 13 }}>
+            <div className = "pixi-row--gap-4" style={{ marginTop: "var(--sp-3)", color: "var(--fg-3)", fontSize: 13 }}>
               <Institution  institution={study.institution}/>
               <span>·</span>
               <span>Last Updated {study.updated}</span>
@@ -103,7 +103,7 @@ const OverviewCard = ({ eyebrow, children }) => (
 
 const Overview = ({ study }) => (
   <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "var(--sp-4)" }}>
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-4)" }}>
+    <div className ="pixi-flex-column--gap-4">
       <OverviewCard>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "var(--sp-4)"}}>
           <KV label="Species" value="Mus musculus" />
@@ -144,7 +144,7 @@ const Overview = ({ study }) => (
     </div>
     <div className = "pixi-card" style={{ padding: "var(--sp-5)" }}>
       <Eyebrow>Resource files</Eyebrow>
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-3)", marginTop: "var(--sp-3)" }}>
+      <div className ="pixi-flex-column--gap-3" style={{marginTop: "var(--sp-3)" }}>
         {(study.resources || []).map((file, i) => (
           <a key={i} href={file.filepath} download
              style={{
@@ -169,7 +169,7 @@ const Overview = ({ study }) => (
 
 const Terms = ({ study }) => (
   <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "var(--sp-4)" }}>
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-4)" }}>
+    <div className ="pixi-flex-column--gap-4">
       <OverviewCard eyebrow="Terms Of Use">
         <p style={{ marginTop: "var(--sp-10)", fontSize: 14, lineHeight: "var(--lh-loose)", color: "var(--fg-2)", maxWidth: 560 }}>
           This dataset is being made available by PIXI Center and the institution named in the dataset abstract.
@@ -207,7 +207,7 @@ const KV = ({ label, value, mono }) => (
 
 const SubjectsTable = ({ rows, onOpen }) => (
   <div className = "pixi-card" style={{ overflow: "hidden" }}>
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between",
+    <div className = "pixi-row" style={{ justifyContent: "space-between",
       padding: "var(--sp-3) var(--sp-4)", borderBottom: "1px solid var(--border-subtle)" }}>
       <div style={{ fontSize: 13, fontWeight: 600 }}>{rows.length} subjects</div>
       <div style={{ display: "flex", gap: "var(--sp-2)" }}>

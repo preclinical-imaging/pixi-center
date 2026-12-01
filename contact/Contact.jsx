@@ -95,7 +95,7 @@ const ContactForm = ({ onSent }) => {
           </div>
         </FormSection>
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "var(--sp-4)", marginTop: "var(--sp-5)" }}>
+        <div className = "pixi-row--gap-4" style={{ justifyContent: "flex-end", marginTop: "var(--sp-5)" }}>
           {submitError && (
             <span style={{ fontSize: 13, color: "var(--danger)" }}>{submitError}</span>
           )}

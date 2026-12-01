@@ -4,7 +4,7 @@ const DataUseTermsHeader = () => (
     <h1 style={{
       margin: "var(--sp-4) 0 var(--sp-6)",
       fontFamily: "var(--font-display)",
-      fontSize: 44, fontWeight: 600, letterSpacing: "var(--tr-tight)", lineHeight: "vat(--lh-tight)",
+      fontSize: 44, fontWeight: 600, letterSpacing: "var(--tr-tight)", lineHeight: "var(--lh-tight)",
       color: "var(--fg-1)",
     }}>
       Data Use Terms
