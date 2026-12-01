@@ -79,7 +79,7 @@ const Button = ({ children, variant = "secondary", size = "md", icon, onClick, t
     secondary: { bg: "var(--pixi-white)", color: "var(--pixi-ink)", border: "var(--border-default)", hover: "var(--pixi-cloud)" },
     ghost: { bg: "transparent", color: "var(--pixi-ink)", border: "transparent", hover: "var(--pixi-cloud)" },
     danger: { bg: "var(--pixi-white)", color: "var(--danger)", border: "#F0BBB6", hover: "var(--danger-bg)" },
-    success: { bg: "var(--pixi-green)", color: "var(--pixi-white)", border: "transparent", hover: "var(--pixi-green-deep)" },
+    success: { bg: "var(--pixi-green-deep)", color: "var(--pixi-white)", border: "transparent", hover: "var(--pixi-green)" },
     inverse: { bg: "transparent", color: "var(--pixi-white)", border: "rgba(255,255,255,.22)", hover: "rgba(255,255,255,.10)" },
   };
   const v = variants[variant];
@@ -424,6 +424,7 @@ const FormSection = ({ title, children }) => (
 const StudyCard = ({ study, href, onOpen }) => {
   const Tag = href ? "a" : "button";
   const tagProps = href ? { href } : { type: "button", onClick: () => onOpen(study) };
+  const isHomePage = href === "a";
 
   return (
     <Tag
@@ -443,7 +444,20 @@ const StudyCard = ({ study, href, onOpen }) => {
       <div style={{ display: "flex", flexDirection: "column", gap: "var(--sp-3)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sp-3)" }}>
           <Eyebrow>{study.id}</Eyebrow>
-          <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
+          <div style={{ display: "flex", alignItems: "center", gap: "var(--sp-2)" }}>
+            <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
+            {!isHomePage && (
+              <Button
+                variant="success" 
+                size="sm" 
+                icon="plus"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  alert(`Added ${study.id} (${study.subjects} subjects) to working set (mock)`);
+                }}
+              />
+            )}
+          </div>
         </div>
         <div>
           <div title={study.title} style={{

@@ -39,6 +39,7 @@ const StudyDetail = ({ study }) => {
               <span>Last Updated {study.updated}</span>
             </div>
           </div>
+          <Button variant="success" icon="plus" onClick={() => alert(`Added ${study.id} (${study.subjects} subjects) to working set (mock)`)}>Add to working set</Button>
           <div style={{ display: "flex", gap: "var(--sp-2)" }}>
             <a href={"/xnat/data/projects/" + study.id} title="Open Project in XNAT" target="_xnat"><Button variant="primary" icon="folder">View in PIXI</Button></a>
           </div>
