@@ -144,10 +144,12 @@ const App = () => {
 // across the modalities it lists then summed per modality across the library.
 function summarizeSessionsByModality(studies) {
   const totals = new Map();
-  for (const s of studies) {
-    if (!s.modalities || !s.modalities.length) continue;
-    const share = (Number(s.sessions) || 0) / s.modalities.length;
-    for (const m of s.modalities) totals.set(m, (totals.get(m) || 0) + share);
+  for (const study of studies) {
+    if (!study.modalities || !study.modalities.length || !study.modalitiesByCount || study.modalitiesByCount.size === 0) continue;
+    for (const modality of study.modalities) {
+      let modalityShare = study.modalitiesByCount[modality];
+      totals.set(modality, (totals.get(modality) || 0) + modalityShare);
+    }
   }
   return [...totals.entries()].map(([modality, count]) => ({ modality, count }));
 }
