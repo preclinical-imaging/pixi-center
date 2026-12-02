@@ -247,6 +247,12 @@ const SessionsByModalityChart = ({ modalities }) => {
           ))}
         </div>
       </div>
+      <div style={{
+        fontSize: 12, color: "var(--fg-3)", lineHeight: "var(--lh-normal)",
+        paddingTop: 14, borderTop: "1px solid var(--border-subtle)",
+      }}>
+        Sessions which do not have listed modality are not included.
+      </div>
     </div>
   );
 };
@@ -310,7 +316,7 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
 
         <div className = "pixi-row" style={{ justifyContent: "space-between", marginBottom: "var(--sp-3)" }}>
           <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600 }}>Recent studies</h2>
-          <Button variant="ghost" size="sm" icon="arrowRight" onClick={() => onNavigate("studies")}>View all</Button>
+          <Button variant="ghost" size="lg" icon="arrowRight" onClick={() => onNavigate("studies")}>View all</Button>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--sp-4)" }}>
           {recentStudies.map(s => <StudyCard key={s.id} study={s} onOpen={onOpenStudy} />)}
