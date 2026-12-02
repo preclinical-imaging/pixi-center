@@ -275,25 +275,12 @@ const StudiesList = ({ rows, onOpen, workingSet, onToggleWorkingSet}) => (
       </thead>
       <tbody>
         {rows.map(study => {
-          var buttonIcon = "";
-          var buttonVariant = "";
-          if (!workingSet.has(study.id)) {
-            buttonIcon = "plus";
-            buttonVariant = "success";
-          } else {
-            buttonIcon = "minus";
-            //placeholder variant
-            buttonVariant = "danger";
-          }
           return (
             <tr key={study.id} onClick={() => onOpen(study)} style={{ cursor: "pointer" }}
                 onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-paper)"}
                 onMouseLeave={e => e.currentTarget.style.background = "var(--pixi-white)"}>
               <td className="pixi-td" style={{ paddingLeft: "var(--sp-4)" }}>
-                  <Button variant={buttonVariant} size="sm" icon={buttonIcon} onClick={e => {
-                    e.stopPropagation();
-                    onToggleWorkingSet(study);
-                  }}></Button>
+                <WorkingSetButton inSet={workingSet.has(study.id)} onToggle={onToggleWorkingSet(study)}></WorkingSetButton>
               </td>
               <td className="pixi-td">
                 <div className ="pixi-flex-column--gap-1" >

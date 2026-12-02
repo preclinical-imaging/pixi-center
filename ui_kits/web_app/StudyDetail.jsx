@@ -71,9 +71,7 @@ const StudyDetail = ({ study, workingSet, onToggleWorkingSet }) => {
               <span>Last Updated {study.updated}</span>
             </div>
           </div>
-          <Button variant={buttonVariant} icon={buttonIcon} onClick={() => {
-            onToggleWorkingSet(study);
-          }}>{buttonWording}</Button>
+            <WorkingSetButton inSet={workingSet.has(study.id)} onToggle={onToggleWorkingSet(study)} labeled></WorkingSetButton>
           <div style={{ display: "flex", gap: "var(--sp-2)" }}>
             <a href={"/xnat/data/projects/" + study.id} title="Open Project in XNAT" target="_xnat"><Button variant="primary" icon="folder">View in PIXI</Button></a>
           </div>

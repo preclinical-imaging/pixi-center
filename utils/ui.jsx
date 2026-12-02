@@ -111,6 +111,14 @@ const Button = ({ children, variant = "secondary", size = "md", icon, onClick, t
   );
 };
 
+const WorkingSetButton = ({ inSet, onToggle, size = "sm", labeled = false }) => (
+  <Button variant={inSet ? "danger" : "success"} size={size}
+          icon={inSet ? "minus" : "plus"}
+          onClick={(e) => { e.stopPropagation(); onToggle(); }}>
+    {labeled && (inSet ? "Remove from Working Set" : "Add to Working Set")}
+  </Button>
+);
+
 const IconButton = ({ icon, label, size = 14, color = "inherit", onClick }) => (
   <button
     type="button" aria-label={label} onClick={onClick}
@@ -426,20 +434,6 @@ const StudyCard = ({ study, href, onOpen, inWorkingSet, onButtonPress }) => {
   const tagProps = href ? { href } : { type: "button", onClick: () => onOpen(study) };
   const isLink = Boolean(href);
 
-  var buttonIcon = "";
-  var buttonVariant = "";
-
-  if (!isLink) {
-    if (!inWorkingSet) {
-      buttonIcon = "plus";
-      buttonVariant = "success";
-    } else {
-      buttonIcon = "minus";
-      //placeholder variant
-      buttonVariant = "danger";
-    }
-  }
-
   return (
     <Tag
       {...tagProps}
@@ -461,15 +455,7 @@ const StudyCard = ({ study, href, onOpen, inWorkingSet, onButtonPress }) => {
           <div className = "pixi-row--gap-2" >
             <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
             {!isLink && (
-              <Button
-                variant={buttonVariant} 
-                size="sm" 
-                icon={buttonIcon}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onButtonPress();
-                }}
-              />
+              <WorkingSetButton inSet={inWorkingSet} onToggle={onToggleWorkingSet(study)}></WorkingSetButton>
             )}
           </div>
         </div>
@@ -610,4 +596,4 @@ const RichText = ({ children }) => {
   return <>{root}</>;
 };
 
-Object.assign(window, { PixiMark, Logo, Icon, Button, IconButton, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, StudyCard, ThanksSection, Row, Modalities, Institution, RichText });
+Object.assign(window, { PixiMark, Logo, Icon, Button, WorkingSetButton, IconButton, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, StudyCard, ThanksSection, Row, Modalities, Institution, RichText });
