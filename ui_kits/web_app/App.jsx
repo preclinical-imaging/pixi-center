@@ -26,11 +26,6 @@ function saveWorkingSetDatasets(workingSets) {
     sessionStorage.setItem(PIXI_SAVE_STATE.datasets, JSON.stringify([...workingSets])); 
   } catch {}
 }
-const toggleWorkingSet = (id) => {
-  const workingSet = loadWorkingSetDatasets();
-  workingSet.has(id) ? workingSet.delete(id) : workingSet.add(id);
-  saveWorkingSetDatasets(workingSet);
-};
 
 const App = () => {
   const { studies } = useStudies();
@@ -45,6 +40,17 @@ const App = () => {
   const [studiesView, setStudiesView] = React.useState(
     () => (pixiSaveStateGet(PIXI_SAVE_STATE.view) === "list" ? "list" : "grid")
   );
+
+  const [workingSet, setWorkingSet] = React.useState(loadWorkingSetDatasets);
+
+  const toggleWorkingSet = (study) => {
+    const adding = !workingSet.has(study.id);
+    const next = new Set(workingSet);
+    adding ? next.add(study.id) : next.delete(study.id);
+    setWorkingSet(next);
+    saveWorkingSetDatasets(next);
+    alert(`${adding ? "Added" : "Removed"} ${study.id} (${study.subjects} subjects) ${adding ? "to" : "from"} working set.`);
+  };
 
   const mainRef = React.useRef(null);
   const positions = React.useRef(null);
@@ -133,14 +139,16 @@ const App = () => {
   }, [nav, openStudy]);
 
   let view;
-  if (openStudy) view = <StudyDetail study={openStudy}/>;
+  if (openStudy) view = <StudyDetail study={openStudy}
+    workingSet={workingSet} onToggleWorkingSet={toggleWorkingSet}/>;
   else if (nav === "studies") view = (
     <Studies
       onOpenStudy={onOpenStudy}
       view={studiesView} onViewChange={setStudiesView}
+      workingSet={workingSet} onToggleWorkingSet={toggleWorkingSet}
     /> 
   );
-  else view = <HomeView onOpenStudy={onOpenStudy} onNavigate={onNavigate} />;
+  else view = <HomeView onOpenStudy={onOpenStudy} onNavigate={onNavigate} workingSet={workingSet} onToggleWorkingSet={toggleWorkingSet}/>;
 
   return (
     <div className="pixi-root" style={{
@@ -276,7 +284,7 @@ const SessionsByModalityChart = ({ modalities }) => {
   );
 };
 
-const HomeView = ({ onOpenStudy, onNavigate }) => {
+const HomeView = ({ onOpenStudy, onNavigate, workingSet, onToggleWorkingSet }) => {
   const { studies } = useStudies();
 
   const diseaseAreas = React.useMemo(() => summarizeDiseaseAreas(studies), [studies]);
@@ -338,16 +346,9 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
           <Button variant="ghost" size="lg" icon="arrowRight" onClick={() => onNavigate("studies")}>View all</Button>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--sp-4)" }}>
-          {recentStudies.map(study => <StudyCard key={study.id} study={study} onOpen={onOpenStudy} inWorkingSet={loadWorkingSetDatasets().has(study.id)} onButtonPress={() => {
-            const workingSet = loadWorkingSetDatasets();
-            toggleWorkingSet(study.id);
-            if (!workingSet.has(study.id)) {
-              alert(`Added ${study.id} (${study.subjects} subjects) to working set.`);
-            } else {
-              alert(`Removed ${study.id} (${study.subjects} subjects) from working set.`);
-            }            
-          }}
-          />)}
+          {recentStudies.map(study => <StudyCard key={study.id} study={study} onOpen={onOpenStudy}
+            inWorkingSet={workingSet.has(study.id)}
+            onButtonPress={() => onToggleWorkingSet(study)} />)}
         </div>
       </div>
       <Footer />
@@ -355,4 +356,4 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
   );
 };
 
-Object.assign(window, { App, HomeView, SessionsByModalityChart, loadWorkingSetDatasets, toggleWorkingSet });
+Object.assign(window, { App, HomeView, SessionsByModalityChart });

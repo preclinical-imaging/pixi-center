@@ -95,7 +95,7 @@ const FacetSection = ({ facet, selected, onToggle, counts }) => (
   </div>
 );
 
-const Studies = ({ onOpenStudy, view, onViewChange }) => {
+const Studies = ({ onOpenStudy, view, onViewChange, workingSet, onToggleWorkingSet }) => {
   const { studies, error } = useStudies();
 
   const [selection, setSelection] = React.useState(loadFacetSelection);
@@ -239,21 +239,16 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
           </div>
         ) : view === "grid" ? (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--sp-4)" }}>
-            {filtered.map(study => <StudyCard key={study.id} study={study} onOpen={onOpenStudy} inWorkingSet={loadWorkingSetDatasets().has(study.id)} onButtonPress={() => {
-              const workingSet = loadWorkingSetDatasets();
-              toggleWorkingSet(study.id);
-              if (!workingSet.has(study.id)) {
-                alert(`Added ${study.id} (${study.subjects} subjects) to working set.`);
-              } else {
-                alert(`Removed ${study.id} (${study.subjects} subjects) from working set.`);
-              }            
-            }}
-            />)}
+            {filtered.map(study => (
+              <StudyCard key={study.id} study={study} onOpen={onOpenStudy}
+                inWorkingSet={workingSet.has(study.id)}
+                onButtonPress={() => onToggleWorkingSet(study)} />
+            ))}
           </div>
         ) : (
           <StudiesList
             rows={filtered} onOpen={onOpenStudy}
-            loadWorkingSet={loadWorkingSetDatasets} toggleWorkingSet={toggleWorkingSet}
+            workingSet={workingSet} onToggleWorkingSet={onToggleWorkingSet}
           />
         )}
       </div>
@@ -262,7 +257,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
   );
 };
 
-const StudiesList = ({ rows, onOpen, loadWorkingSet, toggleWorkingSet}) => (
+const StudiesList = ({ rows, onOpen, workingSet, onToggleWorkingSet}) => (
   <div className = "pixi-card" style={{ overflow: "hidden" }}>
     <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-sans)", fontSize: 13 }}>
       <thead>
@@ -281,16 +276,12 @@ const StudiesList = ({ rows, onOpen, loadWorkingSet, toggleWorkingSet}) => (
       <tbody>
         {rows.map(study => {
           var buttonIcon = "";
-          var buttonMessage = "";
           var buttonVariant = "";
-          const workingSet = loadWorkingSet();
           if (!workingSet.has(study.id)) {
             buttonIcon = "plus";
-            buttonMessage = `Added ${study.id} (${study.subjects} subjects) to working set.`
             buttonVariant = "success";
           } else {
             buttonIcon = "minus";
-            buttonMessage = `Removed ${study.id} (${study.subjects} subjects) from working set.`
             //placeholder variant
             buttonVariant = "danger";
           }
@@ -301,8 +292,7 @@ const StudiesList = ({ rows, onOpen, loadWorkingSet, toggleWorkingSet}) => (
               <td className="pixi-td" style={{ paddingLeft: "var(--sp-4)" }}>
                   <Button variant={buttonVariant} size="sm" icon={buttonIcon} onClick={e => {
                     e.stopPropagation();
-                    alert(buttonMessage);
-                    toggleWorkingSet(study.projectId);
+                    onToggleWorkingSet(study);
                   }}></Button>
               </td>
               <td className="pixi-td">
