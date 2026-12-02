@@ -36,7 +36,6 @@ const Tab = ({ children, active, onClick, count }) => (
 
 const StudyDetail = ({ study }) => {
   const [tab, setTab] = React.useState("overview");
-  console.log(study.resources);
 
   return (
     <div style={{ fontFamily: "var(--font-sans)" }}>
@@ -78,7 +77,7 @@ const StudyDetail = ({ study }) => {
           ))}
           <div>
             <div className = "pixi-label">Modalities</div>
-            <td><Modalities modalities={study.modalities} size = "large" /></td>
+            <Modalities modalities={study.modalities} size = "large" />
           </div>
         </div>
 
