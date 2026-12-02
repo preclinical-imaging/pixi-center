@@ -3,7 +3,7 @@
 const NAV_HEIGHT = 64;
 const FILTER_DRAWER_WIDTH = 280;
 
-const FACET_DEFS = [
+const FACET_DEFIINITIONS = [
   { key: "protectionLevel", label: "Access" },
   { key: "modalities",  label: "Modality", multi: true },
   { key: "areaOfStudy", label: "Disease Area" },
@@ -11,25 +11,25 @@ const FACET_DEFS = [
   { key: "institution", label: "Institution" },
 ];
 
-const PIXI_STUDIES_SS = { facet: "pixi.studiesFacets", picked: "pixi.studiesPicked"}
+const PIXI_STUDIES_SAVE_STATE = { facet: "pixi.studiesFacets"}
 const EMPTY_SET = new Set();
 
 const studyHas = (study, facet, option) =>
   facet.multi ? study[facet.key].includes(option) : study[facet.key] === option;
 
 function buildFacets(studies) {
-  return FACET_DEFS.map(facetDef => {
+  return FACET_DEFIINITIONS.map(facetDefinition => {
     const filterOptions = new Set();
     for (const study of studies) {
-      const facetValue = study[facetDef.key];
-      if (facetDef.multi) {
+      const facetValue = study[facetDefinition.key];
+      if (facetDefinition.multi) {
         facetValue.forEach(option => filterOptions.add(option));
       }
       else if (facetValue) {
         filterOptions.add(facetValue);
       }
     }
-    return { ...facetDef, options: [...filterOptions].sort((a, b) => a.localeCompare(b)) };
+    return { ...facetDefinition, options: [...filterOptions].sort((a, b) => a.localeCompare(b)) };
   }).filter(facet => facet.options.length > 0);
 }
 
@@ -37,7 +37,7 @@ function buildFacets(studies) {
 // and coming back (Studies unmounts when a study is open).
 function loadFacetSelection() {
   try {
-    const storedSelection = JSON.parse(sessionStorage.getItem(PIXI_STUDIES_SS.facet) || "{}");
+    const storedSelection = JSON.parse(sessionStorage.getItem(PIXI_STUDIES_SAVE_STATE.facet) || "{}");
     const result = {};
     for (const facetKey of Object.keys(storedSelection)) {
       if (Array.isArray(storedSelection[facetKey])) {
@@ -55,21 +55,7 @@ function saveFacetSelection(selection) {
         storedSelection[facetKey] = [...selection[facetKey]];
       }
     }
-    sessionStorage.setItem(PIXI_STUDIES_SS.facet, JSON.stringify(storedSelection));
-  } catch {}
-}
-
-function loadPicked() {
-  try {
-    const storedIds = JSON.parse(sessionStorage.getItem(PIXI_STUDIES_SS.picked) || "[]");
-    return new Set(Array.isArray(storedIds) ? storedIds : []);
-  } catch { 
-    return new Set(); 
-  }
-}
-function savePickedData(picked) {
-  try { 
-    sessionStorage.setItem(PIXI_STUDIES_SS.picked, JSON.stringify([...picked])); 
+    sessionStorage.setItem(PIXI_STUDIES_SAVE_STATE.facet, JSON.stringify(storedSelection));
   } catch {}
 }
 
@@ -144,27 +130,6 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
       return [...chosen].some(option => studyHas(study, facet, option));
     })
   );
-
-  const [picked, setPicked] = React.useState(loadPicked);
-  React.useEffect(() => savePickedData(picked), [picked]);
-
-  const allShownPicked = filtered.length > 0 && filtered.every(study => picked.has(study.id));
-
-  const toggleAllShown = () => setPicked(prevPicked => {
-    const nextPicked = new Set(prevPicked);
-    if (allShownPicked) filtered.forEach(study => nextPicked.delete(study.id));
-    else filtered.forEach(study => nextPicked.add(study.id));
-    return nextPicked;
-  });
-  const togglePick = (id) => setPicked(prevPicked => {
-    const nextPicked = new Set(prevPicked);
-    nextPicked.has(id) ? nextPicked.delete(id) : nextPicked.add(id);
-    return nextPicked;
-  });
-
-  const pickedStudies = studies.filter(study => picked.has(study.id));
-  const pickedSubjects = pickedStudies.reduce((total, study) => total + (Number(study.subjects) || 0), 0);
-
 
   // Counts are performed over the full study list (they don't shrink as you filter).
   const counts = React.useMemo(() => {
@@ -279,35 +244,16 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
         ) : (
           <StudiesList
             rows={filtered} onOpen={onOpenStudy}
-            picked={picked} onTogglePick={togglePick}
-            allPicked={allShownPicked} onToggleAll={toggleAllShown}
+            loadWorkingSet={loadWorkingSetDatasets} toggleWorkingSet={toggleWorkingSet}
           />
         )}
       </div>
       <Footer />
-      {pickedStudies.length > 0 && (
-        <div className = "pixi-row--gap-4" style={{
-          position: "fixed", left: 32, bottom: 20, zIndex: 30,
-          right: showFilters && facets.length > 0 ? FILTER_DRAWER_WIDTH + 32 : 32,
-          background: "var(--pixi-ink)", color: "var(--pixi-white)", borderRadius: "var(--r-xl)",
-          boxShadow: "0 var(--sp-2) var(--sp-4) rgba(16,24,40,.10), 0 var(--sp-4) var(--sp-10) rgba(16,24,40,.18)",
-          padding: "var(--sp-3) var(--sp-4)",
-        }}>
-          <span style={{ fontSize: 13, fontWeight: 600 }}>
-            {pickedStudies.length} dataset{pickedStudies.length === 1 ? "" : "s"} selected
-          </span>
-          <span style={{ fontSize: 13, color: "rgba(255,255,255,.6)" }}>· {pickedSubjects} subjects</span>
-          <div style={{ flex: 1 }} />
-          <Button variant="inverse" onClick={() => setPicked(new Set())}>Clear</Button>
-          <Button variant="success" icon="plus" onClick={() => alert(`Added ${pickedStudies.length} datasets (${pickedSubjects} subjects) to working set (mock)`)}>Add to working set</Button>
-        </div>
-      )}
-
     </div>
   );
 };
 
-const StudiesList = ({ rows, onOpen, picked, onTogglePick, allPicked, onToggleAll}) => (
+const StudiesList = ({ rows, onOpen, loadWorkingSet, toggleWorkingSet}) => (
   <div className = "pixi-card" style={{ overflow: "hidden" }}>
     <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-sans)", fontSize: 13 }}>
       <thead>
@@ -316,10 +262,6 @@ const StudiesList = ({ rows, onOpen, picked, onTogglePick, allPicked, onToggleAl
             width: 44, padding: "var(--sp-3) var(--sp-4)", textAlign: "left",
             background: "var(--pixi-paper)", borderBottom: "1px solid var(--border-subtle)",
           }}>
-            <button onClick={onToggleAll}
-              style={{ background: "none", border: "none", padding: 0, cursor: "pointer", display: "inline-flex" }}>
-              <Check checked={allPicked} />
-            </button>
           </th>
           {["Study","Area","Status","Subjects","Updated","Institution"].map((header, index) => (
             <th key={index} className="pixi-th"
@@ -329,14 +271,30 @@ const StudiesList = ({ rows, onOpen, picked, onTogglePick, allPicked, onToggleAl
       </thead>
       <tbody>
         {rows.map(study => {
-          const isPicked = picked.has(study.id);
+          var buttonIcon = "";
+          var buttonMessage = "";
+          var buttonVariant = "";
+          const workingSet = loadWorkingSet();
+          if (!workingSet.has(study.id)) {
+            buttonIcon = "plus";
+            buttonMessage = `Added ${study.id} (${study.subjects} subjects) to working set.`
+            buttonVariant = "success";
+          } else {
+            buttonIcon = "minus";
+            buttonMessage = `Removed ${study.id} (${study.subjects} subjects) from working set.`
+            //placeholder variant
+            buttonVariant = "danger";
+          }
           return (
             <tr key={study.id} onClick={() => onOpen(study)} style={{ cursor: "pointer" }}
                 onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-paper)"}
                 onMouseLeave={e => e.currentTarget.style.background = "var(--pixi-white)"}>
-              <td className="pixi-td" style={{ paddingLeft: "var(--sp-4)" }}
-                  onClick={e => { e.stopPropagation(); onTogglePick(study.id); }}>
-                <span style={{ display: "inline-flex" }}><Check checked={isPicked} /></span>
+              <td className="pixi-td" style={{ paddingLeft: "var(--sp-4)" }}>
+                  <Button variant={buttonVariant} size="sm" icon={buttonIcon} onClick={e => {
+                    e.stopPropagation();
+                    alert(buttonMessage);
+                    toggleWorkingSet(study.projectId);
+                  }}></Button>
               </td>
               <td className="pixi-td">
                 <div className ="pixi-flex-column--gap-1" >

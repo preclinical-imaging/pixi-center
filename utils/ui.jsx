@@ -37,6 +37,7 @@ const Icon = ({ name, size = 18, color = "currentColor" }) => {
   const paths = {
     search: <><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></>,
     plus: <><path d="M12 5v14M5 12h14" /></>,
+    minus: <><path d="M5 12h14" /></>,
     flask: <><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 1.7 3h12.6A2 2 0 0 0 20 19l-6-10V3" /><path d="M7 14h10" /></>,
     library: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" /></>,
     image: <><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-5-5L5 21" /></>,
@@ -68,6 +69,7 @@ const Icon = ({ name, size = 18, color = "currentColor" }) => {
 
 const Button = ({ children, variant = "secondary", size = "md", icon, onClick, type = "button", disabled }) => {
   const sizes = {
+    xs: { h: 20, px: "var(--sp-2)", fs: "var(--fs-12)", gap: "var(--sp-1)", ic: 12 },
     sm: { h: 28, px: "var(--sp-3)", fs: "var(--fs-13)", gap: "var(--sp-2)", ic: 14 },
     md: { h: 36, px: "var(--sp-4)", fs: "var(--fs-14)", gap: "var(--sp-2)", ic: 16 },
     lg: { h: 44, px: "var(--sp-5)", fs: "var(--fs-16)", gap: "var(--sp-3)", ic: 18 },

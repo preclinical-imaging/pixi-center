@@ -1,9 +1,9 @@
 // App shell — wires views
 
 const STUDY_HASH = /^#studies\/(.+)$/;
-const PIXI_SS = { view: "pixi.studiesView", scroll: "pixi.scrollPositions" };
-const pixiSsGet = (k) => { try { return sessionStorage.getItem(k); } catch { return null; } };
-const pixiSsSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch {} };
+const PIXI_SAVE_STATE = { view: "pixi.studiesView", scroll: "pixi.scrollPositions", datasets: "pixi.datasetWorkingSet" };
+const pixiSaveStateGet = (k) => { try { return sessionStorage.getItem(k); } catch { return null; } };
+const pixiSaveStateSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch {} };
 
 // Maps a #hash to a nav section — shared by the initial page load and the
 // hashchange listener below, so a link that only changes the hash (no full
@@ -12,6 +12,25 @@ function navFromHash(hash) {
   if (hash === "#studies" || STUDY_HASH.test(hash)) return "studies";
   return "home";
 }
+
+function loadWorkingSetDatasets() {
+  try {
+    const workingSetDatasets = JSON.parse(sessionStorage.getItem(PIXI_SAVE_STATE.datasets) || "[]");
+    return new Set(Array.isArray(workingSetDatasets) ? workingSetDatasets : []);
+  } catch { 
+    return new Set(); 
+  }
+}
+function saveWorkingSetDatasets(workingSets) {
+  try { 
+    sessionStorage.setItem(PIXI_SAVE_STATE.datasets, JSON.stringify([...workingSets])); 
+  } catch {}
+}
+const toggleWorkingSet = (id) => {
+  const workingSet = loadWorkingSetDatasets();
+  workingSet.has(id) ? workingSet.delete(id) : workingSet.add(id);
+  saveWorkingSetDatasets(workingSet);
+};
 
 const App = () => {
   const { studies } = useStudies();
@@ -24,17 +43,17 @@ const App = () => {
   );
   const [openStudy, setOpenStudy] = React.useState(null);
   const [studiesView, setStudiesView] = React.useState(
-    () => (pixiSsGet(PIXI_SS.view) === "list" ? "list" : "grid")
+    () => (pixiSaveStateGet(PIXI_SAVE_STATE.view) === "list" ? "list" : "grid")
   );
 
   const mainRef = React.useRef(null);
   const positions = React.useRef(null);
   if (positions.current === null) {
-    try { positions.current = JSON.parse(pixiSsGet(PIXI_SS.scroll) || "{}"); }
+    try { positions.current = JSON.parse(pixiSaveStateGet(PIXI_SAVE_STATE.scroll) || "{}"); }
     catch { positions.current = {}; }
   }
   const saveTimer = React.useRef(null);
-  const savePositions = () => pixiSsSet(PIXI_SS.scroll, JSON.stringify(positions.current));
+  const savePositions = () => pixiSaveStateSet(PIXI_SAVE_STATE.scroll, JSON.stringify(positions.current));
 
   const showView = (nav, study = null) => {
     setNav(nav);
@@ -44,7 +63,7 @@ const App = () => {
   const onNavigate  = (n) => { history.pushState(null, "", n === "home" ? location.pathname : "#" + n); showView(n); };
   const onOpenStudy = (s) => { history.pushState(null, "", "#studies/" + encodeURIComponent(s.id)); showView("studies", s); };
 
-  React.useEffect(() => pixiSsSet(PIXI_SS.view, studiesView), [studiesView]);
+  React.useEffect(() => pixiSaveStateSet(PIXI_SAVE_STATE.view, studiesView), [studiesView]);
   
   // Deep-link support: the public Home page's "Recent datasets" cards link
   // here as index.html#study/<id> — open that study's detail view once the
@@ -327,4 +346,4 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
   );
 };
 
-Object.assign(window, { App, HomeView, SessionsByModalityChart });
+Object.assign(window, { App, HomeView, SessionsByModalityChart, loadWorkingSetDatasets, toggleWorkingSet });

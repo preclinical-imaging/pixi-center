@@ -35,9 +35,7 @@ function cleanText(s) {
 
 function fileExtension(name) {
   const s = String(name ?? "");
-  console.log(s);
   const dot = s.lastIndexOf(".");
-  console.log(dot);
   return dot > 0 ? s.slice(dot + 1).toLowerCase() : "";
 }
 
