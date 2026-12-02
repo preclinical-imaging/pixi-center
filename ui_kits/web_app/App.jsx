@@ -338,7 +338,16 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
           <Button variant="ghost" size="lg" icon="arrowRight" onClick={() => onNavigate("studies")}>View all</Button>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--sp-4)" }}>
-          {recentStudies.map(s => <StudyCard key={s.id} study={s} onOpen={onOpenStudy} />)}
+          {recentStudies.map(study => <StudyCard key={study.id} study={study} onOpen={onOpenStudy} onButtonPress={() => {
+            const workingSet = loadWorkingSetDatasets();
+            toggleWorkingSet(study.id);
+            if (!workingSet.has(study.id)) {
+              alert(`Added ${study.id} (${study.subjects} subjects) to working set.`);
+            } else {
+              alert(`Removed ${study.id} (${study.subjects} subjects) from working set.`);
+            }            
+          }}
+          />)}
         </div>
       </div>
       <Footer />

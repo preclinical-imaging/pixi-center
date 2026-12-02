@@ -421,7 +421,7 @@ const FormSection = ({ title, children }) => (
   </div>
 );
 
-const StudyCard = ({ study, href, onOpen }) => {
+const StudyCard = ({ study, href, onOpen, onButtonPress }) => {
   const Tag = href ? "a" : "button";
   const tagProps = href ? { href } : { type: "button", onClick: () => onOpen(study) };
   const isLink = Boolean(href);
@@ -453,7 +453,7 @@ const StudyCard = ({ study, href, onOpen }) => {
                 icon="plus"
                 onClick={(e) => {
                   e.stopPropagation();
-                  alert(`Added ${study.id} (${study.subjects} subjects) to working set (mock)`);
+                  onButtonPress();
                 }}
               />
             )}
