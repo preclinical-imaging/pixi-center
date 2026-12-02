@@ -455,7 +455,7 @@ const StudyCard = ({ study, href, onOpen, inWorkingSet, onButtonPress }) => {
           <div className = "pixi-row--gap-2" >
             <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
             {!isLink && (
-              <WorkingSetButton inSet={inWorkingSet} onToggle={onToggleWorkingSet(study)}></WorkingSetButton>
+              <WorkingSetButton inSet={inWorkingSet} onToggle={() => onButtonPress(study)}></WorkingSetButton>
             )}
           </div>
         </div>

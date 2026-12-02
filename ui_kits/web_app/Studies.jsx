@@ -280,7 +280,7 @@ const StudiesList = ({ rows, onOpen, workingSet, onToggleWorkingSet}) => (
                 onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-paper)"}
                 onMouseLeave={e => e.currentTarget.style.background = "var(--pixi-white)"}>
               <td className="pixi-td" style={{ paddingLeft: "var(--sp-4)" }}>
-                <WorkingSetButton inSet={workingSet.has(study.id)} onToggle={onToggleWorkingSet(study)}></WorkingSetButton>
+                <WorkingSetButton inSet={workingSet.has(study.id)} onToggle={() => onToggleWorkingSet(study)}></WorkingSetButton>
               </td>
               <td className="pixi-td">
                 <div className ="pixi-flex-column--gap-1" >
