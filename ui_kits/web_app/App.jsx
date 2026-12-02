@@ -338,7 +338,7 @@ const HomeView = ({ onOpenStudy, onNavigate }) => {
           <Button variant="ghost" size="lg" icon="arrowRight" onClick={() => onNavigate("studies")}>View all</Button>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--sp-4)" }}>
-          {recentStudies.map(study => <StudyCard key={study.id} study={study} onOpen={onOpenStudy} onButtonPress={() => {
+          {recentStudies.map(study => <StudyCard key={study.id} study={study} onOpen={onOpenStudy} inWorkingSet={loadWorkingSetDatasets().has(study.id)} onButtonPress={() => {
             const workingSet = loadWorkingSetDatasets();
             toggleWorkingSet(study.id);
             if (!workingSet.has(study.id)) {

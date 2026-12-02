@@ -421,10 +421,24 @@ const FormSection = ({ title, children }) => (
   </div>
 );
 
-const StudyCard = ({ study, href, onOpen, onButtonPress }) => {
+const StudyCard = ({ study, href, onOpen, inWorkingSet, onButtonPress }) => {
   const Tag = href ? "a" : "button";
   const tagProps = href ? { href } : { type: "button", onClick: () => onOpen(study) };
   const isLink = Boolean(href);
+
+  var buttonIcon = "";
+  var buttonVariant = "";
+
+  if (!isLink) {
+    if (!inWorkingSet) {
+      buttonIcon = "plus";
+      buttonVariant = "success";
+    } else {
+      buttonIcon = "minus";
+      //placeholder variant
+      buttonVariant = "danger";
+    }
+  }
 
   return (
     <Tag
@@ -448,9 +462,9 @@ const StudyCard = ({ study, href, onOpen, onButtonPress }) => {
             <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
             {!isLink && (
               <Button
-                variant="success" 
+                variant={buttonVariant} 
                 size="sm" 
-                icon="plus"
+                icon={buttonIcon}
                 onClick={(e) => {
                   e.stopPropagation();
                   onButtonPress();

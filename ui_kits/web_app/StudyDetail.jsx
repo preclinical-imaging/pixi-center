@@ -37,6 +37,25 @@ const Tab = ({ children, active, onClick, count }) => (
 const StudyDetail = ({ study }) => {
   const [tab, setTab] = React.useState("overview");
 
+  const workingSet = loadWorkingSetDatasets();
+  var buttonIcon = "";
+  var buttonMessage = "";
+  var buttonVariant = "";
+  var buttonWording = "";
+
+  if (!workingSet.has(study.id)) {
+    buttonIcon = "plus";
+    buttonMessage = `Added ${study.id} (${study.subjects} subjects) to working set.`
+    buttonVariant = "success";
+    buttonWording = "Add to Working Set";
+  } else {
+    buttonIcon = "minus";
+    buttonMessage = `Removed ${study.id} (${study.subjects} subjects) from working set.`
+    //placeholder variant
+    buttonVariant = "danger";
+    buttonWording = "Remove from Working Set";
+  }
+
   return (
     <div style={{ fontFamily: "var(--font-sans)" }}>
       {/* Header */}
@@ -56,15 +75,10 @@ const StudyDetail = ({ study }) => {
               <span>Last Updated {study.updated}</span>
             </div>
           </div>
-          <Button variant="success" icon="plus" onClick={() => {
-              const workingSet = loadWorkingSetDatasets();
-              toggleWorkingSet(study.id);
-              if (!workingSet.has(study.id)) {
-                alert(`Added ${study.id} (${study.subjects} subjects) to working set.`);
-              } else {
-                alert(`Removed ${study.id} (${study.subjects} subjects) from working set.`);
-              }            
-              }}>Add to working set</Button>
+          <Button variant={buttonVariant} icon={buttonIcon} onClick={() => {
+            toggleWorkingSet(study.id);
+            alert(buttonMessage);
+          }}>{buttonWording}</Button>
           <div style={{ display: "flex", gap: "var(--sp-2)" }}>
             <a href={"/xnat/data/projects/" + study.id} title="Open Project in XNAT" target="_xnat"><Button variant="primary" icon="folder">View in PIXI</Button></a>
           </div>

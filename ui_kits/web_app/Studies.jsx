@@ -239,7 +239,7 @@ const Studies = ({ onOpenStudy, view, onViewChange }) => {
           </div>
         ) : view === "grid" ? (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--sp-4)" }}>
-            {filtered.map(study => <StudyCard key={study.id} study={study} onOpen={onOpenStudy} onButtonPress={() => {
+            {filtered.map(study => <StudyCard key={study.id} study={study} onOpen={onOpenStudy} inWorkingSet={loadWorkingSetDatasets().has(study.id)} onButtonPress={() => {
               const workingSet = loadWorkingSetDatasets();
               toggleWorkingSet(study.id);
               if (!workingSet.has(study.id)) {
