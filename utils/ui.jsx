@@ -67,7 +67,7 @@ const Icon = ({ name, size = 18, color = "currentColor" }) => {
   return <svg {...props}>{paths[name] || null}</svg>;
 };
 
-const Button = ({ children, variant = "secondary", size = "md", icon, onClick, type = "button", disabled }) => {
+const Button = ({ children, variant = "secondary", size = "md", icon, onClick, type = "button", disabled, title = "" }) => {
   const sizes = {
     xs: { h: 20, px: "var(--sp-2)", fs: "var(--fs-12)", gap: "var(--sp-1)", ic: 12 },
     sm: { h: 28, px: "var(--sp-3)", fs: "var(--fs-13)", gap: "var(--sp-2)", ic: 14 },
@@ -92,6 +92,7 @@ const Button = ({ children, variant = "secondary", size = "md", icon, onClick, t
       disabled={disabled}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
+      title = {title}
       style={{
         display: "inline-flex", alignItems: "center", gap: s.gap,
         height: s.h, padding: `0 ${s.px}`,
@@ -112,8 +113,10 @@ const Button = ({ children, variant = "secondary", size = "md", icon, onClick, t
 };
 
 const WorkingSetButton = ({ inSet, onToggle, size = "sm", labeled = false }) => (
-  <Button variant={inSet ? "danger" : "success"} size={size}
+  <Button variant={inSet ? "danger" : "success"} 
+          size={size}
           icon={inSet ? "minus" : "plus"}
+          title={inSet ? "Remove from Working Set" : "Add to Working Set"}
           onClick={(e) => { e.stopPropagation(); onToggle(); }}>
     {labeled && (inSet ? "Remove from Working Set" : "Add to Working Set")}
   </Button>
