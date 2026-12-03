@@ -560,8 +560,9 @@ const Institution = ({ institution }) => {
     (<span style={{
         display: "inline-flex", 
         alignItems: "center", 
-        height: 22, 
-        padding: "0 var(--sp-2)",
+        minHeight: 22,
+        lineHeight: "14px", 
+        padding: "1px var(--sp-2)",
         fontSize: 11, 
         fontWeight: 600, 
         letterSpacing: "var(--tr-wide)",
