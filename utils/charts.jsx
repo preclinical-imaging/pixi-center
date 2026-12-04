@@ -44,7 +44,7 @@ const DiseaseAreaChart = ({ diseaseAreas }) => {
       <div>
         <h3 style={{
           margin: "var(--sp-3) 0 0", fontFamily: "var(--font-display)",
-          fontSize: 22, fontWeight: 600, letterSpacing: "var(--tr-snug)", color: "var(--fg-1)",
+          fontSize: "var(--fs-22)", fontWeight: 600, letterSpacing: "var(--tr-snug)", color: "var(--fg-1)",
         }}>
           Most studied areas of disease by subject count
         </h3>
@@ -59,13 +59,13 @@ const DiseaseAreaChart = ({ diseaseAreas }) => {
                 display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "var(--sp-3)",
               }}>
                 <span style={{
-                  fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 500,
+                  fontFamily: "var(--font-sans)", fontSize: "var(--fs-13)", fontWeight: 500,
                   color: "var(--fg-1)", lineHeight: "var(--lh-snug)", minWidth: 0,
                   overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
                 }}>{area}</span>
                 {DISEASE_CHART_DEFAULTS.showValues && (
                   <span style={{
-                    fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 500,
+                    fontFamily: "var(--font-mono)", fontSize: "var(--fs-12)", fontWeight: 500,
                     color: "var(--fg-3)", fontVariantNumeric: "tabular-nums", flexShrink: 0,
                   }}>{count}</span>
                 )}

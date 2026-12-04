@@ -146,7 +146,7 @@ const Badge = ({ children, tone = "protected", dot }) => {
     <span style={{
       display: "inline-flex", alignItems: "center", gap: "var(--sp-2)",
       height: 22, padding: "0 var(--sp-3)",
-      fontSize: 12, fontWeight: 600,
+      fontSize: "var(--fs-12)", fontWeight: 600,
       textTransform: "capitalize",
       borderRadius: "var(--r-pill)", background: t.bg, color: t.color,
       border: t.border ? `1px solid ${t.border}` : "1px solid transparent",
@@ -193,7 +193,7 @@ const AvatarStack = ({ people, max = 4, size = 24 }) => {
 
 // --- FieldLabel (shared label row: text + required asterisk) ---
 const FieldLabel = ({ children, required }) => (
-  <span style={{ fontSize: 12, fontWeight: 600, color: "var(--fg-2)" }}>
+  <span style={{ fontSize: "var(--fs-12)", fontWeight: 600, color: "var(--fg-2)" }}>
     {children}{required && <span style={{ color: "var(--danger)" }}> *</span>}
   </span>
 );
@@ -217,11 +217,11 @@ const Field = ({ label, value, onChange, placeholder, error, type = "text", requ
           border: `1px solid ${error ? "var(--danger)" : focus ? "var(--pixi-navy)" : "var(--border-default)"}`,
           boxShadow: focus ? "var(--shadow-focus)" : "none",
           background: "var(--pixi-white)",
-          fontFamily: "var(--font-sans)", fontSize: 14, color: "var(--fg-1)",
+          fontFamily: "var(--font-sans)", fontSize: "var(--fs-14)", color: "var(--fg-1)",
           outline: "none",
         }}
       />
-      {error && <span style={{ fontSize: 12, color: "var(--danger)" }}>{error}</span>}
+      {error && <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>}
     </label>
   );
 };
@@ -245,12 +245,12 @@ const TextArea = ({ label, value, onChange, placeholder, error, required, rows =
           border: `1px solid ${error ? "var(--danger)" : focus ? "var(--pixi-navy)" : "var(--border-default)"}`,
           boxShadow: focus ? "var(--shadow-focus)" : "none",
           background: "var(--pixi-white)",
-          fontFamily: "var(--font-sans)", fontSize: 14, color: "var(--fg-1)",
+          fontFamily: "var(--font-sans)", fontSize: "var(--fs-14)", color: "var(--fg-1)",
           outline: "none", lineHeight: "var( --lh-normal)",
         }}
       />
-      {helper && !error && <span style={{ fontSize: 12, color: "var(--fg-3)" }}>{helper}</span>}
-      {error && <span style={{ fontSize: 12, color: "var(--danger)" }}>{error}</span>}
+      {helper && !error && <span style={{ fontSize: "var(--fs-12)", color: "var(--fg-3)" }}>{helper}</span>}
+      {error && <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>}
     </label>
   );
 };
@@ -273,7 +273,7 @@ const Select = ({ label, value, onChange, options, placeholder = "Select…", er
             border: `1px solid ${error ? "var(--danger)" : focus ? "var(--pixi-navy)" : "var(--border-default)"}`,
             boxShadow: focus ? "var(--shadow-focus)" : "none",
             background: "var(--pixi-white)", appearance: "none",
-            fontFamily: "var(--font-sans)", fontSize: 14,
+            fontFamily: "var(--font-sans)", fontSize: "var(--fs-14)",
             color: value ? "var(--fg-1)" : "var(--fg-3)",
             outline: "none", cursor: "pointer",
           }}
@@ -285,7 +285,7 @@ const Select = ({ label, value, onChange, options, placeholder = "Select…", er
           <Icon name="chevronDown" size={14} color="var(--fg-3)" />
         </div>
       </div>
-      {error && <span style={{ fontSize: 12, color: "var(--danger)" }}>{error}</span>}
+      {error && <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>}
     </label>
   );
 };
@@ -332,7 +332,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
         {value.map(v => (
           <span key={v} style={{
             display: "inline-flex", alignItems: "center", gap: "var(--sp-1)",
-            fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 500,
+            fontFamily: "var(--font-mono)", fontSize: "var(--fs-12)", fontWeight: 500,
             color: "var(--pixi-navy)", background: "var(--pixi-navy-soft)",
             borderRadius: "var(--r-sm)", padding: "var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-2)", lineHeight: "var(--lh-normal)",
           }}>
@@ -349,12 +349,12 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
           placeholder={value.length ? "" : placeholder}
           style={{
             flex: 1, minWidth: 80, border: "none", outline: "none", background: "transparent",
-            fontFamily: "var(--font-sans)", fontSize: 14, color: "var(--fg-1)", height: 24,
+            fontFamily: "var(--font-sans)", fontSize: "var(--fs-14)", color: "var(--fg-1)", height: 24,
           }}
         />
       </div>
-      {helper && !error && <span style={{ fontSize: 12, color: "var(--fg-3)" }}>{helper}</span>}
-      {error && <span style={{ fontSize: 12, color: "var(--danger)" }}>{error}</span>}
+      {helper && !error && <span style={{ fontSize: "var(--fs-12)", color: "var(--fg-3)" }}>{helper}</span>}
+      {error && <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>}
       {open && (
         <div className = "pixi-card" style={{
           position: "absolute", top: "100%", left: 0, right: 0, marginTop: "var(--sp-1)", zIndex: 20,
@@ -362,7 +362,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
           maxHeight: 260, overflowY: "auto", padding: "var(--sp-1)",
         }}>
           {filtered.length === 0 && (
-            <div style={{ padding: "var(--sp-2) var(--sp-3)", fontSize: 13, color: "var(--fg-3)" }}>No matches</div>
+            <div style={{ padding: "var(--sp-2) var(--sp-3)", fontSize: "var(--fs-13)", color: "var(--fg-3)" }}>No matches</div>
           )}
           {filtered.map(o => (
             <div
@@ -370,7 +370,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
               onClick={() => add(o)}
               style={{
                 padding: "var(--sp-2) var(--sp-3)", borderRadius: "var(--r-sm)", cursor: "pointer",
-                fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--fg-1)",
+                fontFamily: "var(--font-sans)", fontSize: "var(--fs-13)", color: "var(--fg-1)",
               }}
               onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-cloud)"}
               onMouseLeave={e => e.currentTarget.style.background = "transparent"}
@@ -400,7 +400,7 @@ const Callout = ({ children, tone = "info" }) => {
       borderRadius: "var(--r-md)", 
       padding: "var(--sp-3) var(--sp-4)",
       fontFamily: "var(--font-sans)", 
-      fontSize: 13, 
+      fontSize: "var(--fs-13)", 
       lineHeight: "var( --lh-normal)",
     }}>
       <span style={{ flexShrink: 0, marginTop: 1 }}>💡</span>
@@ -420,7 +420,7 @@ const FormSection = ({ title, children }) => (
       <h2 style={{
         marginBottom: "var(--sp-4)", 
         fontFamily: "var(--font-display)", 
-        fontSize: 18, 
+        fontSize: "var(--fs-18)", 
         fontWeight: 600,
         letterSpacing: "var(--tr-snug)", 
         color: "var(--fg-1)",
@@ -518,10 +518,10 @@ const WorkingSetBottomSection = ({ studies, drawer_width }) => {
       gap: "var(--sp-4)", 
       padding: "var(--sp-3) var(--sp-4)",
     }}>
-      <span style={{ fontSize: 13, fontWeight: 600 }}>
+      <span style={{ fontSize: "var(--fs-13)", fontWeight: 600 }}>
         {studies.length} datasets ({studies.length === 1 ? "" : "s"}) in working set
       </span>
-      <span style={{ fontSize: 13, color: "var(--pixi-white-60)" }}>· {pickedSubjects} subjects</span>
+      <span style={{ fontSize: "var(--fs-13)", color: "var(--pixi-white-60)" }}>· {pickedSubjects} subjects</span>
       <div style={{ flex: 1 }} />
       <Button variant="inverse" onClick={() => setPicked(new Set())}>Clear</Button>
       <Button variant="success" icon="plus" onClick={() => alert("THIS IS A DOWNLOAD DATA MOCK")}>Download Data (MOCK)</Button>
@@ -543,9 +543,9 @@ const ThanksSection = ({ headerValue, paragraphValue, linkValue }) => {
         </div>
         <h1 style={{
           margin: "0 0 var(--sp-3)", fontFamily: "var(--font-display)",
-          fontSize: 24, fontWeight: 600, letterSpacing: "var(--tr-snug)",
+          fontSize: "var(--fs-24)", fontWeight: 600, letterSpacing: "var(--tr-snug)",
         }}>{headerValue}</h1>
-        <p style={{ marginBottom: "var(--sp-7)", fontSize: 14, lineHeight: "var(--lh-normal)", color: "var(--fg-2)" }}>
+        <p style={{ marginBottom: "var(--sp-7)", fontSize: "var(--fs-14)", lineHeight: "var(--lh-normal)", color: "var(--fg-2)" }}>
         {paragraphValue}
         </p>
         <a href="../home/index.html"><Button variant="primary">{linkValue}</Button></a>
@@ -561,8 +561,8 @@ const Row = ({ children, cols = 2}) => (
 
 const Modalities = ({ modalities, size }) => {
   const MODALITY_SIZES = {
-    small: { fontSize: 11, padding: "2px 6px", radius: "var(--r-xs)"},
-    large: { fontSize: 13, padding: "3px 9px", radius: "var(--r-sm)"},
+    small: { fontSize: "var(--fs-11)", padding: "2px 6px", radius: "var(--r-xs)"},
+    large: { fontSize: "var(--fs-13)", padding: "3px 9px", radius: "var(--r-sm)"},
   };
   const modalitySize = MODALITY_SIZES[size];
   return (
@@ -591,7 +591,7 @@ const Institution = ({ institution }) => {
         minHeight: 22,
         lineHeight: "14px", 
         padding: "1px var(--sp-2)",
-        fontSize: 11, 
+        fontSize: "var(--fs-11)", 
         fontWeight: 600, 
         letterSpacing: "var(--tr-wide)",
         color: "var(--fg-2)", 

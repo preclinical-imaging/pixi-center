@@ -250,11 +250,11 @@ const SessionsByModalityChart = ({ modalities }) => {
                   fill={s.color} stroke="var(--pixi-white)" strokeWidth={2} />
           ))}
           <text x={cx} y={cy - 6} textAnchor="middle" style={{
-            fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 600,
+            fontFamily: "var(--font-display)", fontSize: "var(--fs-22)", fontWeight: 600,
             letterSpacing: "var(--tr-tight)", fill: "var(--fg-1)",
           }}>{Math.round(total).toLocaleString()}</text>
           <text x={cx} y={cy + 14} textAnchor="middle" style={{
-            fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600,
+            fontFamily: "var(--font-sans)", fontSize: "var(--fs-11)", fontWeight: 600,
             letterSpacing: "var(--tr-label)", textTransform: "uppercase", fill: "var(--fg-3)",
           }}>Sessions</text>
         </svg>
@@ -264,10 +264,10 @@ const SessionsByModalityChart = ({ modalities }) => {
             <div key={s.modality} className = "pixi-row--gap-3">
               <span style={{ width: 10, height: 10, borderRadius: "var(--r-xs)", background: s.color, flexShrink: 0 }} />
               <span style={{
-                fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 500, color: "var(--fg-1)", flex: 1,
+                fontFamily: "var(--font-sans)", fontSize: "var(--fs-13)", fontWeight: 500, color: "var(--fg-1)", flex: 1,
               }}>{s.modality}</span>
               <span style={{
-                fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 500,
+                fontFamily: "var(--font-mono)", fontSize: "var(--fs-12)", fontWeight: 500,
                 color: "var(--fg-3)", fontVariantNumeric: "tabular-nums", flexShrink: 0,
               }}>{Math.round(s.count).toLocaleString()} · {(s.pct * 100).toFixed(0)}%</span>
             </div>
@@ -275,7 +275,7 @@ const SessionsByModalityChart = ({ modalities }) => {
         </div>
       </div>
       <div style={{
-        fontSize: 12, color: "var(--fg-3)", lineHeight: "var(--lh-normal)",
+        fontSize: "var(--fs-12)", color: "var(--fg-3)", lineHeight: "var(--lh-normal)",
         paddingTop: 14, borderTop: "1px solid var(--border-subtle)",
       }}>
         Sessions which do not have listed modality are not included.
@@ -317,7 +317,7 @@ const HomeView = ({ onOpenStudy, onNavigate, workingSet, onToggleWorkingSet }) =
         <h1 className="pixi-app-title" style={{ marginTop: "var(--sp-2)", marginBottom: "var(--sp-6)"}}>Site Dashboard</h1>
 
         <section style={{ marginBottom: "var(--sp-10)" }}>
-          <h2 style={{ marginBottom: "var(--sp-3)", fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600 }}>Data Snapshot</h2>
+          <h2 style={{ marginBottom: "var(--sp-3)", fontFamily: "var(--font-display)", fontSize: "var(--fs-18)", fontWeight: 600 }}>Data Snapshot</h2>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: "var(--sp-4)", marginBottom: "var(--sp-7)" }}>
             {[
@@ -330,7 +330,7 @@ const HomeView = ({ onOpenStudy, onNavigate, workingSet, onToggleWorkingSet }) =
             ].map(([l, v]) => (
               <div key={l} className = "pixi-card" style={{ padding: "var(--sp-4)" }}>
                 <div className = "pixi-label">{l}</div>
-                <div style={{ fontFamily: "var(--font-display)", fontSize: 32, fontWeight: 600, letterSpacing: "var(--tr-tight)", color: "var(--fg-1)", fontVariantNumeric: "tabular-nums" }}>{v.toLocaleString()}</div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--fs-32)", fontWeight: 600, letterSpacing: "var(--tr-tight)", color: "var(--fg-1)", fontVariantNumeric: "tabular-nums" }}>{v.toLocaleString()}</div>
               </div>
             ))}
           </div>
@@ -342,7 +342,7 @@ const HomeView = ({ onOpenStudy, onNavigate, workingSet, onToggleWorkingSet }) =
         </section>
 
         <div className = "pixi-row" style={{ justifyContent: "space-between", marginBottom: "var(--sp-3)" }}>
-          <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600 }}>Recent studies</h2>
+          <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--fs-18)", fontWeight: 600 }}>Recent studies</h2>
           <Button variant="ghost" size="lg" icon="arrowRight" onClick={() => onNavigate("studies")}>View all</Button>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--sp-4)" }}>

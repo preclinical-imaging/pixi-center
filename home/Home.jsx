@@ -31,7 +31,7 @@ const Hero = () => {
         <p style={{
           marginBottom: "var(--sp-7)",
           fontFamily: "var(--font-sans)",
-          fontSize: 18, 
+          fontSize: "var(--fs-18)", 
           lineHeight: "var( --lh-normal)",
           color: "var(--fg-2)",
           maxWidth: 560,
@@ -57,7 +57,7 @@ const Hero = () => {
           ].map(([l, v]) => (
             <div key={l}>
               <div style={{
-                fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 600,
+                fontFamily: "var(--font-display)", fontSize: "var(--fs-28)", fontWeight: 600,
                 letterSpacing: "var(--tr-snug)", fontVariantNumeric: "tabular-nums",
                 color: "var(--fg-1)",
               }}>{v.toLocaleString()}</div>
@@ -95,11 +95,11 @@ const FindCard = ({ icon, title, body }) => {
         <Icon name={icon} size={22} />
       </div>
       <h3 style={{
-        margin: 0, fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 600,
+        margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--fs-22)", fontWeight: 600,
         letterSpacing: "var(--tr-snug)", color: "var(--fg-1)",
       }}>{title}</h3>
       <p style={{
-        margin: 0, fontSize: 14, lineHeight: "var( --lh-normal)", color: "var(--fg-2)",
+        margin: 0, fontSize: "var(--fs-14)", lineHeight: "var( --lh-normal)", color: "var(--fg-2)",
       }}>{body}</p>
     </div>
   );

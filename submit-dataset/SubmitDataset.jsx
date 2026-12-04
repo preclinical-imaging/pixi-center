@@ -84,10 +84,10 @@ const SubmitDatasetForm = ({ onSubmitted }) => {
     <section className = "pixi-page-section" style={{ padding: "var(--sp-10) var(--sp-10) var(--sp-24)" }}>
       <h1 style={{
         margin: "var(--sp-4) 0 var(--sp-2)", fontFamily: "var(--font-display)",
-        fontSize: 36, fontWeight: 600, letterSpacing: "var(--tr-tight)",
+        fontSize: "var(--fs-36)", fontWeight: 600, letterSpacing: "var(--tr-tight)",
         color: "var(--fg-1)",
       }}>Submit a dataset</h1>
-      <p style={{ marginBottom: "var(--sp-7)", fontSize: 15, color: "var(--fg-2)", lineHeight: "var(--lh-normal)"}}>
+      <p style={{ marginBottom: "var(--sp-7)", fontSize: "var(--fs-15)", color: "var(--fg-2)", lineHeight: "var(--lh-normal)"}}>
         Propose a new dataset for inclusion in the PIXI Center library. Fields marked with an asterisk (*) are required.
       </p>
 
@@ -145,7 +145,7 @@ const SubmitDatasetForm = ({ onSubmitted }) => {
 
         <div className = "pixi-row--gap-4" style={{ justifyContent: "flex-end"}}>
           {submitError && (
-            <span style={{ fontSize: 13, color: "var(--danger)" }}>{submitError}</span>
+            <span style={{ fontSize: "var(--fs-13)", color: "var(--danger)" }}>{submitError}</span>
           )}
           <Button type="submit" variant="primary" size="lg" disabled={submitting}>
             {submitting ? "Submitting…" : "Submit"}

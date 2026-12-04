@@ -29,7 +29,7 @@ const TopNav = () => {
              onMouseLeave={() => setHover(null)}
              style={{
                padding: "var(--sp-2) var(--sp-3)",
-               fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 500,
+               fontFamily: "var(--font-sans)", fontSize: "var(--fs-14)", fontWeight: 500,
                color: hover === label ? "var(--pixi-navy)" : "var(--fg-1)",
                textDecoration: "none",
                borderRadius: "var(--r-sm)",
@@ -58,7 +58,7 @@ const TopNav = () => {
           placeholder="Search PIXI for studies, subjects, files…"
           style={{
             flex: 1, border: "none", background: "transparent", outline: "none",
-            fontFamily: "var(--font-sans)", fontSize: 13, color: "var(--fg-1)",
+            fontFamily: "var(--font-sans)", fontSize: "var(--fs-13)", color: "var(--fg-1)",
           }}
         />
       </form>
@@ -82,7 +82,7 @@ const Footer = () => (
         <div style={{ flex: "1 1 240px", maxWidth: 420 }}>
           <Logo size={22} />
           <p style={{
-            margin: "var(--sp-3) 0 0", fontSize: 13, color: "var(--fg-3)", lineHeight: "var( --lh-normal)",
+            margin: "var(--sp-3) 0 0", fontSize: "var(--fs-13)", color: "var(--fg-3)", lineHeight: "var( --lh-normal)",
           }}>
             PIXI Center is funded by NIH grants. Hosted in collaboration with contributing
             preclinical imaging core facilities.
@@ -98,7 +98,7 @@ const Footer = () => (
               <div className = "pixi-label">{title}</div>
               {items.map(([label, href]) => (
                 <a key={label} href={href} style={{
-                  color: "var(--fg-1)", textDecoration: "none", fontSize: 13,
+                  color: "var(--fg-1)", textDecoration: "none", fontSize: "var(--fs-13)",
                 }}>{label}</a>
               ))}
             </div>
@@ -110,16 +110,16 @@ const Footer = () => (
         display: "flex", justifyContent: "space-between", alignItems: "center",
         gap: "var(--sp-4)", paddingTop: "var(--sp-5)", flexWrap: "wrap",
       }}>
-        <div style={{ fontSize: 12, color: "var(--fg-3)" }}>
+        <div style={{ fontSize: "var(--fs-12)", color: "var(--fg-3)" }}>
           © 2026 PIXI Center. All rights reserved.
         </div>
-        <div style={{ display: "flex", gap: "var(--sp-4)", fontSize: 12 }}>
+        <div style={{ display: "flex", gap: "var(--sp-4)", fontSize: "var(--fs-12)" }}>
           <a href="#" style={{ color: "var(--fg-3)", textDecoration: "none" }}>Privacy policy</a>
           <a href="#" style={{ color: "var(--fg-3)", textDecoration: "none" }}>Terms</a>
           <a href="#" style={{ color: "var(--fg-3)", textDecoration: "none" }}>Accessibility</a>
         </div>
         <div style={{
-          fontSize: 12, color: "var(--fg-3)",
+          fontSize: "var(--fs-12)", color: "var(--fg-3)",
           padding: "var(--sp-1) var(--sp-3)", border: "1px solid var(--border-subtle)",
           borderRadius: "var(--r-pill)", background: "var(--pixi-paper)",
         }}>

@@ -22,13 +22,13 @@ const Tab = ({ children, active, onClick, count }) => (
     background: "transparent", border: "none",
     borderBottom: `2px solid ${active ? "var(--pixi-navy)" : "transparent"}`,
     color: active ? "var(--pixi-navy)" : "var(--fg-2)",
-    fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: active ? 600 : 500,
+    fontFamily: "var(--font-sans)", fontSize: "var(--fs-13)", fontWeight: active ? 600 : 500,
     cursor: "pointer", marginBottom: -1,
     display: "inline-flex", alignItems: "center", gap: "var(--sp-2)",
   }}>
     {children}
     {count != null && <span style={{
-      fontSize: 11, color: "var(--fg-3)", fontFamily: "var(--font-mono)",
+      fontSize: "var(--fs-11)", color: "var(--fg-3)", fontFamily: "var(--font-mono)",
       background: "var(--pixi-cloud)", padding: "1px var(--sp-2)", borderRadius: "var(--r-xs)",
     }}>{count}</span>}
   </button>
@@ -65,7 +65,7 @@ const StudyDetail = ({ study, workingSet, onToggleWorkingSet }) => {
               <Badge tone={study.protectionLevel} dot>{study.protectionLevel}</Badge>
             </div>
             <h1 className = "pixi-app-title">{study.title}</h1>
-            <div className = "pixi-row--gap-4" style={{ marginTop: "var(--sp-3)", color: "var(--fg-3)", fontSize: 13 }}>
+            <div className = "pixi-row--gap-4" style={{ marginTop: "var(--sp-3)", color: "var(--fg-3)", fontSize: "var(--fs-13)" }}>
               <Institution  institution={study.institution}/>
               <span>·</span>
               <span>Last Updated {study.updated}</span>
@@ -86,7 +86,7 @@ const StudyDetail = ({ study, workingSet, onToggleWorkingSet }) => {
           ].map(([l, v]) => (
             <div key={l}>
               <div className = "pixi-label">{l}</div>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 600,
+              <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--fs-22)", fontWeight: 600,
                 letterSpacing: "var(--tr-snug)", fontVariantNumeric: "tabular-nums" }}>{v}</div>
             </div>
           ))}
@@ -117,7 +117,7 @@ const StudyDetail = ({ study, workingSet, onToggleWorkingSet }) => {
           }}>
             <Icon name="layers" size={32} color="var(--pixi-mist)" />
             <div style={{ marginTop: "var(--sp-3)", fontWeight: 600, color: "var(--fg-2)" }}>{tab[0].toUpperCase() + tab.slice(1)}</div>
-            <div style={{ fontSize: 13, marginTop: "var(--sp-1)" }}>Tab content not part of this kit.</div>
+            <div style={{ fontSize: "var(--fs-13)", marginTop: "var(--sp-1)" }}>Tab content not part of this kit.</div>
           </div>
         )}
       </div>
@@ -151,13 +151,13 @@ const Overview = ({ study }) => (
       </OverviewCard>
 
       <OverviewCard eyebrow="Abstract">
-        <p style={{ margin: "var(--sp-3) 0 0", fontSize: 14, lineHeight: "var(--lh-loose)", color: "var(--fg-2)" }}>
+        <p style={{ margin: "var(--sp-3) 0 0", fontSize: "var(--fs-14)", lineHeight: "var(--lh-loose)", color: "var(--fg-2)" }}>
           <RichText>{study.abstract}</RichText>
         </p>
       </OverviewCard>
 
       <OverviewCard eyebrow="Data Citation">
-        <p style={{ margin: "var(--sp-3) 0 0", fontSize: 13, lineHeight: "var(--lh-loose)", color: "var(--fg-2)", fontStyle: "italic" }}>
+        <p style={{ margin: "var(--sp-3) 0 0", fontSize: "var(--fs-13)", lineHeight: "var(--lh-loose)", color: "var(--fg-2)", fontStyle: "italic" }}>
           <RichText>{study.dataCitation}</RichText>
         </p>
         <div style={{ marginTop: "var(--sp-4)", paddingTop: "var(--sp-4)", borderTop: "1px solid var(--border-subtle)" }}>
@@ -186,12 +186,12 @@ const Overview = ({ study }) => (
              }}
              onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-paper)"}
              onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
-            <img src={fileIconSrc(file)} alt="" width={20} height={20} style={{ flexShrink: 0 }} />            <span style={{ flex: 1, fontSize: 13, color: "var(--fg-1)", lineHeight: "var(--lh-normal)" }}>{file.filename}</span>
+            <img src={fileIconSrc(file)} alt="" width={20} height={20} style={{ flexShrink: 0 }} />            <span style={{ flex: 1, fontSize: "var(--fs-13)", color: "var(--fg-1)", lineHeight: "var(--lh-normal)" }}>{file.filename}</span>
             <Icon name="download" size={14} color="var(--fg-3)" />
           </a>
         ))}
         {(!study.resources || study.resources.length === 0) && (
-          <div style={{ fontSize: 13, color: "var(--fg-3)" }}>No resource files.</div>
+          <div style={{ fontSize: "var(--fs-13)", color: "var(--fg-3)" }}>No resource files.</div>
         )}
       </div>
     </div>
@@ -202,14 +202,14 @@ const Terms = ({ study }) => (
   <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "var(--sp-4)" }}>
     <div className ="pixi-flex-column--gap-4">
       <OverviewCard eyebrow="Terms Of Use">
-        <p style={{ marginTop: "var(--sp-10)", fontSize: 14, lineHeight: "var(--lh-loose)", color: "var(--fg-2)", maxWidth: 560 }}>
+        <p style={{ marginTop: "var(--sp-10)", fontSize: "var(--fs-14)", lineHeight: "var(--lh-loose)", color: "var(--fg-2)", maxWidth: 560 }}>
           This dataset is being made available by PIXI Center and the institution named in the dataset abstract.
           Please use the Data Citation below and reference the <a href="/about/data-use-terms.html">CIRP Resource
           Sharing Policy</a>.
         </p>
       </OverviewCard>
       <OverviewCard eyebrow="Data Citation">
-        <p style={{ marginTop: "var(--sp-3)", fontSize: 13, lineHeight: "var(--lh-loose)", color: "var(--fg-2)", fontStyle: "italic" }}>
+        <p style={{ marginTop: "var(--sp-3)", fontSize: "var(--fs-13)", lineHeight: "var(--lh-loose)", color: "var(--fg-2)", fontStyle: "italic" }}>
           <RichText>{study.dataCitation}</RichText>
         </p>
         <div style={{ marginTop: "var(--sp-4)", paddingTop: "var(--sp-4)", borderTop: "1px solid var(--border-subtle)" }}>
@@ -232,7 +232,7 @@ const Terms = ({ study }) => (
 const KV = ({ label, value, mono }) => (
   <div>
     <div className = "pixi-label">{label}</div>
-    <div style={{ fontSize: 14, fontFamily: mono ? "var(--font-mono)" : "var(--font-sans)", color: "var(--fg-1)" }}>{value}</div>
+    <div style={{ fontSize: "var(--fs-14)", fontFamily: mono ? "var(--font-mono)" : "var(--font-sans)", color: "var(--fg-1)" }}>{value}</div>
   </div>
 );
 
@@ -240,13 +240,13 @@ const SubjectsTable = ({ rows, onOpen }) => (
   <div className = "pixi-card" style={{ overflow: "hidden" }}>
     <div className = "pixi-row" style={{ justifyContent: "space-between",
       padding: "var(--sp-3) var(--sp-4)", borderBottom: "1px solid var(--border-subtle)" }}>
-      <div style={{ fontSize: 13, fontWeight: 600 }}>{rows.length} subjects</div>
+      <div style={{ fontSize: "var(--fs-13)", fontWeight: 600 }}>{rows.length} subjects</div>
       <div style={{ display: "flex", gap: "var(--sp-2)" }}>
         <Button variant="secondary" size="sm" icon="sliders">Filter</Button>
         <Button variant="secondary" size="sm" icon="plus">Add subject</Button>
       </div>
     </div>
-    <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-sans)", fontSize: 13 }}>
+    <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-sans)", fontSize: "var(--fs-13)" }}>
       <thead>
         <tr>
           {[["Subject","l"],["Cohort","l"],["Sex","c"],["Mass (g)","r"],["Day","r"],["",""]].map(([h, a], i) => (

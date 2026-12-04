@@ -87,8 +87,8 @@ const FacetSection = ({ facet, selected, onToggle, counts }) => (
           onMouseEnter={e => e.currentTarget.style.background = "var(--pixi-cloud)"}
           onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
           <Check checked={isSelected} />
-          <span style={{ flex: 1, fontSize: 13, color: isSelected ? "var(--fg-1)" : "var(--fg-2)", fontWeight: isSelected ? 600 : 400, textTransform: facet.key === "protectionLevel" ? "capitalize" : "none"}}>{option}</span>
-          <span style={{ fontSize: 11, fontFamily: "var(--font-mono)", color: "var(--fg-3)" }}>{counts[facet.key + "\u0000" + option] || 0}</span>
+          <span style={{ flex: 1, fontSize: "var(--fs-13)", color: isSelected ? "var(--fg-1)" : "var(--fg-2)", fontWeight: isSelected ? 600 : 400, textTransform: facet.key === "protectionLevel" ? "capitalize" : "none"}}>{option}</span>
+          <span style={{ fontSize: "var(--fs-11)", fontFamily: "var(--font-mono)", color: "var(--fg-3)" }}>{counts[facet.key + "\u0000" + option] || 0}</span>
         </button>
       );
     })}
@@ -156,7 +156,7 @@ const Studies = ({ onOpenStudy, view, onViewChange, workingSet, onToggleWorkingS
           <div className = "pixi-row--gap-3" style={{ flexWrap: "wrap" }}>
             {!error && (
               <React.Fragment>
-                <span style={{ fontSize: 16, fontWeight: 600 }}>
+                <span style={{ fontSize: "var(--fs-16)", fontWeight: 600 }}>
                   {filtered.length} dataset{filtered.length === 1 ? "" : "s"}
                 </span>
                 {facets.flatMap(facet => [...selectionFor(facet.key)].map(option => (
@@ -164,7 +164,7 @@ const Studies = ({ onOpenStudy, view, onViewChange, workingSet, onToggleWorkingS
                     display: "inline-flex", alignItems: "center", gap: "var(--sp-2)", height: 24, padding: "0 var(--sp-2) 0 var(--sp-3)",
                     borderRadius: "var(--r-pill)", border: "1px solid var(--pixi-navy-line)",
                     background: "var(--pixi-navy-soft)", color: "var(--pixi-navy)",
-                    fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 600, cursor: "pointer",
+                    fontFamily: "var(--font-sans)", fontSize: "var(--fs-12)", fontWeight: 600, cursor: "pointer",
                     textTransform: facet.key === "protectionLevel" ? "capitalize" : "none"
                   }}>
                     {option}
@@ -209,11 +209,11 @@ const Studies = ({ onOpenStudy, view, onViewChange, workingSet, onToggleWorkingS
             <div className = "pixi-row"  style={{
               justifyContent: "space-between", padding: "var(--sp-3) var(--sp-4)", borderBottom: "1px solid var(--border-subtle)",
             }}>
-              <span style={{ fontSize: 13, fontWeight: 600 }}>Filters</span>
+              <span style={{ fontSize: "var(--fs-13)", fontWeight: 600 }}>Filters</span>
               <div className = "pixi-row--gap-3">
                 <button onClick={clearFacets} disabled={activeCount === 0} style={{
                   background: "transparent", border: "none", cursor: activeCount ? "pointer" : "default",
-                  fontFamily: "var(--font-sans)", fontSize: 12, fontWeight: 500,
+                  fontFamily: "var(--font-sans)", fontSize: "var(--fs-12)", fontWeight: 500,
                   color: activeCount ? "var(--pixi-navy)" : "var(--fg-4)",
                 }}>Clear all</button>
                 <IconButton icon="close" size={16} label="Close filters" onClick={() => setShowFilters(false)} />
@@ -228,14 +228,14 @@ const Studies = ({ onOpenStudy, view, onViewChange, workingSet, onToggleWorkingS
         )}
 
         {error ? (
-          <div style={{ padding: "var(--sp-6)", color: "var(--danger)", fontSize: 14 }}>
+          <div style={{ padding: "var(--sp-6)", color: "var(--danger)", fontSize: "var(--fs-14)" }}>
             Couldn't load studies from PIXI backend.
           </div>
         ) : filtered.length === 0 ? (
           <div style={{ padding: "var(--sp-12)", textAlign: "center", color: "var(--fg-3)" }}>
             <Icon name="search" size={24} color="var(--pixi-mist)" />
             <div style={{ marginTop: "var(--sp-3)", fontWeight: 600, color: "var(--fg-2)" }}>No datasets match these filters</div>
-            <div style={{ fontSize: 13, marginTop: "var(--sp-1)" }}>Remove a filter to widen the search.</div>
+            <div style={{ fontSize: "var(--fs-13)", marginTop: "var(--sp-1)" }}>Remove a filter to widen the search.</div>
           </div>
         ) : view === "grid" ? (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--sp-4)" }}>
@@ -259,7 +259,7 @@ const Studies = ({ onOpenStudy, view, onViewChange, workingSet, onToggleWorkingS
 
 const StudiesList = ({ rows, onOpen, workingSet, onToggleWorkingSet}) => (
   <div className = "pixi-card" style={{ overflow: "hidden" }}>
-    <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-sans)", fontSize: 13 }}>
+    <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--font-sans)", fontSize: "var(--fs-13)" }}>
       <thead>
         <tr>
           <th style={{
@@ -284,7 +284,7 @@ const StudiesList = ({ rows, onOpen, workingSet, onToggleWorkingSet}) => (
               </td>
               <td className="pixi-td">
                 <div className ="pixi-flex-column--gap-1" >
-                  <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--fg-3)" }}>{study.id}</span>
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "var(--fs-11)", color: "var(--fg-3)" }}>{study.id}</span>
                   <span style={{ fontWeight: 600, color: "var(--fg-1)" }}>{study.title}</span>
                 </div>
               </td>
