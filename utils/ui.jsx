@@ -79,7 +79,7 @@ const Button = ({ children, variant = "secondary", size = "md", icon, onClick, t
     primary: { bg: "var(--pixi-navy)", color: "var(--pixi-white)", border: "transparent", hover: "var(--pixi-navy-deep)" },
     secondary: { bg: "var(--pixi-white)", color: "var(--pixi-ink)", border: "var(--border-default)", hover: "var(--pixi-cloud)" },
     ghost: { bg: "transparent", color: "var(--pixi-ink)", border: "transparent", hover: "var(--pixi-cloud)" },
-    danger: { bg: "var(--pixi-white)", color: "var(--danger)", border: "var(--pixi-danger)", hover: "var(--danger-bg)" },
+    danger: { bg: "var(--pixi-white)", color: "var(--danger)", border: "var(--pixi-danger-line)", hover: "var(--danger-bg)" },
     success: { bg: "var(--pixi-green-deep)", color: "var(--pixi-white)", border: "transparent", hover: "var(--pixi-green)" },
     inverse: { bg: "transparent", color: "var(--pixi-white)", border: "rgba(255,255,255,.22)", hover: "rgba(255,255,255,.10)" },
   };
@@ -144,11 +144,16 @@ const Badge = ({ children, tone = "protected", dot }) => {
   const t = tones[tone] || tones.protected;
   return (
     <span style={{
-      display: "inline-flex", alignItems: "center", gap: "var(--sp-2)",
-      height: 22, padding: "0 var(--sp-3)",
-      fontSize: "var(--fs-12)", fontWeight: 600,
+      display: "inline-flex", 
+      alignItems: "center", 
+      gap: "var(--sp-2)",
+      height: 22, 
+      padding: "0 var(--sp-3)",
+      fontSize: "var(--fs-12)", 
+      fontWeight: 600,
       textTransform: "capitalize",
-      borderRadius: "var(--r-pill)", background: t.bg, color: t.color,
+      borderRadius: "var(--r-pill)", 
+      background: t.bg, color: t.color,
       border: t.border ? `1px solid ${t.border}` : "1px solid transparent",
       whiteSpace: "nowrap",
     }}>
@@ -163,10 +168,17 @@ const Avatar = ({ initials, size = 28, color }) => {
   const c = color || colors[(initials.charCodeAt(0) || 0) % colors.length];
   return (
     <span style={{
-      width: size, height: size, borderRadius: "50%",
-      background: c, color: "var(--pixi-white)",
-      fontFamily: "var(--font-sans)", fontWeight: 600, fontSize: size * 0.38,
-      display: "inline-flex", alignItems: "center", justifyContent: "center",
+      width: size, 
+      height: size, 
+      borderRadius: "50%",
+      background: c, 
+      color: "var(--pixi-white)",
+      fontFamily: "var(--font-sans)", 
+      fontWeight: 600, 
+      fontSize: size * 0.38,
+      display: "inline-flex", 
+      alignItems: "center", 
+      justifyContent: "center",
       flexShrink: 0,
     }}>{initials}</span>
   );
@@ -205,6 +217,7 @@ const Field = ({ label, value, onChange, placeholder, error, type = "text", requ
     <label className = "pixi-flex-column--gap-2">
       <FieldLabel required={required}>{label}</FieldLabel>
       <input
+        className={`pixi-field-input pixi-base-border ${error ? "pixi-border-error" : focus ? "pixi-border-focus" : ""} ${focus ? "pixi-box-shadow" : "pixi-no-box-shadow"}`}
         type={type}
         value={value || ""}
         onChange={(e) => onChange?.(e.target.value)}
@@ -212,14 +225,6 @@ const Field = ({ label, value, onChange, placeholder, error, type = "text", requ
         required={required}
         onFocus={() => setFocus(true)}
         onBlur={() => setFocus(false)}
-        style={{
-          height: 36, padding: "0 var(--sp-3)", borderRadius: "var(--r-sm)",
-          border: `1px solid ${error ? "var(--danger)" : focus ? "var(--pixi-navy)" : "var(--border-default)"}`,
-          boxShadow: focus ? "var(--shadow-focus)" : "none",
-          background: "var(--pixi-white)",
-          fontFamily: "var(--font-sans)", fontSize: "var(--fs-14)", color: "var(--fg-1)",
-          outline: "none",
-        }}
       />
       {error && <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>}
     </label>
@@ -233,6 +238,7 @@ const TextArea = ({ label, value, onChange, placeholder, error, required, rows =
     <label className = "pixi-flex-column--gap-2">
       <FieldLabel required={required}>{label}</FieldLabel>
       <textarea
+        className={`pixi-text-area pixi-base-border ${error ? "pixi-border-error" : focus ? "pixi-border-focus" : ""} ${focus ? "pixi-box-shadow" : "pixi-no-box-shadow"}`}
         value={value || ""}
         onChange={(e) => onChange?.(e.target.value)}
         placeholder={placeholder}
@@ -240,14 +246,6 @@ const TextArea = ({ label, value, onChange, placeholder, error, required, rows =
         required={required}
         onFocus={() => setFocus(true)}
         onBlur={() => setFocus(false)}
-        style={{
-          padding: "var(--sp-2) var(--sp-3)", borderRadius: "var(--r-sm)", resize: "vertical",
-          border: `1px solid ${error ? "var(--danger)" : focus ? "var(--pixi-navy)" : "var(--border-default)"}`,
-          boxShadow: focus ? "var(--shadow-focus)" : "none",
-          background: "var(--pixi-white)",
-          fontFamily: "var(--font-sans)", fontSize: "var(--fs-14)", color: "var(--fg-1)",
-          outline: "none", lineHeight: "var(--lh-normal)",
-        }}
       />
       {helper && !error && <span style={{ fontSize: "var(--fs-12)", color: "var(--fg-3)" }}>{helper}</span>}
       {error && <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>}
@@ -263,19 +261,14 @@ const Select = ({ label, value, onChange, options, placeholder = "Select…", er
       <FieldLabel required={required}>{label}</FieldLabel>
       <div style={{ position: "relative" }}>
         <select
+          className={`pixi-select pixi-base-border ${error ? "pixi-border-error" : focus ? "pixi-border-focus" : ""} ${focus ? "pixi-box-shadow" : "pixi-no-box-shadow"}`}
           value={value || ""}
           onChange={(e) => onChange?.(e.target.value)}
           required={required}
           onFocus={() => setFocus(true)}
           onBlur={() => setFocus(false)}
           style={{
-            width: "100%", height: 36, padding: "0 var(--sp-8) 0 var(--sp-3)", borderRadius: "var(--r-sm)",
-            border: `1px solid ${error ? "var(--danger)" : focus ? "var(--pixi-navy)" : "var(--border-default)"}`,
-            boxShadow: focus ? "var(--shadow-focus)" : "none",
-            background: "var(--pixi-white)", appearance: "none",
-            fontFamily: "var(--font-sans)", fontSize: "var(--fs-14)",
             color: value ? "var(--fg-1)" : "var(--fg-3)",
-            outline: "none", cursor: "pointer",
           }}
         >
           <option value="" disabled>{placeholder}</option>
@@ -320,14 +313,8 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
     <div ref={rootRef} className = "pixi-flex-column--gap-2" style={{ position: "relative" }}>
       <FieldLabel required={required}>{label}</FieldLabel>
       <div
+        className={`pixi-multi-select pixi-base-border ${error ? "pixi-border-error" : open ? "pixi-border-focus" : ""} ${open ? "pixi-box-shadow" : "pixi-no-box-shadow"}`}
         onClick={() => { setOpen(true); inputRef.current?.focus(); }}
-        style={{
-          display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)",
-          minHeight: 36, padding: "var(--sp-1) var(--sp-2)", borderRadius: "var(--r-sm)", cursor: "text",
-          border: `1px solid ${error ? "var(--danger)" : open ? "var(--pixi-navy)" : "var(--border-default)"}`,
-          boxShadow: open ? "var(--shadow-focus)" : "none",
-          background: "var(--pixi-white)",
-        }}
       >
         {value.map(v => (
           <span key={v} style={{
@@ -357,9 +344,16 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
       {error && <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>}
       {open && (
         <div className = "pixi-card" style={{
-          position: "absolute", top: "100%", left: 0, right: 0, marginTop: "var(--sp-1)", zIndex: 20,
+          position: "absolute", 
+          top: "100%", 
+          left: 0, 
+          right: 0, 
+          marginTop: "var(--sp-1)", 
+          zIndex: 20,
           boxShadow: "var(--shadow-sm)",
-          maxHeight: 260, overflowY: "auto", padding: "var(--sp-1)",
+          maxHeight: 260, 
+          overflowY: "auto", 
+          padding: "var(--sp-1)",
         }}>
           {filtered.length === 0 && (
             <div style={{ padding: "var(--sp-2) var(--sp-3)", fontSize: "var(--fs-13)", color: "var(--fg-3)" }}>No matches</div>
