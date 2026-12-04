@@ -4,7 +4,8 @@
 
 const NAV = [
   { label: "Dashboard", href: "/ui_kits/web_app/index.html#"},
-  { label: "Datasets", href: "/ui_kits/web_app/index.html#studies" },
+  { label: "Browse Datasets", href: "/ui_kits/web_app/index.html#studies" },
+  { label: "Submit A Dataset", href: "/submit-dataset/index.html"},
   { label: "About", href: "/about/index.html" },
 ];
 
