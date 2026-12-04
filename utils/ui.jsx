@@ -212,19 +212,16 @@ const FieldLabel = ({ children, required }) => (
 
 // --- Field (text input + label) ---
 const Field = ({ label, value, onChange, placeholder, error, type = "text", required }) => {
-  const [focus, setFocus] = React.useState(false);
   return (
     <label className = "pixi-flex-column--gap-2">
       <FieldLabel required={required}>{label}</FieldLabel>
       <input
-        className={`pixi-field-input pixi-base-border ${error ? "pixi-border-error" : focus ? "pixi-border-focus" : ""} ${focus ? "pixi-box-shadow" : "pixi-no-box-shadow"}`}
+        className={`pixi-field-input pixi-base-border  ${error ? "pixi-border-error" : ""}`}
         type={type}
         value={value || ""}
         onChange={(e) => onChange?.(e.target.value)}
         placeholder={placeholder}
         required={required}
-        onFocus={() => setFocus(true)}
-        onBlur={() => setFocus(false)}
       />
       {error && <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>}
     </label>
@@ -233,19 +230,16 @@ const Field = ({ label, value, onChange, placeholder, error, type = "text", requ
 
 // --- TextArea (multi-line + label) ---
 const TextArea = ({ label, value, onChange, placeholder, error, required, rows = 4, helper }) => {
-  const [focus, setFocus] = React.useState(false);
   return (
     <label className = "pixi-flex-column--gap-2">
       <FieldLabel required={required}>{label}</FieldLabel>
       <textarea
-        className={`pixi-text-area pixi-base-border ${error ? "pixi-border-error" : focus ? "pixi-border-focus" : ""} ${focus ? "pixi-box-shadow" : "pixi-no-box-shadow"}`}
+        className={`pixi-text-area pixi-base-border ${error ? "pixi-border-error" : ""}`}
         value={value || ""}
         onChange={(e) => onChange?.(e.target.value)}
         placeholder={placeholder}
         rows={rows}
         required={required}
-        onFocus={() => setFocus(true)}
-        onBlur={() => setFocus(false)}
       />
       {helper && !error && <span style={{ fontSize: "var(--fs-12)", color: "var(--fg-3)" }}>{helper}</span>}
       {error && <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>}
@@ -255,18 +249,15 @@ const TextArea = ({ label, value, onChange, placeholder, error, required, rows =
 
 // --- Select (native single-select + label) ---
 const Select = ({ label, value, onChange, options, placeholder = "Select…", error, required }) => {
-  const [focus, setFocus] = React.useState(false);
   return (
     <label className = "pixi-flex-column--gap-2">
       <FieldLabel required={required}>{label}</FieldLabel>
       <div style={{ position: "relative" }}>
         <select
-          className={`pixi-select pixi-base-border ${error ? "pixi-border-error" : focus ? "pixi-border-focus" : ""} ${focus ? "pixi-box-shadow" : "pixi-no-box-shadow"}`}
+          className={`pixi-select pixi-base-border  ${error ? "pixi-border-error" : ""}`}
           value={value || ""}
           onChange={(e) => onChange?.(e.target.value)}
           required={required}
-          onFocus={() => setFocus(true)}
-          onBlur={() => setFocus(false)}
           style={{
             color: value ? "var(--fg-1)" : "var(--fg-3)",
           }}
@@ -313,7 +304,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
     <div ref={rootRef} className = "pixi-flex-column--gap-2" style={{ position: "relative" }}>
       <FieldLabel required={required}>{label}</FieldLabel>
       <div
-        className={`pixi-multi-select pixi-base-border ${error ? "pixi-border-error" : open ? "pixi-border-focus" : ""} ${open ? "pixi-box-shadow" : "pixi-no-box-shadow"}`}
+        className={`pixi-multi-select pixi-base-border ${error ? "pixi-border-error" : ""}`}
         onClick={() => { setOpen(true); inputRef.current?.focus(); }}
       >
         {value.map(v => (

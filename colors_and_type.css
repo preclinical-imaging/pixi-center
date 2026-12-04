@@ -363,36 +363,45 @@
 
 .pixi-select {
   width: 100%; 
-  height: 36; 
+  height: 36px; 
   padding: 0 var(--sp-8) 0 var(--sp-3);
   appearance: none;
   cursor: pointer;
 }
 
 .pixi-field-input {
-  height: 36;
+  height: 36px;
   padding: 0 var(--sp-3);
   color: var(--fg-1);
 }
+
+.pixi-base-border { border: 1px solid var(--border-default); }
 
 .pixi-multi-select {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-2);
-  min-height: 36;
+  min-height: 36px;
   padding: var(--sp-1) var(--sp-2);
   border-radius: var(--r-sm);
   cursor: text;
   background: var(--pixi-white);
 }
 
-.pixi-box-shadow { box-shadow: var(--shadow-focus);}
-.pixi-no-box-shadow {box-shadow: none;}
+.pixi-field-input:focus,
+.pixi-text-area:focus,
+.pixi-select:focus,
+.pixi-multi-select:focus-within {
+  border-color: var(--pixi-navy);
+  box-shadow: var(--shadow-focus);
+}
 
-.pixi-base-border { border: 1px solid var(--border-default); }
-.pixi-border-focus {border-color: var(--pixi-navy);}
-.pixi-border-error {border-color: var(--danger);}
+.pixi-border-error,
+.pixi-border-error:focus,
+.pixi-border-error:focus-within {
+  border-color: var(--danger);
+}
 
 .pixi-page-section { max-width: 760px; }
 .pixi-page-section-lg { max-width: 1320px; }
