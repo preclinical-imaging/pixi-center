@@ -82,7 +82,7 @@ const Footer = () => (
         <div style={{ flex: "1 1 240px", maxWidth: 420 }}>
           <Logo size={22} />
           <p style={{
-            margin: "var(--sp-3) 0 0", fontSize: "var(--fs-13)", color: "var(--fg-3)", lineHeight: "var( --lh-normal)",
+            margin: "var(--sp-3) 0 0", fontSize: "var(--fs-13)", color: "var(--fg-3)", lineHeight: "var(--lh-normal)",
           }}>
             PIXI Center is funded by NIH grants. Hosted in collaboration with contributing
             preclinical imaging core facilities.

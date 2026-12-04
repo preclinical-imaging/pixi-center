@@ -34,6 +34,7 @@
   --pixi-navy-deep:    #15296A;   /* hover/pressed */
   --pixi-navy-soft:    #E8EDF7;   /* tint surface */
   --pixi-navy-line:    #B8C4E0;
+  --pixi-navy-shadow:  #1E3C8733;
 
   --pixi-green:        #3CB44B;   /* accent / positive */
   --pixi-green-deep:   #2F8E3B;
@@ -85,20 +86,20 @@
   --font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* ---------- Type scale (modular, scientific) ---------- */
-  --fs-10: 0.625rem;    /* stat labels */
-  --fs-11: 0.6875rem;   /* eyebrows */
-  --fs-12: 0.75rem;     /* labels, micro */
-  --fs-13: 0.8125rem;   /* meta, captions */
-  --fs-14: 0.875rem;    /* secondary body */
-  --fs-16: 1rem;        /* body */
-  --fs-18: 1.125rem;    /* panel title, lead */
-  --fs-22: 1.375rem;    /* card title */
+  --fs-10: 0.625rem;
+  --fs-11: 0.6875rem;
+  --fs-12: 0.75rem;
+  --fs-13: 0.8125rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-22: 1.375rem;
   --fs-24: 1.5rem;
   --fs-28: 1.75rem;
   --fs-32: 2rem;
   --fs-36: 2.25rem;
-  --fs-44: 2.75rem;  
-  --fs-56: 3.5rem;      /* display */
+  --fs-44: 2.75rem;
+  --fs-56: 3.5rem;
 
   /* ---------- Line heights ---------- */
   --lh-tight:  1.05;
@@ -147,7 +148,7 @@
   --shadow-md:      0 2px 4px var(--shadow-ink-5), 0 4px 12px var(--shadow-ink-6);
   --shadow-lg:      0 8px 16px var(--shadow-ink-6), 0 16px 40px var(--shadow-ink-8);
   --shadow-popover: 0 24px 64px var(--shadow-ink-10), 0 8px 20px var(--shadow-ink-6);
-  --shadow-focus:   0 0 0 3px var(--shadow-ink-20);
+  --shadow-focus:   0 0 0 3px var(--pixi-navy-shadow);
   --shadow-bottom:  0 8px 16px var(--shadow-ink-10), 0 16px 40px var(--shadow-ink-20);
 
   /* ---------- Motion ---------- */

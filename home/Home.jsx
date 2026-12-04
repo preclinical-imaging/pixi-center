@@ -32,7 +32,7 @@ const Hero = () => {
           marginBottom: "var(--sp-7)",
           fontFamily: "var(--font-sans)",
           fontSize: "var(--fs-18)", 
-          lineHeight: "var( --lh-normal)",
+          lineHeight: "var(--lh-normal)",
           color: "var(--fg-2)",
           maxWidth: 560,
           textWrap: "pretty",
@@ -99,7 +99,7 @@ const FindCard = ({ icon, title, body }) => {
         letterSpacing: "var(--tr-snug)", color: "var(--fg-1)",
       }}>{title}</h3>
       <p style={{
-        margin: 0, fontSize: "var(--fs-14)", lineHeight: "var( --lh-normal)", color: "var(--fg-2)",
+        margin: 0, fontSize: "var(--fs-14)", lineHeight: "var(--lh-normal)", color: "var(--fg-2)",
       }}>{body}</p>
     </div>
   );

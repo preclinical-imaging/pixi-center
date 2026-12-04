@@ -79,7 +79,7 @@ const Button = ({ children, variant = "secondary", size = "md", icon, onClick, t
     primary: { bg: "var(--pixi-navy)", color: "var(--pixi-white)", border: "transparent", hover: "var(--pixi-navy-deep)" },
     secondary: { bg: "var(--pixi-white)", color: "var(--pixi-ink)", border: "var(--border-default)", hover: "var(--pixi-cloud)" },
     ghost: { bg: "transparent", color: "var(--pixi-ink)", border: "transparent", hover: "var(--pixi-cloud)" },
-    danger: { bg: "var(--pixi-white)", color: "var(--danger)", border: "#F0BBB6", hover: "var(--danger-bg)" },
+    danger: { bg: "var(--pixi-white)", color: "var(--danger)", border: "var(--pixi-danger)", hover: "var(--danger-bg)" },
     success: { bg: "var(--pixi-green-deep)", color: "var(--pixi-white)", border: "transparent", hover: "var(--pixi-green)" },
     inverse: { bg: "transparent", color: "var(--pixi-white)", border: "rgba(255,255,255,.22)", hover: "rgba(255,255,255,.10)" },
   };
@@ -184,7 +184,7 @@ const AvatarStack = ({ people, max = 4, size = 24 }) => {
       ))}
       {overflow > 0 && (
         <span style={{ marginLeft: -8, border: "2px solid var(--pixi-white)", borderRadius: "50%", display: "inline-flex" }}>
-          <Avatar initials={`+${overflow}`} size={size} color="#9DA1AA" />
+          <Avatar initials={`+${overflow}`} size={size} color="var(--pixi-steel)" />
         </span>
       )}
     </span>
@@ -246,7 +246,7 @@ const TextArea = ({ label, value, onChange, placeholder, error, required, rows =
           boxShadow: focus ? "var(--shadow-focus)" : "none",
           background: "var(--pixi-white)",
           fontFamily: "var(--font-sans)", fontSize: "var(--fs-14)", color: "var(--fg-1)",
-          outline: "none", lineHeight: "var( --lh-normal)",
+          outline: "none", lineHeight: "var(--lh-normal)",
         }}
       />
       {helper && !error && <span style={{ fontSize: "var(--fs-12)", color: "var(--fg-3)" }}>{helper}</span>}
@@ -401,7 +401,7 @@ const Callout = ({ children, tone = "info" }) => {
       padding: "var(--sp-3) var(--sp-4)",
       fontFamily: "var(--font-sans)", 
       fontSize: "var(--fs-13)", 
-      lineHeight: "var( --lh-normal)",
+      lineHeight: "var(--lh-normal)",
     }}>
       <span style={{ flexShrink: 0, marginTop: 1 }}>💡</span>
       <span>{children}</span>
