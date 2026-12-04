@@ -19,8 +19,17 @@
   --pixi-cloud:        #F1F2F4;   /* surface tint */
   --pixi-paper:        #F7F8F9;   /* page background tint */
   --pixi-white:        #FFFFFF;
+  --pixi-white-60:     #FFFFFF99;
+
+  --shadow-ink-4:   #1018280A;
+  --shadow-ink-5:   #1018280D;
+  --shadow-ink-6:   #1018280F;
+  --shadow-ink-8:   #10182814;
+  --shadow-ink-10:  #1018281A;
+  --shadow-ink-20:  #10182805;
 
   /* ---------- Brand accents (from logo) ---------- */
+  --pixi-chart-blue:   #2a78d6;
   --pixi-navy:         #1E3C87;   /* primary brand */
   --pixi-navy-deep:    #15296A;   /* hover/pressed */
   --pixi-navy-soft:    #E8EDF7;   /* tint surface */
@@ -29,10 +38,15 @@
   --pixi-green:        #3CB44B;   /* accent / positive */
   --pixi-green-deep:   #2F8E3B;
   --pixi-green-soft:   #E6F4E8;
+  --pixi-chart-green:  #1baf7a;
+
+  --pixi-chart-orange: #eb6834;
 
   --pixi-yellow:       #FFC30F;   /* accent / highlight */
   --pixi-yellow-deep:  #D9A300;
   --pixi-yellow-soft:  #FFF6D6;
+  --pixi-yellow-ink:   #8C6A00;
+  --pixi-chart-yellow: #eda100;
 
   /* ---------- Semantic foreground ---------- */
   --fg-1: var(--pixi-ink);        /* primary text */
@@ -125,11 +139,13 @@
   --r-pill: 999px;
 
   /* ---------- Shadow / elevation ---------- */
-  --shadow-xs: 0 1px 0 rgba(16, 24, 40, 0.04);
-  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.05);
-  --shadow-md:    0 2px 4px rgba(16, 24, 40, 0.05), 0 4px 12px rgba(16, 24, 40, 0.06);
-  --shadow-lg:    0 8px 16px rgba(16, 24, 40, 0.06), 0 16px 40px rgba(16, 24, 40, 0.08);
-  --shadow-focus: 0 0 0 3px rgba(30, 60, 135, 0.20);
+  --shadow-xs:      0 1px 0 var(--shadow-ink-4);
+  --shadow-sm:      0 1px 2px var(--shadow-ink-6), 0 1px 3px var(--shadow-ink-5);
+  --shadow-md:      0 2px 4px var(--shadow-ink-5), 0 4px 12px var(--shadow-ink-6);
+  --shadow-lg:      0 8px 16px var(--shadow-ink-6), 0 16px 40px var(--shadow-ink-8);
+  --shadow-popover: 0 24px 64px var(--shadow-ink-10), 0 8px 20px var(--shadow-ink-6);
+  --shadow-focus:   0 0 0 3px var(--shadow-ink-20);
+  --shadow-bottom:  0 8px 16px var(--shadow-ink-10), 0 16px 40px var(--shadow-ink-20);
 
   /* ---------- Motion ---------- */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);

@@ -1,7 +1,7 @@
 //Houses chart elements used in multiple locations
 
 const DISEASE_CHART_DEFAULTS = {
-  "barColor": "#1E3C87",
+  "barColor": "var(--pixi-navy)",
   "barCount": 7,
   "sortByCount": true,
   "showValues": true
@@ -39,7 +39,7 @@ const DiseaseAreaChart = ({ diseaseAreas }) => {
       borderRadius: "var(--r-lg)",
       border: "1px solid var(--border-default)",
       padding: "var(--sp-7) var(--sp-7) var(--sp-6)",
-      boxShadow: "0 var(--sp-6) var(--sp-16) rgba(16,24,40,.10), 0 var(--sp-2) var(--sp-5) rgba(16,24,40,.06)",
+      boxShadow: "var(--shadow-popover)",
     }}>
       <div>
         <h3 style={{

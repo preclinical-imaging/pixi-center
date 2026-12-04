@@ -183,7 +183,7 @@ function summarizeSessionsByModality(studies) {
 
 // Fixed modality → color assignment, so a slice's color always identifies
 // the same modality rather than shifting with its rank in the data.
-const MODALITY_COLORS = { MR: "#2a78d6", SR: "#eb6834", CT: "#1baf7a", PET: "#eda100" };
+const MODALITY_COLORS = { MR: "var(--pixi-chart-blue)", SR: "var(--pixi-chart-orange)", CT: "var(--pixi-chart-green)", PET: "var(--pixi-chart-yellow)" };
 const MODALITY_COLOR_FALLBACK = "var(--pixi-slate)";
 
 function polarPoint(cx, cy, r, angleDeg) {
@@ -236,7 +236,7 @@ const SessionsByModalityChart = ({ modalities }) => {
       background: "var(--pixi-white)", borderRadius: "var(--r-xl)",
       border: "1px solid var(--border-default)",
       padding: "var(--sp-7) var(--sp-7) var(--sp-6)",
-      boxShadow: "0 var(--sp-6) var(--sp-16) rgba(16,24,40,.10), 0 var(--sp-2) var(--sp-5) rgba(16,24,40,.06)",
+      boxShadow: "var(--shadow-popover)",
     }}>
       <div>
         <h3 className="pixi-card-title" style={{ marginTop: "var(--sp-3)"}}>Sessions by modality</h3>

@@ -4,7 +4,7 @@
 const PixiMark = ({ size = 28 }) => (
   <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
     {/* Open C ring — navy */}
-    <path d="M50 8a42 42 0 1 0 42 42h-12a30 30 0 1 1-30-30Z" fill="#1E3C87" />
+    <path d="M50 8a42 42 0 1 0 42 42h-12a30 30 0 1 1-30-30Z" fill="var(--pixi-navy)" />
     {/* Green crescent inside */}
     <circle cx="36" cy="50" r="14" fill="var(--pixi-green)" />
     <circle cx="40" cy="50" r="10" fill="var(--pixi-white)" />
@@ -13,7 +13,7 @@ const PixiMark = ({ size = 28 }) => (
   </svg>
 );
 
-const Logo = ({ size = 28, showWordmark = true }) => (
+const Logo = ({ size = 28 }) => (
   <img
     src={(window.__resources && window.__resources.logoWide) || "/assets/pixi-logo-wide.png"}
     alt="PIXI Center"
@@ -138,7 +138,7 @@ const IconButton = ({ icon, label, size = 14, color = "inherit", onClick }) => (
 const Badge = ({ children, tone = "protected", dot }) => {
   const tones = {
     public: { bg: "var(--pixi-green-soft)", color: "var(--pixi-green-deep)", dot: "var(--pixi-green)" },
-    protected: { bg: "var(--pixi-yellow-soft)", color: "#8C6A00", dot: "var(--pixi-yellow)" },
+    protected: { bg: "var(--pixi-yellow-soft)", color: "var(--pixi-yellow-ink)", dot: "var(--pixi-yellow)" },
     draft: { bg: "var(--pixi-navy-soft)", color: "var(--pixi-navy)", dot: "var(--pixi-navy)" }
   };
   const t = tones[tone] || tones.protected;
@@ -159,7 +159,7 @@ const Badge = ({ children, tone = "protected", dot }) => {
 };
 
 const Avatar = ({ initials, size = 28, color }) => {
-  const colors = ["#1E3C87", "#3D3F44", "#2F8E3B", "#8C6A00"];
+  const colors = ["var(--pixi-navy)", "var(--pixi-graphite)", "var(--pixi-green-deep)", "var(--pixi-yellow-ink)"];
   const c = color || colors[(initials.charCodeAt(0) || 0) % colors.length];
   return (
     <span style={{
@@ -358,7 +358,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
       {open && (
         <div className = "pixi-card" style={{
           position: "absolute", top: "100%", left: 0, right: 0, marginTop: "var(--sp-1)", zIndex: 20,
-          boxShadow: "var(--shadow-sm, 0 var(--sp-1) var(--sp-4) rgba(20,24,32,.12))",
+          boxShadow: "var(--shadow-sm)",
           maxHeight: 260, overflowY: "auto", padding: "var(--sp-1)",
         }}>
           {filtered.length === 0 && (
