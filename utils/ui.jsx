@@ -501,6 +501,34 @@ const StudyCard = ({ study, href, onOpen, inWorkingSet, onButtonPress }) => {
   );
 };
 
+const WorkingSetBottomSection = ({ studies, drawer_width }) => {
+  return (
+    <div style={{
+      position: "fixed", 
+      left: 32, 
+      bottom: 20, 
+      zIndex: 30,
+      right: showFilters && facets.length > 0 ? drawer_width + 32 : 32,
+      background: "var(--pixi-ink)", 
+      color: "var(--pixi-white)", 
+      borderRadius: "var(--r-xl)",
+      boxShadow: "var(--shadow-bottom)",
+      display: "flex", 
+      alignItems: "center", 
+      gap: "var(--sp-4)", 
+      padding: "var(--sp-3) var(--sp-4)",
+    }}>
+      <span style={{ fontSize: 13, fontWeight: 600 }}>
+        {studies.length} datasets ({studies.length === 1 ? "" : "s"}) in working set
+      </span>
+      <span style={{ fontSize: 13, color: "var(--pixi-white-60)" }}>· {pickedSubjects} subjects</span>
+      <div style={{ flex: 1 }} />
+      <Button variant="inverse" onClick={() => setPicked(new Set())}>Clear</Button>
+      <Button variant="success" icon="plus" onClick={() => alert("THIS IS A DOWNLOAD DATA MOCK")}>Download Data (MOCK)</Button>
+    </div>
+  )
+}
+
 const ThanksSection = ({ headerValue, paragraphValue, linkValue }) => {
   return (
     (<section className = "pixi-page-section" style={{ padding: "var(--sp-10) var(--sp-10) var(--sp-24)" }}>
@@ -600,4 +628,4 @@ const RichText = ({ children }) => {
   return <>{root}</>;
 };
 
-Object.assign(window, { PixiMark, Logo, Icon, Button, WorkingSetButton, IconButton, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, StudyCard, ThanksSection, Row, Modalities, Institution, RichText });
+Object.assign(window, { PixiMark, Logo, Icon, Button, WorkingSetButton, IconButton, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, StudyCard, WorkingSetBottomSection, ThanksSection, Row, Modalities, Institution, RichText });
