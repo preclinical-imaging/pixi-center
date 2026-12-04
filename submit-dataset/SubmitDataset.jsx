@@ -87,7 +87,7 @@ const SubmitDatasetForm = ({ onSubmitted }) => {
         fontSize: "var(--fs-36)", fontWeight: 600, letterSpacing: "var(--tr-tight)",
         color: "var(--fg-1)",
       }}>Submit a dataset</h1>
-      <p style={{ marginBottom: "var(--sp-7)", fontSize: "var(--fs-15)", color: "var(--fg-2)", lineHeight: "var(--lh-normal)"}}>
+      <p style={{ marginBottom: "var(--sp-7)", fontSize: "var(--fs-16)", color: "var(--fg-2)", lineHeight: "var(--lh-normal)"}}>
         Propose a new dataset for inclusion in the PIXI Center library. Fields marked with an asterisk (*) are required.
       </p>
 

@@ -6,7 +6,7 @@ const AboutHeader = () => (
     <h1 style={{
       margin: "var(--sp-4) 0 var(--sp-6)",
       fontFamily: "var(--font-display)",
-      fontSize: 44, fontWeight: 600, letterSpacing: "var(--tr-tight)", lineHeight: 1.1,
+      fontSize: "var(--fs-44)", fontWeight: 600, letterSpacing: "var(--tr-tight)", lineHeight: 1.1,
       color: "var(--fg-1)",
     }}>
       About PIXI Center
