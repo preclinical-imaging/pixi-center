@@ -216,7 +216,7 @@ const Field = ({ label, value, onChange, placeholder, error, type = "text", requ
     <label className = "pixi-flex-column--gap-2">
       <FieldLabel required={required}>{label}</FieldLabel>
       <input
-        className={`pixi-field-input pixi-base-border  ${error ? "pixi-border-error" : ""}`}
+        className={`pixi-field-input pixi-base-border ${error ? "pixi-border-error" : ""}`}
         type={type}
         value={value || ""}
         onChange={(e) => onChange?.(e.target.value)}
@@ -254,7 +254,7 @@ const Select = ({ label, value, onChange, options, placeholder = "Select…", er
       <FieldLabel required={required}>{label}</FieldLabel>
       <div style={{ position: "relative" }}>
         <select
-          className={`pixi-select pixi-base-border  ${error ? "pixi-border-error" : ""}`}
+          className={`pixi-select pixi-base-border ${error ? "pixi-border-error" : ""}`}
           value={value || ""}
           onChange={(e) => onChange?.(e.target.value)}
           required={required}

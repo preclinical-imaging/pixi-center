@@ -1,8 +1,4 @@
 // Studies — library view. Card grid + table toggle.
-
-const NAV_HEIGHT = 64;
-const FILTER_DRAWER_WIDTH = 280;
-
 const FACET_DEFIINITIONS = [
   { key: "protectionLevel", label: "Access" },
   { key: "modalities",  label: "Modality", multi: true },
@@ -148,11 +144,9 @@ const Studies = ({ onOpenStudy, view, onViewChange, workingSet, onToggleWorkingS
             <h1 className="pixi-app-title" style={{ marginTop: "var(--sp-2)"}}>Datasets</h1>
           </div>
         </div>
-
         <div className = "pixi-row--gap-3" style={{
           justifyContent: "space-between", padding: "var(--sp-2) 0", marginBottom: "var(--sp-2)",
         }}>
-
           <div className = "pixi-row--gap-3" style={{ flexWrap: "wrap" }}>
             {!error && (
               <React.Fragment>
@@ -196,61 +190,59 @@ const Studies = ({ onOpenStudy, view, onViewChange, workingSet, onToggleWorkingS
             <Button variant="secondary" icon="sliders" size="md" onClick={() => setShowFilters(isOpen => !isOpen)}>{activeCount ? `Filters (${activeCount})` : "Filters"}</Button>
           </div>
         </div>
-
-        {facets.length > 0 && (
-          <aside aria-hidden={!showFilters} className ="pixi-flex-column" style={{
-            position: "fixed", top: NAV_HEIGHT, right: 0, bottom: 0, width: FILTER_DRAWER_WIDTH,
-            zIndex: 20, background: "var(--pixi-white)", borderLeft: "1px solid var(--border-subtle)",
-            boxShadow: showFilters ? "var(--shadow-sm)" : "none",
-            transform: showFilters ? "translateX(0)" : "translateX(100%)",
-            visibility: showFilters ? "visible" : "hidden",
-            transition: `transform 200ms ease, box-shadow 200ms ease, visibility 0s linear ${showFilters ? "0s" : "200ms"}`,
-          }}>
-            <div className = "pixi-row"  style={{
-              justifyContent: "space-between", padding: "var(--sp-3) var(--sp-4)", borderBottom: "1px solid var(--border-subtle)",
-            }}>
-              <span style={{ fontSize: "var(--fs-13)", fontWeight: 600 }}>Filters</span>
-              <div className = "pixi-row--gap-3">
-                <button onClick={clearFacets} disabled={activeCount === 0} style={{
-                  background: "transparent", border: "none", cursor: activeCount ? "pointer" : "default",
-                  fontFamily: "var(--font-sans)", fontSize: "var(--fs-12)", fontWeight: 500,
-                  color: activeCount ? "var(--pixi-navy)" : "var(--fg-4)",
-                }}>Clear all</button>
-                <IconButton icon="close" size={16} label="Close filters" onClick={() => setShowFilters(false)} />
+        
+        <div className="pixi-filter-layout">
+          {facets.length > 0 && (
+            <aside aria-hidden={!showFilters} className={`pixi-filter-sidebar ${showFilters ? "pixi-filter-sidebar--open" : ""}`}>
+              <div className="pixi-filter-panel pixi-flex-column">
+                <div className = "pixi-row"  style={{
+                  justifyContent: "space-between", padding: "var(--sp-3) var(--sp-4)", borderBottom: "1px solid var(--border-subtle)",
+                }}>
+                  <span style={{ fontSize: "var(--fs-13)", fontWeight: 600 }}>Filters</span>
+                  <div className = "pixi-row--gap-3">
+                    <button onClick={clearFacets} disabled={activeCount === 0} style={{
+                      background: "transparent", border: "none", cursor: activeCount ? "pointer" : "default",
+                      fontFamily: "var(--font-sans)", fontSize: "var(--fs-12)", fontWeight: 500,
+                      color: activeCount ? "var(--pixi-navy)" : "var(--fg-4)",
+                    }}>Clear all</button>
+                    <IconButton icon="close" size={16} label="Close filters" onClick={() => setShowFilters(false)} />
+                  </div>
+                </div>
+                <div className ="pixi-flex-column--gap-6" style={{ flex: 1, overflow: "auto", padding: "var(--sp-4) var(--sp-3)"}}>
+                  {facets.map(facet => (
+                    <FacetSection key={facet.key} facet={facet} selected={selectionFor(facet.key)} onToggle={toggleFacet} counts={counts} />
+                  ))}
+                </div>
               </div>
-            </div>
-            <div className ="pixi-flex-column--gap-6" style={{ flex: 1, overflow: "auto", padding: "var(--sp-4) var(--sp-3)"}}>
-              {facets.map(facet => (
-                <FacetSection key={facet.key} facet={facet} selected={selectionFor(facet.key)} onToggle={toggleFacet} counts={counts} />
-              ))}
-            </div>
-          </aside>
-        )}
-
-        {error ? (
-          <div style={{ padding: "var(--sp-6)", color: "var(--danger)", fontSize: "var(--fs-14)" }}>
-            Couldn't load studies from PIXI backend.
+            </aside>
+          )}
+          <div style={{ flex: 1, minWidth: 0 }}>
+            {error ? (
+              <div style={{ padding: "var(--sp-6)", color: "var(--danger)", fontSize: "var(--fs-14)" }}>
+                Couldn't load studies from PIXI backend.
+              </div>
+            ) : filtered.length === 0 ? (
+              <div style={{ padding: "var(--sp-12)", textAlign: "center", color: "var(--fg-3)" }}>
+                <Icon name="search" size={24} color="var(--pixi-mist)" />
+                <div style={{ marginTop: "var(--sp-3)", fontWeight: 600, color: "var(--fg-2)" }}>No datasets match these filters</div>
+                <div style={{ fontSize: "var(--fs-13)", marginTop: "var(--sp-1)" }}>Remove a filter to widen the search.</div>
+              </div>
+            ) : view === "grid" ? (
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--sp-4)" }}>
+                {filtered.map(study => (
+                  <StudyCard key={study.id} study={study} onOpen={onOpenStudy}
+                    inWorkingSet={workingSet.has(study.id)}
+                    onButtonPress={() => onToggleWorkingSet(study)} />
+                ))}
+              </div>
+            ) : (
+              <StudiesList
+                rows={filtered} onOpen={onOpenStudy}
+                workingSet={workingSet} onToggleWorkingSet={onToggleWorkingSet}
+              />
+            )}
           </div>
-        ) : filtered.length === 0 ? (
-          <div style={{ padding: "var(--sp-12)", textAlign: "center", color: "var(--fg-3)" }}>
-            <Icon name="search" size={24} color="var(--pixi-mist)" />
-            <div style={{ marginTop: "var(--sp-3)", fontWeight: 600, color: "var(--fg-2)" }}>No datasets match these filters</div>
-            <div style={{ fontSize: "var(--fs-13)", marginTop: "var(--sp-1)" }}>Remove a filter to widen the search.</div>
-          </div>
-        ) : view === "grid" ? (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--sp-4)" }}>
-            {filtered.map(study => (
-              <StudyCard key={study.id} study={study} onOpen={onOpenStudy}
-                inWorkingSet={workingSet.has(study.id)}
-                onButtonPress={() => onToggleWorkingSet(study)} />
-            ))}
-          </div>
-        ) : (
-          <StudiesList
-            rows={filtered} onOpen={onOpenStudy}
-            workingSet={workingSet} onToggleWorkingSet={onToggleWorkingSet}
-          />
-        )}
+        </div>
       </div>
       <Footer />
     </div>
