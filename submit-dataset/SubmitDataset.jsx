@@ -52,12 +52,22 @@ const SubmitDatasetForm = ({ onSubmitted }) => {
     e.preventDefault();
     setSubmitting(true);
     setSubmitError(null);
+
+    const splitList = (value, separator = ",") =>
+      String(value || "").split(separator).map(item => item.trim()).filter(Boolean);
+
+    const payload = {
+      ...form,
+      authors: splitList(form.authors),
+      institutions: splitList(form.institutions, ";"),
+    };
+
     try {
       const res = await fetch("/xnat/xapi/pixiCenter/submitDataset", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
-        body: JSON.stringify(form),
+        body: JSON.stringify(payload),
       });
 
       if (!res.ok) {

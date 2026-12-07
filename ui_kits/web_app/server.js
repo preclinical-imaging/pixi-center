@@ -148,7 +148,7 @@ function formatSubmissionEmail(body, result) {
   return { subject, text };
 }
 
-// Field order/labels mirror the form in ../../contact/Contact.jsx.
+// Field order/labels mirror the form in /contact/Contact.jsx.
 const CONTACT_FIELD_LABELS = {
   name: "Name",
   email: "Email",
