@@ -195,6 +195,28 @@
 .pixi-flex-column--gap-4 { gap: var(--sp-4)}
 .pixi-flex-column--gap-6 { gap: var(--sp-6)}
 
+.pixi-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--sp-2) var(--sp-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  font-weight: 500;
+  line-height: var(--lh-snug);
+  color: var(--fg-1);
+  text-decoration: none;
+  border-radius: var(--r-sm);
+  transition: background var(--dur-fast), color var(--dur-fast);
+  white-space: nowrap;
+}
+
+.pixi-nav-link:hover {
+  color: var(--pixi-navy);
+  background: var(--pixi-cloud);
+}
+
 .pixi-display,
 .pixi-section-title,
 .pixi-app-title,

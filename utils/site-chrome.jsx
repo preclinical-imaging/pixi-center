@@ -10,7 +10,6 @@ const NAV = [
 ];
 
 const TopNav = () => {
-  const [hover, setHover] = React.useState(null);
   return (
     <header className = "pixi-row--gap-8" style={{
       position: "sticky", top: 0, zIndex: 50,
@@ -24,20 +23,7 @@ const TopNav = () => {
       </a>
       <nav style={{ display: "flex", gap: "var(--sp-1)", marginLeft: "var(--sp-4)" }}>
         {NAV.map(({ label, href }) => (
-          <a key={label} href={href}
-             onMouseEnter={() => setHover(label)}
-             onMouseLeave={() => setHover(null)}
-             style={{
-               padding: "var(--sp-2) var(--sp-3)",
-               fontFamily: "var(--font-sans)", fontSize: "var(--fs-14)", fontWeight: 500,
-               color: hover === label ? "var(--pixi-navy)" : "var(--fg-1)",
-               textDecoration: "none",
-               borderRadius: "var(--r-sm)",
-               background: hover === label ? "var(--pixi-cloud)" : "transparent",
-               transition: "background 120ms, color 120ms",
-             }}>
-            {label}
-          </a>
+          <a key={label} href={href} className="pixi-nav-link">{label}</a>
         ))}
       </nav>
       <div style={{ flex: 1 }} />
@@ -47,9 +33,13 @@ const TopNav = () => {
         target="_blank"
         className = "pixi-row--gap-2"
         style={{
-          height: 34, padding: "0 var(--sp-3)", background: "var(--pixi-paper)",
+          height: 34, 
+          padding: "0 var(--sp-3)", 
+          background: "var(--pixi-paper)",
           border: "1px solid var(--border-subtle)",
-          borderRadius: "var(--r-sm)", width: 320,
+          borderRadius: "var(--r-sm)", 
+          flex: "0 1 320px", 
+          minWidth: 160
         }}
       >
         <Icon name="search" size={16} color="var(--fg-3)" />
@@ -57,8 +47,15 @@ const TopNav = () => {
           name="searchValue"
           placeholder="Search PIXI for studies, subjects, files…"
           style={{
-            flex: 1, border: "none", background: "transparent", outline: "none",
-            fontFamily: "var(--font-sans)", fontSize: "var(--fs-13)", color: "var(--fg-1)",
+            flex: 1, 
+            minWidth: 0, 
+            textOverflow: "ellipsis", 
+            border: "none", 
+            background: "transparent", 
+            outline: "none",
+            fontFamily: "var(--font-sans)", 
+            fontSize: "var(--fs-13)", 
+            color: "var(--fg-1)"
           }}
         />
       </form>
