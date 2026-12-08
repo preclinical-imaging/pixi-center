@@ -149,19 +149,9 @@ const Badge = ({ children, tone = "protected", dot }) => {
   };
   const t = tones[tone] || tones.protected;
   return (
-    <span style={{
-      display: "inline-flex", 
-      alignItems: "center", 
-      gap: "var(--sp-2)",
-      height: 22, 
-      padding: "0 var(--sp-3)",
-      fontSize: "var(--fs-12)", 
-      fontWeight: 600,
-      textTransform: "capitalize",
-      borderRadius: "var(--r-pill)", 
+    <span className ="pixi-badge-span" style={{
       background: t.bg, color: t.color,
       border: t.border ? `1px solid ${t.border}` : "1px solid transparent",
-      whiteSpace: "nowrap",
     }}>
       {dot && <span style={{ width: 6, height: 6, borderRadius: "50%", background: t.dot }} />}
       {children}
@@ -173,19 +163,11 @@ const Avatar = ({ initials, size = 28, color }) => {
   const colors = ["var(--pixi-navy)", "var(--pixi-graphite)", "var(--pixi-green-deep)", "var(--pixi-yellow-ink)"];
   const c = color || colors[(initials.charCodeAt(0) || 0) % colors.length];
   return (
-    <span style={{
+    <span className = "pixi-avatar-span" style={{
       width: size, 
       height: size, 
-      borderRadius: "50%",
       background: c, 
-      color: "var(--pixi-white)",
-      fontFamily: "var(--font-sans)", 
-      fontWeight: 600, 
       fontSize: size * 0.38,
-      display: "inline-flex", 
-      alignItems: "center", 
-      justifyContent: "center",
-      flexShrink: 0,
     }}>{initials}</span>
   );
 };
@@ -264,9 +246,7 @@ const Select = ({ label, value, onChange, options, placeholder = "Select…", er
           value={value || ""}
           onChange={(e) => onChange?.(e.target.value)}
           required={required}
-          style={{
-            color: value ? "var(--fg-1)" : "var(--fg-3)",
-          }}
+          style={{ color: value ? "var(--fg-1)" : "var(--fg-3)" }}
         >
           <option value="" disabled>{placeholder}</option>
           {options.map(o => <option key={o} value={o}>{o}</option>)}
@@ -314,7 +294,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
         onClick={() => { setOpen(true); inputRef.current?.focus(); }}
       >
         {value.map(v => (
-          <span key={v} className="multi-select-span"> {v}
+          <span key={v} className="pixi-multi-select-span"> {v}
             <IconButton icon="close" size={11} color="var(--pixi-navy)" label={`Remove ${v}`}
               onClick={(e) => { e.stopPropagation(); remove(v); }} />
           </span>
@@ -325,7 +305,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
           onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
           onFocus={() => setOpen(true)}
           placeholder={value.length ? "" : placeholder}
-          className="multi-select-input"
+          className="pixi-multi-select-input"
         />
       </div>
       {helper && !error && <span style={{ fontSize: "var(--fs-12)", color: "var(--fg-3)" }}>{helper}</span>}
@@ -368,12 +348,10 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
 
 // --- Callout (info note bar) ---
 const Callout = ({ children, tone = "info" }) => {
-  const tones = {
-    info: { bg: "var(--info-bg)", color: "var(--fg-2)" },
-  };
+  const tones = { info: { bg: "var(--info-bg)", color: "var(--fg-2)" } };
   const t = tones[tone] || tones.info;
   return (
-    <div style={{background: t.bg, color: t.color}} className="callout-div">
+    <div style={{background: t.bg, color: t.color}} className="pixi-callout-div">
       <span style={{ flexShrink: 0, marginTop: 1 }}>💡</span>
       <span>{children}</span>
     </div>
@@ -511,38 +489,17 @@ const Modalities = ({ modalities, size }) => {
   return (
     <div style={{ display: "flex", gap: "var(--sp-1)", flexWrap: "wrap" }}>
       {modalities.map(modality => (
-        <span key={modality} style={{
-          fontFamily: "var(--font-mono)", 
-          fontSize: modalitySize.fontSize, 
-          fontWeight: 500,
-          color: "var(--pixi-navy)", 
-          background: "var(--pixi-navy-soft)",
-          borderRadius: modalitySize.radius, 
-          padding: modalitySize.padding, 
-          lineHeight: "var(--lh-normal)",
-        }}>{modality}</span>
+        <span key={modality} className = "pixi-modality-span" 
+          style={{ fontSize: modalitySize.fontSize, borderRadius: modalitySize.radius, padding: modalitySize.padding }}>
+          {modality}
+        </span>
       ))}
     </div>
   )
 };
 
 const Institution = ({ institution }) => {
-  return (
-    (<span style={{
-        display: "inline-flex", 
-        alignItems: "center", 
-        minHeight: 22,
-        lineHeight: "14px", 
-        padding: "1px var(--sp-2)",
-        fontSize: "var(--fs-11)", 
-        fontWeight: 600, 
-        letterSpacing: "var(--tr-wide)",
-        color: "var(--fg-2)", 
-        background: "var(--pixi-cloud)", 
-        borderRadius: "var(--r-xs)",
-      }}>{institution}</span>
-    )
-  )
+  return ((<span className="pixi-institution-span">{institution}</span>))
 };
 
 const RichText = ({ children }) => {
@@ -551,11 +508,11 @@ const RichText = ({ children }) => {
   const stack = [{ tag: null, kids: root }];
 
   parts.forEach((part, i) => {
-    const m = part.match(/^<(\/?)(i|em|b|strong|sub|sup)>$/i);
+    const match = part.match(/^<(\/?)(i|em|b|strong|sub|sup)>$/i);
     const top = stack[stack.length - 1];
-    if (!m) { if (part) top.kids.push(part); return; }
-    const tag = m[2].toLowerCase();
-    if (!m[1]) {
+    if (!match) { if (part) top.kids.push(part); return; }
+    const tag = match[2].toLowerCase();
+    if (!match[1]) {
       stack.push({ tag, kids: [] });
     } else if (top.tag === tag) {
       stack.pop();

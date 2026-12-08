@@ -460,7 +460,30 @@
   border-color: var(--danger);
 }
 
-.multi-select-span {
+.pixi-multi-select-input {
+  flex: 1;
+  min-width: 80px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  color: var(--fg-1);
+  height: 24px;
+}
+
+.pixi-callout-div {
+  display: flex;
+  gap: var(--sp-3); 
+  align-items: flex-start;
+  border-radius: var(--r-md); 
+  padding: var(--sp-3) var(--sp-4);
+  font-family: var(--font-sans); 
+  font-size: var(--fs-13); 
+  line-height: var(--lh-normal);
+}
+
+.pixi-multi-select-span {
   display: inline-flex;
   align-Items: center;
   gap: var(--sp-1);
@@ -474,27 +497,50 @@
   line-height: var(--lh-normal);
 }
 
-.multi-select-input {
-  flex: 1;
-  min-width: 80;
-  border: none;
-  outline: none;
-  background: transparent;
-  font-family: var(--font-sans);
-  font-size: var(--fs-14);
-  color: var(--fg-1);
-  height: 24;
+.pixi-institution-span {
+  display: inline-flex; 
+  align-items: center; 
+  min-height: 22px;
+  line-height: 14px; 
+  padding: 1px var(--sp-2);
+  font-size: var(--fs-11); 
+  font-weight: 600;
+  letter-spacing: var(--tr-wide);
+  color: var(--fg-2); 
+  background: var(--pixi-cloud); 
+  border-radius: var(--r-xs);
 }
 
-.callout-div {
-  display: flex;
-  gap: var(--sp-3); 
-  align-items: flex-start;
-  border-radius: var(--r-md); 
-  padding: var(--sp-3) var(--sp-4);
-  font-family: var(--font-sans); 
-  font-size: var(--fs-13); 
+.pixi-badge-span {
+  display: inline-flex; 
+  align-items: center; 
+  gap: var(--sp-2);
+  height: 22px;
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-12); 
+  font-weight: 600;
+  text-transform: capitalize;
+  border-radius: var(--r-pill); 
+  white-space: nowrap;
+}
+
+.pixi-modality-span {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--pixi-navy);
+  background: var(--pixi-navy-soft);
   line-height: var(--lh-normal);
+}
+
+.pixi-avatar-span {
+  border-radius: 50%;
+  color: var(--pixi-white);
+  font-family: var(--font-sans); 
+  font-weight: 600;
+  display: inline-flex; 
+  align-items: center; 
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .pixi-page-section { max-width: 760px; }
