@@ -1,7 +1,7 @@
 // App shell — wires views
 
 const STUDY_HASH = /^#studies\/(.+)$/;
-const PIXI_SAVE_STATE = { view: "pixi.studiesView", scroll: "pixi.scrollPositions", datasets: "pixi.datasetWorkingSet" };
+const PIXI_SAVE_STATE = { view: "pixi.studiesView", scroll: "pixi.scrollPositions" };
 const pixiSaveStateGet = (k) => { try { return sessionStorage.getItem(k); } catch { return null; } };
 const pixiSaveStateSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch {} };
 
@@ -11,20 +11,6 @@ const pixiSaveStateSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch
 function navFromHash(hash) {
   if (hash === "#studies" || STUDY_HASH.test(hash)) return "studies";
   return "home";
-}
-
-function loadWorkingSetDatasets() {
-  try {
-    const workingSetDatasets = JSON.parse(sessionStorage.getItem(PIXI_SAVE_STATE.datasets) || "[]");
-    return new Set(Array.isArray(workingSetDatasets) ? workingSetDatasets : []);
-  } catch { 
-    return new Set(); 
-  }
-}
-function saveWorkingSetDatasets(workingSets) {
-  try { 
-    sessionStorage.setItem(PIXI_SAVE_STATE.datasets, JSON.stringify([...workingSets])); 
-  } catch {}
 }
 
 const App = () => {
@@ -156,7 +142,7 @@ const App = () => {
       background: "var(--pixi-paper)", position: "relative", overflow: "hidden",
     }}>
       <div className ="pixi-flex-column" style={{ flex: 1, minWidth: 0, position: "relative" }}>
-        <TopNav />
+        <TopNav workingSetCount={workingSet.size} />
         <main ref={mainRef} style={{ flex: 1, overflow: "auto", background: "var(--pixi-paper)" }} onScroll={handleScroll}>
           {view}
         </main>

@@ -9,7 +9,20 @@ const NAV = [
   { label: "About", href: "/about/index.html" },
 ];
 
-const TopNav = () => {
+const WorkingSetIndicator = ({ count }) => {
+  if (!count) return null;
+  const label = `${count} dataset${count === 1 ? "" : "s"} in your working set`;
+  return (
+    <div className="pixi-working-set" title={label} aria-label={label} role="status">
+      <Icon name="cart" size={24} />
+      <span className="pixi-working-set_count">{count}</span>
+    </div>
+  );
+};
+
+
+const TopNav = ({ workingSetCount }) => {
+  const count = workingSetCount ?? loadWorkingSetDatasets().size;
   return (
     <header className = "pixi-row--gap-8" style={{
       position: "sticky", top: 0, zIndex: 50,
@@ -18,14 +31,13 @@ const TopNav = () => {
       borderBottom: "1px solid var(--border-subtle)",
       height: 64, padding: "0 var(--sp-10)",
     }}>
-      <a href="/home/index.html" style={{ textDecoration: "none", display: "inline-flex" }}>
-        <Logo size={26} />
-      </a>
+      <a href="/home/index.html" style={{ textDecoration: "none", display: "inline-flex" }}><Logo size={26} /></a>
       <nav style={{ display: "flex", gap: "var(--sp-1)", marginLeft: "var(--sp-4)" }}>
         {NAV.map(({ label, href }) => (
           <a key={label} href={href} className="pixi-nav-link">{label}</a>
         ))}
       </nav>
+      <WorkingSetIndicator count={count} />
       <div style={{ flex: 1 }} />
       <form
         action="/xnat/app/action/QuickSearchAction"

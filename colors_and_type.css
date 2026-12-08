@@ -217,6 +217,34 @@
   background: var(--pixi-cloud);
 }
 
+.pixi-working-set {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: var(--sp-2);
+  color: var(--fg-1);
+}
+
+.pixi-working-set_count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--sp-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-pill);
+  background: var(--pixi-green-deep);
+  color: var(--pixi-white);
+  font-size: var(--fs-11);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
 .pixi-display,
 .pixi-section-title,
 .pixi-app-title,
