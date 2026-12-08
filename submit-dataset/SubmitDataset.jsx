@@ -33,7 +33,7 @@ const IMAGING_FORMAT_OPTIONS = ["NIFTI", "DICOM", "Inveon", "BLI", "Other"];
 
 const EMPTY_FORM = {
   contactName: "", contactEmail: "", 
-  title: "", authors: "", identifier: "", institutions: "", abstract: "", doi: "",
+  title: "", authors: "", identifier: "", institutions: "", studyAbstract: "", doi: "",
   histologicDiagnoses: [], modalities: [], format: "",
   subjects: "", sessions: "", diskSpace: "",
 };
@@ -119,7 +119,7 @@ const SubmitDatasetForm = ({ onSubmitted }) => {
           </Row>
           <TextArea
             label="Abstract" required rows={5}
-            value={form.abstract} onChange={set("abstract")}
+            value={form.studyAbstract} onChange={set("studyAbstract")}
             placeholder="Provide a brief overview of the dataset, under 1000 characters."
             helper="Include subject count, imaging types, supporting data, and potential research applications."
           />

@@ -1,16 +1,10 @@
 #!/usr/bin/env node
 // Static file server + submissions API for the PIXI Center web app UI kit.
 //
-// No external dependencies — persistence uses Node's built-in `node:sqlite`
-// (stable since Node 22.5+; the "SQLite is an experimental feature" warning
-// on startup is expected and harmless).
-//
 // Run:   node ui_kits/web_app/server.js
 // Then:  open http://localhost:8787/ui_kits/web_app/index.html
 //
-// POST /api/submissions persists a row of the "Submit a dataset" form
-// (see ../../submit-dataset/SubmitDataset.jsx) into submissions.db, in a
-// `submissions` table created on first run, then emails the submission
+// POST /api/submissions emails the submission
 // details to the form's "Contact Email" (cc'd to SUBMISSION_CC below) via a
 // local SMTP relay (see "Email" section below). This server's static file
 // root is the repo root (see ROOT below), so it serves that top-level page
@@ -18,7 +12,7 @@
 // comes from.
 //
 // GET /api/captcha + POST /api/contact back the Contact page's form (see
-// ../../contact/Contact.jsx) — no persistence, just a spam-resistant email
+// /contact/Contact.jsx) — no persistence, just a spam-resistant email
 // to CONTACT_TO below (see "Contact form captcha" section for how the
 // captcha works).
 
@@ -28,73 +22,17 @@ const path = require("node:path");
 const net = require("node:net");
 const os = require("node:os");
 const crypto = require("node:crypto");
-const { DatabaseSync } = require("node:sqlite");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const DB_PATH = path.join(__dirname, "submissions.db");
 const PORT = process.env.PORT || 8787;
-
-// --- Database setup ------------------------------------------------------
-
-const db = new DatabaseSync(DB_PATH);
-
-// One column per form field, plus id / status / url.
-// The two multiselect fields (histologicDiagnoses, modalities) hold arrays
-// client-side; they're stored as JSON-encoded TEXT.
-db.exec(`
-  CREATE TABLE IF NOT EXISTS submissions (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    status TEXT NOT NULL DEFAULT 'pending',
-    url TEXT,
-    contactName TEXT,
-    contactEmail TEXT,
-    title TEXT,
-    authors TEXT,
-    identifier TEXT,
-    institutions TEXT,
-    abstract TEXT,
-    doi TEXT,
-    histologicDiagnoses TEXT,
-    modalities TEXT,
-    format TEXT,
-    subjects TEXT,
-    sessions TEXT,
-    diskSpace TEXT
-  )
-`);
 
 const FORM_FIELDS = [
   "contactName", "contactEmail",
-  "title", "authors", "identifier", "institutions", "abstract", "doi",
+  "title", "authors", "identifier", "institutions", "studyAbstract", "doi",
   "histologicDiagnoses", "modalities", "format",
   "subjects", "sessions", "diskSpace",
 ];
 const ARRAY_FIELDS = new Set(["histologicDiagnoses", "modalities"]);
-
-const insertStmt = db.prepare(`
-  INSERT INTO submissions (status, url, ${FORM_FIELDS.join(", ")})
-  VALUES ('pending', NULL, ${FORM_FIELDS.map(f => "@" + f).join(", ")})
-`);
-const setUrlStmt = db.prepare(`UPDATE submissions SET url = @url WHERE id = @id`);
-
-function slugify(s) {
-  return String(s || "").trim().replace(/[^a-zA-Z0-9]+/g, "-").replace(/(^-+|-+$)/g, "");
-}
-
-function insertSubmission(body) {
-  const params = {};
-  for (const f of FORM_FIELDS) {
-    const v = body[f];
-    params[f] = ARRAY_FIELDS.has(f) ? JSON.stringify(v || []) : (v ?? null);
-  }
-  const info = insertStmt.run(params);
-  const id = Number(info.lastInsertRowid);
-  // Mirror the STUDIES.jsx convention of an XNAT project URL derived from the identifier.
-  const slug = slugify(body.identifier) || String(id);
-  const url = `/xnat/data/projects/${slug}`;
-  setUrlStmt.run({ id, url });
-  return { id, status: "pending", url };
-}
 
 // --- Email -----------------------------------------------------------------
 //
@@ -122,7 +60,7 @@ const FIELD_LABELS = {
   authors: "Authors",
   identifier: "Dataset Identifier",
   institutions: "Institution(s)",
-  abstract: "Abstract",
+  studyAbstract: "Study Abstract",
   doi: "DOI",
   histologicDiagnoses: "Primary Disease Area of Study",
   modalities: "Imaging Modalities",
@@ -356,5 +294,4 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log(`PIXI Center web app  →  http://localhost:${PORT}/ui_kits/web_app/index.html`);
-  console.log(`Submissions DB       →  ${DB_PATH}`);
 });
