@@ -150,8 +150,7 @@ const Badge = ({ children, tone = "protected", dot }) => {
   const t = tones[tone] || tones.protected;
   return (
     <span className ="pixi-badge-span" style={{
-      background: t.bg, color: t.color,
-      border: t.border ? `1px solid ${t.border}` : "1px solid transparent",
+      background: t.bg, color: t.color
     }}>
       {dot && <span style={{ width: 6, height: 6, borderRadius: "50%", background: t.dot }} />}
       {children}
@@ -499,7 +498,7 @@ const Modalities = ({ modalities, size }) => {
 };
 
 const Institution = ({ institution }) => {
-  return ((<span className="pixi-institution-span">{institution}</span>))
+  return (<span className="pixi-institution-span">{institution}</span>)
 };
 
 const RichText = ({ children }) => {

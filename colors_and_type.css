@@ -485,7 +485,7 @@
 
 .pixi-multi-select-span {
   display: inline-flex;
-  align-Items: center;
+  align-items: center;
   gap: var(--sp-1);
   font-family: var(--font-mono);
   font-size: var(--fs-12);
@@ -522,6 +522,7 @@
   text-transform: capitalize;
   border-radius: var(--r-pill); 
   white-space: nowrap;
+  border: 1px solid transparent;
 }
 
 .pixi-modality-span {
