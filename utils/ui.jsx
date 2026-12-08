@@ -115,10 +115,10 @@ const Button = ({ children, variant = "secondary", size = "md", icon, onClick, t
 
 const WorkingSetButton = ({ inSet, onToggle, size = "sm", labeled = false }) => (
   <Button variant={inSet ? "danger" : "success"} 
-          size={size}
-          icon={inSet ? "minus" : "plus"}
-          title={inSet ? "Remove from Working Set" : "Add to Working Set"}
-          onClick={(e) => { e.stopPropagation(); onToggle(); }}>
+    size={size}
+    icon={inSet ? "minus" : "plus"}
+    title={inSet ? "Remove from Working Set" : "Add to Working Set"}
+    onClick={(e) => { e.stopPropagation(); onToggle(); }}>
     {labeled && (inSet ? "Remove from Working Set" : "Add to Working Set")}
   </Button>
 );
@@ -127,8 +127,13 @@ const IconButton = ({ icon, label, size = 14, color = "inherit", onClick }) => (
   <button
     type="button" aria-label={label} onClick={onClick}
     style={{
-      display: "inline-flex", border: "none", background: "transparent",
-      color, cursor: "pointer", padding: 1, borderRadius: "var(--r-xs)",
+      display: "inline-flex", 
+      border: "none", 
+      background: "transparent",
+      color, 
+      cursor: "pointer", 
+      padding: 1, 
+      borderRadius: "var(--r-xs)",
     }}
   >
     <Icon name={icon} size={size} />
@@ -309,13 +314,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
         onClick={() => { setOpen(true); inputRef.current?.focus(); }}
       >
         {value.map(v => (
-          <span key={v} style={{
-            display: "inline-flex", alignItems: "center", gap: "var(--sp-1)",
-            fontFamily: "var(--font-mono)", fontSize: "var(--fs-12)", fontWeight: 500,
-            color: "var(--pixi-navy)", background: "var(--pixi-navy-soft)",
-            borderRadius: "var(--r-sm)", padding: "var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-2)", lineHeight: "var(--lh-normal)",
-          }}>
-            {v}
+          <span key={v} className="multi-select-span"> {v}
             <IconButton icon="close" size={11} color="var(--pixi-navy)" label={`Remove ${v}`}
               onClick={(e) => { e.stopPropagation(); remove(v); }} />
           </span>
@@ -326,10 +325,7 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
           onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
           onFocus={() => setOpen(true)}
           placeholder={value.length ? "" : placeholder}
-          style={{
-            flex: 1, minWidth: 80, border: "none", outline: "none", background: "transparent",
-            fontFamily: "var(--font-sans)", fontSize: "var(--fs-14)", color: "var(--fg-1)", height: 24,
-          }}
+          className="multi-select-input"
         />
       </div>
       {helper && !error && <span style={{ fontSize: "var(--fs-12)", color: "var(--fg-3)" }}>{helper}</span>}
@@ -377,18 +373,7 @@ const Callout = ({ children, tone = "info" }) => {
   };
   const t = tones[tone] || tones.info;
   return (
-    <div style={{
-      display: "flex", 
-      gap: "var(--sp-3)", 
-      alignItems: "flex-start",
-      background: t.bg, 
-      color: t.color,
-      borderRadius: "var(--r-md)", 
-      padding: "var(--sp-3) var(--sp-4)",
-      fontFamily: "var(--font-sans)", 
-      fontSize: "var(--fs-13)", 
-      lineHeight: "var(--lh-normal)",
-    }}>
+    <div style={{background: t.bg, color: t.color}} className="callout-div">
       <span style={{ flexShrink: 0, marginTop: 1 }}>💡</span>
       <span>{children}</span>
     </div>
@@ -486,34 +471,6 @@ const StudyCard = ({ study, href, onOpen, inWorkingSet, onButtonPress }) => {
     </Tag>
   );
 };
-
-const WorkingSetBottomSection = ({ studies, drawer_width }) => {
-  return (
-    <div style={{
-      position: "fixed", 
-      left: 32, 
-      bottom: 20, 
-      zIndex: 30,
-      right: showFilters && facets.length > 0 ? drawer_width + 32 : 32,
-      background: "var(--pixi-ink)", 
-      color: "var(--pixi-white)", 
-      borderRadius: "var(--r-xl)",
-      boxShadow: "var(--shadow-bottom)",
-      display: "flex", 
-      alignItems: "center", 
-      gap: "var(--sp-4)", 
-      padding: "var(--sp-3) var(--sp-4)",
-    }}>
-      <span style={{ fontSize: "var(--fs-13)", fontWeight: 600 }}>
-        {studies.length} datasets ({studies.length === 1 ? "" : "s"}) in working set
-      </span>
-      <span style={{ fontSize: "var(--fs-13)", color: "var(--pixi-white-60)" }}>· {pickedSubjects} subjects</span>
-      <div style={{ flex: 1 }} />
-      <Button variant="inverse" onClick={() => setPicked(new Set())}>Clear</Button>
-      <Button variant="success" icon="plus" onClick={() => alert("THIS IS A DOWNLOAD DATA MOCK")}>Download Data (MOCK)</Button>
-    </div>
-  )
-}
 
 const ThanksSection = ({ headerValue, paragraphValue, linkValue }) => {
   return (
@@ -626,4 +583,4 @@ function saveWorkingSetDatasets(workingSets) {
   try { sessionStorage.setItem(WORKING_SET_KEY, JSON.stringify([...workingSets])); } catch {}
 }
 
-Object.assign(window, { PixiMark, Logo, Icon, Button, WorkingSetButton, IconButton, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, StudyCard, WorkingSetBottomSection, ThanksSection, Row, Modalities, Institution, RichText, loadWorkingSetDatasets, saveWorkingSetDatasets });
+Object.assign(window, { PixiMark, Logo, Icon, Button, WorkingSetButton, IconButton, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, StudyCard, ThanksSection, Row, Modalities, Institution, RichText, loadWorkingSetDatasets, saveWorkingSetDatasets });

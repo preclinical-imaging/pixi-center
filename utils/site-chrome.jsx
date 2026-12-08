@@ -19,14 +19,14 @@ const WorkingSetIndicator = ({ studies }) => {
     for (const id of studies) {
       message += `• ${id}\n`;
     }
-    message += "\nFunctionality for downloading and storing working set data is still in progress."
+    message += "\nFunctionality for downloading and storing working set data is still in progress.";
     alert(message);
   };
 
   return (
     <button type="button" 
       className="pixi-working-set" 
-      onClick={() => showWorkingSet()} 
+      onClick={showWorkingSet} 
       title={label} 
       aria-label={label}>
       <Icon name="cart" size={24} />
