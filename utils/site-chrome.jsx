@@ -10,7 +10,7 @@ const NAV = [
 ];
 
 const WorkingSetIndicator = ({ studies }) => {
-  if (!studies) return null;
+  if (!studies || studies.size === 0) return null;
   const count = studies.size;
   const label = `${count} dataset${count === 1 ? "" : "s"} in your working set`;
 
