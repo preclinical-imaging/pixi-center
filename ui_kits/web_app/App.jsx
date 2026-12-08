@@ -142,7 +142,7 @@ const App = () => {
       background: "var(--pixi-paper)", position: "relative", overflow: "hidden",
     }}>
       <div className ="pixi-flex-column" style={{ flex: 1, minWidth: 0, position: "relative" }}>
-        <TopNav workingSetCount={workingSet.size} />
+        <TopNav workingSetCount={workingSet} />
         <main ref={mainRef} style={{ flex: 1, overflow: "auto", background: "var(--pixi-paper)" }} onScroll={handleScroll}>
           {view}
         </main>

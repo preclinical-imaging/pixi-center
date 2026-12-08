@@ -224,7 +224,14 @@
   flex-shrink: 0;
   padding: var(--sp-2);
   color: var(--fg-1);
+  border: none;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--r-sm);
 }
+
+.pixi-working-set:hover { background: var(--pixi-cloud); }
 
 .pixi-working-set_count {
   position: absolute;

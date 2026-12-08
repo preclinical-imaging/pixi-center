@@ -9,27 +9,44 @@ const NAV = [
   { label: "About", href: "/about/index.html" },
 ];
 
-const WorkingSetIndicator = ({ count }) => {
-  if (!count) return null;
+const WorkingSetIndicator = ({ studies }) => {
+  if (!studies) return null;
+  const count = studies.size;
   const label = `${count} dataset${count === 1 ? "" : "s"} in your working set`;
+
+  const showWorkingSet = () => {
+    let message = "These are the datasets currently in your working set:\n";
+    for (const id of studies) {
+      message += `• ${id}\n`;
+    }
+    message += "\nFunctionality for downloading and storing working set data is still in progress."
+    alert(message);
+  };
+
   return (
-    <div className="pixi-working-set" title={label} aria-label={label} role="status">
+    <button type="button" 
+      className="pixi-working-set" 
+      onClick={() => showWorkingSet()} 
+      title={label} 
+      aria-label={label}>
       <Icon name="cart" size={24} />
       <span className="pixi-working-set_count">{count}</span>
-    </div>
+    </button>
   );
 };
 
-
-const TopNav = ({ workingSetCount }) => {
-  const count = workingSetCount ?? loadWorkingSetDatasets().size;
+const TopNav = ({ workingSet }) => {
+  const studies = workingSet ?? loadWorkingSetDatasets();
   return (
     <header className = "pixi-row--gap-8" style={{
-      position: "sticky", top: 0, zIndex: 50,
+      position: "sticky", 
+      top: 0, 
+      zIndex: 50,
       background: "rgba(255,255,255,0.92)",
       backdropFilter: "blur(8px)",
       borderBottom: "1px solid var(--border-subtle)",
-      height: 64, padding: "0 var(--sp-10)",
+      height: 64, 
+      padding: "0 var(--sp-10)",
     }}>
       <a href="/home/index.html" style={{ textDecoration: "none", display: "inline-flex" }}><Logo size={26} /></a>
       <nav style={{ display: "flex", gap: "var(--sp-1)", marginLeft: "var(--sp-4)" }}>
@@ -37,7 +54,7 @@ const TopNav = ({ workingSetCount }) => {
           <a key={label} href={href} className="pixi-nav-link">{label}</a>
         ))}
       </nav>
-      <WorkingSetIndicator count={count} />
+      <WorkingSetIndicator studies={studies} />
       <div style={{ flex: 1 }} />
       <form
         action="/xnat/app/action/QuickSearchAction"
