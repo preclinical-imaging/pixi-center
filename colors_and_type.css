@@ -472,17 +472,6 @@
   height: 24px;
 }
 
-.pixi-callout-div {
-  display: flex;
-  gap: var(--sp-3); 
-  align-items: flex-start;
-  border-radius: var(--r-md); 
-  padding: var(--sp-3) var(--sp-4);
-  font-family: var(--font-sans); 
-  font-size: var(--fs-13); 
-  line-height: var(--lh-normal);
-}
-
 .pixi-modality-span,
 .pixi-multi-select-span {
   font-family: var(--font-mono);

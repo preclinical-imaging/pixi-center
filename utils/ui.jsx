@@ -376,18 +376,6 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
   );
 };
 
-// --- Callout (info note bar) ---
-const Callout = ({ children, tone = "info" }) => {
-  const tones = { info: { bg: "var(--info-bg)", color: "var(--fg-2)" } };
-  const t = tones[tone] || tones.info;
-  return (
-    <div style={{background: t.bg, color: t.color}} className="pixi-callout-div">
-      <span style={{ flexShrink: 0, marginTop: 1 }}>💡</span>
-      <span>{children}</span>
-    </div>
-  );
-};
-
 // --- Eyebrow / label ---
 const Eyebrow = ({ children }) => (
   <div className = "pixi-eyebrow" >{children}</div>
@@ -570,4 +558,4 @@ function saveWorkingSetDatasets(workingSets) {
   try { sessionStorage.setItem(WORKING_SET_KEY, JSON.stringify([...workingSets])); } catch {}
 }
 
-Object.assign(window, { PixiMark, Logo, Icon, Button, WorkingSetButton, IconButton, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Callout, Eyebrow, FormSection, StudyCard, ThanksSection, Row, Modalities, Institution, RichText, loadWorkingSetDatasets, saveWorkingSetDatasets });
+Object.assign(window, { PixiMark, Logo, Icon, Button, WorkingSetButton, IconButton, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Eyebrow, FormSection, StudyCard, ThanksSection, Row, Modalities, Institution, RichText, loadWorkingSetDatasets, saveWorkingSetDatasets });
