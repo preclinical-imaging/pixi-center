@@ -1,9 +1,4 @@
 // Public contact PIXI form -- posts to api on the Pixi Center backend
-//
-// Features the following security field:
-// A honeypot field ("company") hidden from sighted users via CSS but
-// present in the DOM; a bot that fills in every field trips it, and
-// the server silently drops the message without erroring the request.
 
 const EMPTY_FORM = { name: "", email: "", institution: "", position: "", message: "" };
 
@@ -13,7 +8,7 @@ const thanksLink = "Back to home";
 
 const ContactForm = ({ onSent }) => {
   const [form, setForm] = React.useState(EMPTY_FORM);
-  const [company, setCompany] = React.useState(""); // honeypot — real visitors leave this blank
+  const [company, setCompany] = React.useState("");
   const [submitting, setSubmitting] = React.useState(false);
   const [submitError, setSubmitError] = React.useState(null);
   const set = (key) => (v) => setForm(f => ({ ...f, [key]: v }));

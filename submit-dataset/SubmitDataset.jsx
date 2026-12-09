@@ -44,6 +44,7 @@ const thanksLink = "Browse datasets";
 
 const SubmitDatasetForm = ({ onSubmitted }) => {
   const [form, setForm] = React.useState(EMPTY_FORM);
+  const [company, setCompany] = React.useState("");
   const [submitting, setSubmitting] = React.useState(false);
   const [submitError, setSubmitError] = React.useState(null);
   const set = (key) => (v) => setForm(f => ({ ...f, [key]: v }));
@@ -60,6 +61,7 @@ const SubmitDatasetForm = ({ onSubmitted }) => {
       ...form,
       authors: splitList(form.authors),
       institutions: splitList(form.institutions, ";"),
+      company,
     };
 
     try {
@@ -151,6 +153,19 @@ const SubmitDatasetForm = ({ onSubmitted }) => {
             <Field label="Number of Sessions" type="number" value={form.sessions} onChange={set("sessions")} placeholder="e.g. 80" />
             <Field label="Required Disk Space" value={form.diskSpace} onChange={set("diskSpace")} placeholder="e.g. 12 GB" />
           </Row>
+
+          {/* Honeypot: off-screen, not display:none (some bots skip that),
+            unreachable by tab order, and not read by screen readers —
+            real visitors never see or fill it in. */}
+          <div aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}>
+            <label>
+              Company
+              <input
+                type="text" tabIndex={-1} autoComplete="off"
+                value={company} onChange={(e) => setCompany(e.target.value)}
+              />
+            </label>
+          </div>
         </FormSection>
 
         <div className = "pixi-row--gap-4" style={{ justifyContent: "flex-end"}}>
