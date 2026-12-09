@@ -9,29 +9,115 @@ const NAV = [
   { label: "About", href: "/about/index.html" },
 ];
 
-const WorkingSetIndicator = ({ studies }) => {
-  if (!studies || studies.size === 0) return null;
-  const count = studies.size;
+const WorkingSetIndicator = () => {
+  const { workingSet, remove } = useWorkingSet();
+  const [open, setOpen] = React.useState(false);
+  const rootRef = React.useRef(null);
+
+  useDismiss(rootRef, open, () => setOpen(false));
+
+  if (workingSet.size === 0) return null;
+
+  const count = workingSet.size;
   const label = `${count} dataset${count === 1 ? "" : "s"} in your working set`;
 
-  const showWorkingSet = () => {
-    let message = "These are the datasets currently in your working set:\n";
-    for (const id of studies) {
-      message += `• ${id}\n`;
-    }
-    message += "\nFunctionality for downloading and storing working set data is still in progress.";
-    alert(message);
+  const handleRemove = (id) => {
+    remove(id);
+    if (count <= 1) setOpen(false);
   };
 
   return (
-    <button type="button" 
-      className="pixi-working-set" 
-      onClick={showWorkingSet} 
-      title={label} 
-      aria-label={label}>
-      <Icon name="cart" size={24} />
-      <span className="pixi-working-set_count">{count}</span>
-    </button>
+    <div ref={rootRef} style={{ position: "relative", display: "inline-flex" }}>
+      <button type="button" 
+        className="pixi-working-set" 
+        onClick={() => setOpen((prev) => !prev)}
+        title={label} 
+        aria-label={label}
+        aria-expanded={open}>
+        <Icon name="cart" size={24} />
+        <span className="pixi-working-set_count">{count}</span>
+      </button>
+
+      {open && (
+        <div
+          className="pixi-card"
+          role="dialog"
+          aria-label="Working set datasets"
+          style={{
+            position: "absolute",
+            top: "calc(100% + var(--sp-2))",
+            left: 0,
+            zIndex: 60,
+            width: 320,
+            borderRadius: "var(--r-lg)",
+            border: "1px solid var(--border-default)",
+            boxShadow: "var(--shadow-popover)",
+            overflow: "hidden",
+          }}
+        >
+          <div
+            className="pixi-row"
+            style={{
+              justifyContent: "space-between",
+              padding: "var(--sp-3) var(--sp-4)",
+              borderBottom: "1px solid var(--border-subtle)",
+            }}
+          >
+            <span style={{ fontSize: "var(--fs-13)", fontWeight: 600, color: "var(--fg-1)" }}>
+              Working set ({count})
+            </span>
+          </div>
+
+          <div style={{ maxHeight: 240, overflowY: "auto", padding: "var(--sp-2)" }}>
+            {[...workingSet].map((id) => (
+              <div
+                key={id}
+                className="pixi-row"
+                style={{
+                  justifyContent: "space-between",
+                  padding: "var(--sp-2)",
+                  borderRadius: "var(--r-sm)",
+                }}
+              >
+                <a
+                  href={`/ui_kits/web_app/index.html#studies/${encodeURIComponent(id)}`}
+                  onClick={() => setOpen(false)}
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "var(--fs-12)",
+                    fontWeight: 500,
+                    color: "var(--pixi-navy)",
+                    textDecoration: "none",
+                  }}
+                >
+                  {id}
+                </a>
+                <IconButton
+                  icon="close"
+                  size={13}
+                  label={`Remove ${id} from working set`}
+                  color="var(--fg-3)"
+                  onClick={() => handleRemove(id)}
+                />
+              </div>
+            ))}
+          </div>
+
+          <div
+            style={{
+              padding: "var(--sp-3) var(--sp-4)",
+              background: "var(--pixi-paper)",
+              borderTop: "1px solid var(--border-subtle)",
+              fontSize: "var(--fs-12)",
+              lineHeight: "var(--lh-normal)",
+              color: "var(--fg-3)",
+            }}
+          >
+            Batch download and storage for working sets is in development.
+          </div>
+        </div>
+      )}
+    </div>
   );
 };
 

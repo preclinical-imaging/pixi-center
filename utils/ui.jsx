@@ -572,6 +572,7 @@ const RichText = ({ children }) => {
 };
 
 const WORKING_SET_KEY = "pixi.datasetWorkingSet";
+const WORKING_SET_EVENT = "pixi:workingset";
 
 function loadWorkingSetDatasets() {
   try {
@@ -579,8 +580,54 @@ function loadWorkingSetDatasets() {
     return new Set(Array.isArray(ids) ? ids : []);
   } catch { return new Set(); }
 }
+
 function saveWorkingSetDatasets(workingSets) {
-  try { sessionStorage.setItem(WORKING_SET_KEY, JSON.stringify([...workingSets])); } catch {}
+  try { 
+    sessionStorage.setItem(WORKING_SET_KEY, JSON.stringify([...workingSets]));
+    window.dispatchEvent(new Event(WORKING_SET_EVENT));
+  } catch {}
 }
 
-Object.assign(window, { PixiMark, Logo, Icon, Button, WorkingSetButton, IconButton, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Toast, Eyebrow, FormSection, StudyCard, ThanksSection, Row, Modalities, Institution, RichText, loadWorkingSetDatasets, saveWorkingSetDatasets });
+const useWorkingSet = () => {
+  const [workingSet, setWorkingSet] = React.useState(loadWorkingSetDatasets);
+
+  React.useEffect(() => {
+    const sync = () => setWorkingSet(loadWorkingSetDatasets());
+    window.addEventListener(WORKING_SET_EVENT, sync);
+    return () => window.removeEventListener(WORKING_SET_EVENT, sync);
+  }, []);
+
+  const toggle = (id) => {
+    const next = new Set(loadWorkingSetDatasets());
+    next.has(id) ? next.delete(id) : next.add(id);
+    saveWorkingSetDatasets(next);
+  };
+
+  const remove = (id) => {
+    const next = new Set(loadWorkingSetDatasets());
+    next.delete(id);
+    saveWorkingSetDatasets(next);
+  };
+
+  return { workingSet, toggle, remove };
+};
+
+const useDismiss = (ref, open, onClose) => {
+  React.useEffect(() => {
+    if (!open) return;
+    const onClick = (e) => { if (!ref.current?.contains(e.target)) onClose(); };
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("mousedown", onClick);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+};
+
+Object.assign(window, { 
+  PixiMark, Logo, Icon, Button, WorkingSetButton, IconButton, Badge, Avatar, AvatarStack, 
+  Field, TextArea, Select, MultiSelect, Toast, Eyebrow, FormSection, StudyCard, ThanksSection, 
+  Row, Modalities, Institution, RichText, loadWorkingSetDatasets, saveWorkingSetDatasets,
+  useWorkingSet, useDismiss });

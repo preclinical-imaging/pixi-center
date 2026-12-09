@@ -26,6 +26,7 @@ const App = () => {
     () => (pixiSaveStateGet(PIXI_SAVE_STATE.view) === "list" ? "list" : "grid")
   );
 
+  const { workingSet, toggle } = useWorkingSet();
   const [toast, setToast] = React.useState(null);
   const toastTimer = React.useRef(null);
   const showToast = (nextToast) => {
@@ -36,23 +37,16 @@ const App = () => {
 
   React.useEffect(() => () => clearTimeout(toastTimer.current), []);
 
-  const [workingSet, setWorkingSet] = React.useState(loadWorkingSetDatasets);
   const toggleWorkingSet = (study) => {
     const adding = !workingSet.has(study.id);
-    const next = new Set(workingSet);
-    adding ? next.add(study.id) : next.delete(study.id);
-    setWorkingSet(next);
-    saveWorkingSetDatasets(next);
+    toggle(study.id);
 
     showToast({
       tone: adding ? "success" : "info",
       message: `${adding ? "Added" : "Removed"} ${study.id} (${study.subjects} subjects) ${adding ? "to" : "from"} working set.`,
       actionLabel: "Undo",
       onAction: () => {
-        const reverted = new Set(next);
-        adding ? reverted.delete(study.id) : reverted.add(study.id);
-        setWorkingSet(reverted);
-        saveWorkingSetDatasets(reverted);
+        toggle(study.id);
         setToast(null);
       },
     });
