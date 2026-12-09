@@ -626,8 +626,50 @@ const useDismiss = (ref, open, onClose) => {
   }, [open]);
 };
 
+const TOAST_EVENT = "pixi:toast";
+
+function showToast( toast ) {
+  window.dispatchEvent(new CustomEvent(TOAST_EVENT, { detail: toast }));
+}
+
+const ToastWrapper = () => {
+  const [toast, setToast] = React.useState(null);
+  const timerRef = React.useRef(null);
+
+  React.useEffect(() => {
+    const onToast = (e) => {
+      const next = e.detail;
+      setToast(next);
+      clearTimeout(timerRef.current);
+      if (next) {
+        timerRef.current = setTimeout(() => setToast(null), next.duration ?? 4000);
+      }
+    };
+    window.addEventListener(TOAST_EVENT, onToast);
+    return () => {
+      window.removeEventListener(TOAST_EVENT, onToast);
+      clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const dismiss = () => {
+    clearTimeout(timerRef.current);
+    setToast(null);
+  };
+
+  return (
+    <Toast
+      message={toast?.message}
+      tone={toast?.tone}
+      actionLabel={toast?.actionLabel}
+      onAction={toast?.onAction ? () => { toast.onAction(); dismiss(); } : undefined}
+      onDismiss={dismiss}
+    />
+  );
+};
+
 Object.assign(window, { 
   PixiMark, Logo, Icon, Button, WorkingSetButton, IconButton, Badge, Avatar, AvatarStack, 
   Field, TextArea, Select, MultiSelect, Toast, Eyebrow, FormSection, StudyCard, ThanksSection, 
   Row, Modalities, Institution, RichText, loadWorkingSetDatasets, saveWorkingSetDatasets,
-  useWorkingSet, useDismiss });
+  useWorkingSet, useDismiss, showToast, ToastWrapper });

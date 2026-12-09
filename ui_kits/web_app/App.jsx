@@ -27,15 +27,6 @@ const App = () => {
   );
 
   const { workingSet, toggle } = useWorkingSet();
-  const [toast, setToast] = React.useState(null);
-  const toastTimer = React.useRef(null);
-  const showToast = (nextToast) => {
-    setToast(nextToast);
-    clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 4000);
-  };
-
-  React.useEffect(() => () => clearTimeout(toastTimer.current), []);
 
   const toggleWorkingSet = (study) => {
     const adding = !workingSet.has(study.id);
@@ -45,10 +36,7 @@ const App = () => {
       tone: adding ? "success" : "info",
       message: `${adding ? "Added" : "Removed"} ${study.id} (${study.subjects} subjects) ${adding ? "to" : "from"} working set.`,
       actionLabel: "Undo",
-      onAction: () => {
-        toggle(study.id);
-        setToast(null);
-      },
+      onAction: () => toggle(study.id),
     });
   };
 
@@ -160,13 +148,6 @@ const App = () => {
         <main ref={mainRef} style={{ flex: 1, overflow: "auto", background: "var(--pixi-paper)" }} onScroll={handleScroll}>
           {view}
         </main>
-        <Toast
-          message={toast?.message}
-          tone={toast?.tone}
-          actionLabel={toast?.actionLabel}
-          onAction={toast?.onAction}
-          onDismiss={() => setToast(null)}
-        />
       </div>
     </div>
   );
