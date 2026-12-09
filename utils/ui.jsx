@@ -199,6 +199,9 @@ const FieldLabel = ({ children, required }) => (
 
 // --- Field (text input + label) ---
 const Field = ({ label, value, onChange, placeholder, error, type = "text", required, maxLength }) => {
+  const len = (value || "").length;
+  const atLimit = Boolean(maxLength && len >= maxLength);
+  
   return (
     <label className = "pixi-flex-column--gap-2">
       <FieldLabel required={required}>{label}</FieldLabel>
@@ -211,13 +214,22 @@ const Field = ({ label, value, onChange, placeholder, error, type = "text", requ
         required={required}
         maxLength={maxLength}
       />
-      {error && <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>}
+      {error ? (
+        <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>
+      ) : atLimit && (
+        <span style={{ fontSize: "var(--fs-12)", color: "var(--pixi-yellow-ink)" }}>
+          Character limit reached ({len}/{maxLength}).
+        </span>
+      )}
     </label>
   );
 };
 
 // --- TextArea (multi-line + label) ---
 const TextArea = ({ label, value, onChange, placeholder, error, required, rows = 4, helper, maxLength }) => {
+  const len = (value || "").length;
+  const atLimit = Boolean(maxLength && len >= maxLength);
+  
   return (
     <label className = "pixi-flex-column--gap-2">
       <FieldLabel required={required}>{label}</FieldLabel>
@@ -230,8 +242,25 @@ const TextArea = ({ label, value, onChange, placeholder, error, required, rows =
         required={required}
         maxLength={maxLength}
       />
-      {helper && !error && <span style={{ fontSize: "var(--fs-12)", color: "var(--fg-3)" }}>{helper}</span>}
-      {error && <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>}
+      {error ? (
+        <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>
+      ) : (
+        <div style={{ display: "flex", justifyContent: "space-between", gap: "var(--sp-3)", fontSize: "var(--fs-12)" }}>
+          <span style={{ color: atLimit ? "var(--pixi-yellow-ink)" : "var(--fg-3)" }}>
+            {atLimit ? `Character limit reached (${maxLength} max).` : helper}
+          </span>
+          {maxLength && (
+            <span style={{
+              fontFamily: "var(--font-mono)",
+              fontVariantNumeric: "tabular-nums",
+              color: atLimit ? "var(--pixi-yellow-ink)" : "var(--fg-3)",
+              flexShrink: 0,
+            }}>
+              {len}/{maxLength}
+            </span>
+          )}
+        </div>
+      )}
     </label>
   );
 };
