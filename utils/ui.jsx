@@ -376,6 +376,31 @@ const MultiSelect = ({ label, value = [], onChange, options, placeholder = "Choo
   );
 };
 
+const Toast = ({ message, tone = "info", onDismiss, actionLabel, onAction }) => {
+  if (!message) return null;
+  const dotColors = {
+    success: "var(--pixi-green)",
+    warning: "var(--pixi-yellow)",
+    danger: "var(--danger)",
+    info: "var(--pixi-navy)",
+  };
+  return (
+    <div role="status" aria-live="polite" className="pixi-toast">
+      <span
+        className="pixi-toast__dot"
+        style={{ background: dotColors[tone] || dotColors.info }}
+      />
+      <span className="pixi-toast__message">{message}</span>
+      {actionLabel && onAction && (
+        <button type="button" className="pixi-toast__action" onClick={onAction}>
+          {actionLabel}
+        </button>
+      )}
+      <IconButton icon="close" size={14} label="Dismiss notification" color="var(--fg-3)" onClick={onDismiss} />
+    </div>
+  );
+};
+
 // --- Eyebrow / label ---
 const Eyebrow = ({ children }) => (
   <div className = "pixi-eyebrow" >{children}</div>
@@ -558,4 +583,4 @@ function saveWorkingSetDatasets(workingSets) {
   try { sessionStorage.setItem(WORKING_SET_KEY, JSON.stringify([...workingSets])); } catch {}
 }
 
-Object.assign(window, { PixiMark, Logo, Icon, Button, WorkingSetButton, IconButton, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Eyebrow, FormSection, StudyCard, ThanksSection, Row, Modalities, Institution, RichText, loadWorkingSetDatasets, saveWorkingSetDatasets });
+Object.assign(window, { PixiMark, Logo, Icon, Button, WorkingSetButton, IconButton, Badge, Avatar, AvatarStack, Field, TextArea, Select, MultiSelect, Toast, Eyebrow, FormSection, StudyCard, ThanksSection, Row, Modalities, Institution, RichText, loadWorkingSetDatasets, saveWorkingSetDatasets });

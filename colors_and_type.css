@@ -580,3 +580,49 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--r-md);
 }
+
+.pixi-toast {
+  position: fixed;
+  right: var(--sp-6);
+  bottom: var(--sp-6);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  max-width: 420px;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--pixi-white);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-sans);
+  font-size: var(--fs-13);
+  color: var(--fg-1);
+}
+
+.pixi-toast__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pixi-toast__message {
+  flex: 1;
+  line-height: var(--lh-snug);
+}
+
+.pixi-toast__action {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  color: var(--pixi-navy);
+  cursor: pointer;
+}
+
+.pixi-toast__action:hover {
+  text-decoration: underline;
+}

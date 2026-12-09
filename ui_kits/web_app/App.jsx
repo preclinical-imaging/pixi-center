@@ -15,7 +15,6 @@ function navFromHash(hash) {
 
 const App = () => {
   const { studies } = useStudies();
-
   const studiesRef = React.useRef(studies);
   studiesRef.current = studies;
 
@@ -27,15 +26,36 @@ const App = () => {
     () => (pixiSaveStateGet(PIXI_SAVE_STATE.view) === "list" ? "list" : "grid")
   );
 
-  const [workingSet, setWorkingSet] = React.useState(loadWorkingSetDatasets);
+  const [toast, setToast] = React.useState(null);
+  const toastTimer = React.useRef(null);
+  const showToast = (nextToast) => {
+    setToast(nextToast);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 4000);
+  };
 
+  React.useEffect(() => () => clearTimeout(toastTimer.current), []);
+
+  const [workingSet, setWorkingSet] = React.useState(loadWorkingSetDatasets);
   const toggleWorkingSet = (study) => {
     const adding = !workingSet.has(study.id);
     const next = new Set(workingSet);
     adding ? next.add(study.id) : next.delete(study.id);
     setWorkingSet(next);
     saveWorkingSetDatasets(next);
-    alert(`${adding ? "Added" : "Removed"} ${study.id} (${study.subjects} subjects) ${adding ? "to" : "from"} working set.`);
+
+    showToast({
+      tone: adding ? "success" : "info",
+      message: `${adding ? "Added" : "Removed"} ${study.id} (${study.subjects} subjects) ${adding ? "to" : "from"} working set.`,
+      actionLabel: "Undo",
+      onAction: () => {
+        const reverted = new Set(next);
+        adding ? reverted.delete(study.id) : reverted.add(study.id);
+        setWorkingSet(reverted);
+        saveWorkingSetDatasets(reverted);
+        setToast(null);
+      },
+    });
   };
 
   const mainRef = React.useRef(null);
@@ -146,6 +166,13 @@ const App = () => {
         <main ref={mainRef} style={{ flex: 1, overflow: "auto", background: "var(--pixi-paper)" }} onScroll={handleScroll}>
           {view}
         </main>
+        <Toast
+          message={toast?.message}
+          tone={toast?.tone}
+          actionLabel={toast?.actionLabel}
+          onAction={toast?.onAction}
+          onDismiss={() => setToast(null)}
+        />
       </div>
     </div>
   );
