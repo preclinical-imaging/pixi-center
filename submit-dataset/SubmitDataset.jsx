@@ -106,21 +106,24 @@ const SubmitDatasetForm = ({ onSubmitted }) => {
       <form className ="pixi-flex-column--gap-4" onSubmit={handleSubmit}>
         <FormSection title="Contact">
           <Row cols={2}>
-            <Field label="Contact Name" required value={form.contactName} onChange={set("contactName")} placeholder="Jane Doe" />
-            <Field label="Contact Email" required type="email" value={form.contactEmail} onChange={set("contactEmail")} placeholder="jane.doe@example.edu" />
+            <Field label="Contact Name" required maxLength={128} value={form.contactName} onChange={set("contactName")} placeholder="Jane Doe" />
+            <Field label="Contact Email" required maxLength={128} type="email" value={form.contactEmail} onChange={set("contactEmail")} placeholder="jane.doe@example.edu" />
           </Row>
         </FormSection>
 
         <FormSection title="Publication Details">
-          <Field label="Dataset Title" required value={form.title} onChange={set("title")} placeholder="Descriptive title for the dataset" />
+          <Field label="Dataset Title" required maxLength={512} value={form.title} onChange={set("title")} placeholder="Descriptive title for the dataset" />
           <Field label="Authors" value={form.authors} onChange={set("authors")} placeholder="e.g. Doe J, Smith A, Lee K" />
           <Row cols={3}>
-            <Field label="Dataset Identifier" required value={form.identifier} onChange={set("identifier")} placeholder="e.g. PXI-2411-D" />
+            <Field label="Dataset Identifier" required maxLength={64} value={form.identifier} onChange={set("identifier")} placeholder="e.g. PXI-2411-D" />
             <Field label="Institution(s)" required value={form.institutions} onChange={set("institutions")} placeholder="e.g. Washington University in St. Louis" />
-            <Field label="DOI" value={form.doi} onChange={set("doi")} placeholder="10.7937/xxxx" />
+            <Field label="DOI" maxLength={128} value={form.doi} onChange={set("doi")} placeholder="10.7937/xxxx" />
           </Row>
           <TextArea
-            label="Abstract" required rows={5}
+            label="Abstract" 
+            required 
+            rows={5}
+            maxLength={1024}
             value={form.studyAbstract} onChange={set("studyAbstract")}
             placeholder="Provide a brief overview of the dataset, under 1000 characters."
             helper="Include subject count, imaging types, supporting data, and potential research applications."

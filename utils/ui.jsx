@@ -198,7 +198,7 @@ const FieldLabel = ({ children, required }) => (
 );
 
 // --- Field (text input + label) ---
-const Field = ({ label, value, onChange, placeholder, error, type = "text", required }) => {
+const Field = ({ label, value, onChange, placeholder, error, type = "text", required, maxLength }) => {
   return (
     <label className = "pixi-flex-column--gap-2">
       <FieldLabel required={required}>{label}</FieldLabel>
@@ -209,6 +209,7 @@ const Field = ({ label, value, onChange, placeholder, error, type = "text", requ
         onChange={(e) => onChange?.(e.target.value)}
         placeholder={placeholder}
         required={required}
+        maxLength={maxLength}
       />
       {error && <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>}
     </label>
@@ -216,7 +217,7 @@ const Field = ({ label, value, onChange, placeholder, error, type = "text", requ
 };
 
 // --- TextArea (multi-line + label) ---
-const TextArea = ({ label, value, onChange, placeholder, error, required, rows = 4, helper }) => {
+const TextArea = ({ label, value, onChange, placeholder, error, required, rows = 4, helper, maxLength }) => {
   return (
     <label className = "pixi-flex-column--gap-2">
       <FieldLabel required={required}>{label}</FieldLabel>
@@ -227,6 +228,7 @@ const TextArea = ({ label, value, onChange, placeholder, error, required, rows =
         placeholder={placeholder}
         rows={rows}
         required={required}
+        maxLength={maxLength}
       />
       {helper && !error && <span style={{ fontSize: "var(--fs-12)", color: "var(--fg-3)" }}>{helper}</span>}
       {error && <span style={{ fontSize: "var(--fs-12)", color: "var(--danger)" }}>{error}</span>}

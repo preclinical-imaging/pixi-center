@@ -63,15 +63,18 @@ const ContactForm = ({ onSent }) => {
       <form onSubmit={handleSubmit}>
         <FormSection>
           <Row cols={2}>
-            <Field label="Name" required value={form.name} onChange={set("name")} placeholder="Jane Doe" />
-            <Field label="Email" required type="email" value={form.email} onChange={set("email")} placeholder="jane.doe@example.edu" />
+            <Field label="Name" required maxLength={128} value={form.name} onChange={set("name")} placeholder="Jane Doe" />
+            <Field label="Email" required maxLength={128} type="email" value={form.email} onChange={set("email")} placeholder="jane.doe@example.edu" />
           </Row>
           <Row cols={2}>
-            <Field label="Institution" value={form.institution} onChange={set("institution")} placeholder="e.g. Washington University in St. Louis" />
-            <Field label="Position" value={form.position} onChange={set("position")} placeholder="e.g. Postdoctoral Researcher" />
+            <Field label="Institution" maxLength={128} value={form.institution} onChange={set("institution")} placeholder="e.g. Washington University in St. Louis" />
+            <Field label="Position" maxLength={128} value={form.position} onChange={set("position")} placeholder="e.g. Postdoctoral Researcher" />
           </Row>
           <TextArea
-            label="Message" required rows={6}
+            label="Message" 
+            required 
+            rows={6}
+            maxLength={1024}
             value={form.message} onChange={set("message")}
             placeholder="How can we help?"
           />
