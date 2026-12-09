@@ -662,7 +662,7 @@ const ToastWrapper = () => {
       message={toast?.message}
       tone={toast?.tone}
       actionLabel={toast?.actionLabel}
-      onAction={toast?.onAction ? () => { toast.onAction(); dismiss(); } : undefined}
+      onAction={toast?.onAction ? () => { dismiss(); toast.onAction(); } : undefined}
       onDismiss={dismiss}
     />
   );

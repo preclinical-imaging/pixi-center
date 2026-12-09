@@ -28,7 +28,13 @@ const WorkingSetIndicator = () => {
       tone: "info",
       message: `Removed ${id} from working set.`,
       actionLabel: "Undo",
-      onAction: () => toggle(id),
+      onAction: () => {
+        toggle(id);
+        showToast({
+          tone: "info",
+          message: `Undid removal of ${id} from working set.`,
+        })
+      },
     });
   };
 

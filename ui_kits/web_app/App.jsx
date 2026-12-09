@@ -36,7 +36,13 @@ const App = () => {
       tone: adding ? "success" : "info",
       message: `${adding ? "Added" : "Removed"} ${study.id} (${study.subjects} subjects) ${adding ? "to" : "from"} working set.`,
       actionLabel: "Undo",
-      onAction: () => toggle(study.id),
+      onAction: () => {
+        toggle(study.id);
+        showToast({
+          tone: "info",
+          message: `Undid ${adding ? "addition" : "removal"} of ${study.id} from working set.`,
+        })
+      },
     });
   };
 
