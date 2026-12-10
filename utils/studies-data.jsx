@@ -51,6 +51,7 @@ function normalizeStudy(raw) {
     scanners: raw.scanners ?? [],
     modalities: raw.modalities ?? [],
     sequences: raw.sequences ?? [],
+    tracers: raw.tracers ?? [],
     totalSize: raw.totalSize ?? "",
     lead: raw.leadInvestigator ?? "",
     institution: raw.institution ?? "",

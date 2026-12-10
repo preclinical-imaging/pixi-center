@@ -3,7 +3,8 @@ const FACET_DEFIINITIONS = [
   { key: "protectionLevel", label: "Access" },
   { key: "modalities",  label: "Modality", multi: true },
   { key: "areaOfStudy", label: "Disease Area" },
-  { key: "scanners",     label: "Scanners", multi: true },
+  { key: "scanners", label: "Scanners", multi: true },
+  { key: "tracers", label: "Tracers", multi: true },
   { key: "institution", label: "Institution" },
 ];
 
