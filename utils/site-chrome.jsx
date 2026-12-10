@@ -19,20 +19,20 @@ const WorkingSetIndicator = () => {
   if (workingSet.size === 0) return null;
 
   const count = workingSet.size;
-  const label = `${count} dataset${count === 1 ? "" : "s"} in your working set`;
+  const label = `${count} dataset${count === 1 ? "" : "s"} in your cohort.`;
 
   const handleRemove = (id) => {
     remove(id);
     if (count <= 1) setOpen(false);
     showToast({
       tone: "info",
-      message: `Removed ${id} from working set.`,
+      message: `Removed ${id} from cohort manager.`,
       actionLabel: "Undo",
       onAction: () => {
         toggle(id);
         showToast({
           tone: "info",
-          message: `Undid removal of ${id} from working set.`,
+          message: `Undid removal of ${id} from cohort manager.`,
         })
       },
     });
@@ -54,7 +54,7 @@ const WorkingSetIndicator = () => {
         <div
           className="pixi-card"
           role="dialog"
-          aria-label="Working set datasets"
+          aria-label="Cohort datasets"
           style={{
             position: "absolute",
             top: "calc(100% + var(--sp-2))",
@@ -76,7 +76,7 @@ const WorkingSetIndicator = () => {
             }}
           >
             <span style={{ fontSize: "var(--fs-13)", fontWeight: 600, color: "var(--fg-1)" }}>
-              Working set ({count})
+              Cohort Manager ({count})
             </span>
           </div>
 
@@ -107,7 +107,7 @@ const WorkingSetIndicator = () => {
                 <IconButton
                   icon="close"
                   size={13}
-                  label={`Remove ${id} from working set`}
+                  label={`Remove ${id} from cohort manager`}
                   color="var(--fg-3)"
                   onClick={() => handleRemove(id)}
                 />
@@ -125,7 +125,7 @@ const WorkingSetIndicator = () => {
               color: "var(--fg-3)",
             }}
           >
-            Batch download and storage for working sets is in development.
+            Batch download and storage for cohorts is in development.
           </div>
         </div>
       )}

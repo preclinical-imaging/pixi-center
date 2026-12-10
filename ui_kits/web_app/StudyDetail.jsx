@@ -44,12 +44,12 @@ const StudyDetail = ({ study, workingSet, onToggleWorkingSet }) => {
   if (!workingSet.has(study.id)) {
     buttonIcon = "plus";
     buttonVariant = "success";
-    buttonWording = "Add to Working Set";
+    buttonWording = "Add to Cohort Manager";
   } else {
     buttonIcon = "minus";
     //placeholder variant
     buttonVariant = "danger";
-    buttonWording = "Remove from Working Set";
+    buttonWording = "Remove from Cohort Manager";
   }
 
   return (

@@ -117,9 +117,9 @@ const WorkingSetButton = ({ inSet, onToggle, size = "sm", labeled = false }) => 
   <Button variant={inSet ? "danger" : "success"} 
     size={size}
     icon={inSet ? "minus" : "plus"}
-    title={inSet ? "Remove from Working Set" : "Add to Working Set"}
+    title={inSet ? "Remove from Cohort Manager" : "Add to Cohort Manager"}
     onClick={(e) => { e.stopPropagation(); onToggle(); }}>
-    {labeled && (inSet ? "Remove from Working Set" : "Add to Working Set")}
+    {labeled && (inSet ? "Remove from Cohort Manager" : "Add to Cohort Manager")}
   </Button>
 );
 

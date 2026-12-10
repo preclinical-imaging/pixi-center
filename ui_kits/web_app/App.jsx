@@ -34,13 +34,13 @@ const App = () => {
 
     showToast({
       tone: adding ? "success" : "info",
-      message: `${adding ? "Added" : "Removed"} ${study.id} (${study.subjects} subjects) ${adding ? "to" : "from"} working set.`,
+      message: `${adding ? "Added" : "Removed"} ${study.id} (${study.subjects} subjects) ${adding ? "to" : "from"} cohort manager.`,
       actionLabel: "Undo",
       onAction: () => {
         toggle(study.id);
         showToast({
           tone: "info",
-          message: `Undid ${adding ? "addition" : "removal"} of ${study.id} from working set.`,
+          message: `Undid ${adding ? "addition" : "removal"} of ${study.id} from cohort manager.`,
         })
       },
     });
